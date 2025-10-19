@@ -1,27 +1,80 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ADA - Aplicacion De Asistencia De Clases</title>
+  <title>
+    <?php echo isset($page_title)
+      ? htmlspecialchars($page_title) . ' | Club Deportivo Patagones'
+      : 'Club Deportivo Patagones - Panel de Administración'; ?>
+  </title>
 
-  <!-- Inter Font -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sidebar-bg': '#1a2635ff',
+            'patagones-blue': '#2778ff',
+            'patagones-gray': '#e9ebf0',
+            'patagones-text-dark': '#3b4352',
+            'patagones-text-light': '#8e96a3',
+            'patagones-green': '#37ac63',
+            'patagones-red-bg': '#fef1f1',
+            'patagones-red-border': '#f58080',
+            'patagones-red-text': '#d9534f',
+            'nav-item-hover': '#33485e',
+            'border-light': '#333a46ff',
+          },
+          spacing: {
+            '18': '4.5rem',
+          }
+        }
+      }
+    }
+  </script>
 
-  <!-- CSS Librerías -->
+  <!-- Flowbite -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css"/>
+
+  <!-- Swiper -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
 
-</head>
-<body class="flex">
-
+  <!-- Scripts principales -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+
+  <!-- Estilos base personalizados -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f6f8fa;
+    }
+
+    .dashboard-bg {
+      background-color: #f0f2f5;
+    }
+
+    .nav-item {
+      padding-top: 0.625rem;
+      padding-bottom: 0.625rem;
+    }
+  </style>
+</head>
+<body>

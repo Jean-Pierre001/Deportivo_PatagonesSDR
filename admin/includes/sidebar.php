@@ -1,48 +1,43 @@
-<!-- sidebar.php -->
-<aside id="sidebar" class="fixed top-0 left-0 h-screen w-64 bg-blue-800 text-white shadow-lg flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out z-50">
-  <div class="p-4 text-2xl font-bold border-b border-blue-700 flex justify-between items-center">
-    <span><i class="fas fa-school mr-2"></i> ADA</span>
-    <!-- Botón de cerrar solo visible en móvil -->
-    <button id="close-sidebar" class="md:hidden text-white text-xl">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <nav class="flex-1 p-4 overflow-y-auto">
-    <ul class="space-y-2">
-      <li>
-        <a href="index.php" class="flex items-center p-2 rounded hover:bg-blue-700">
-          <i class="fa fa-home mr-3"></i> Inicio
-        </a>
-      </li>
-      <li>
-        <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-          <i class="fa fa-cog mr-3"></i> Gestionar Alquileres
-        </a>
-      </li>
-      <li>
-        <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-          <i class="fas fa-calendar mr-3"></i> Reservaciones
-        </a>
-      </li>
-      <li>
-        <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-          <i class="fa fa-check mr-3"></i> Disponibilidad
-        </a>
-      </li>
-      <li>
-        <a href="clients_admin.php" class="flex items-center p-2 rounded hover:bg-blue-700">
-          <i class="fa fa-address-card mr-3"></i> Gestor de clientes
-        </a>
-      </li>
-      <li>
-        <a href="#" class="flex items-center p-2 rounded hover:bg-blue-700">
-          <i class="fa fa-credit-card mr-3"></i> Facturacion
-        </a>
-      </li>
+<aside class="w-58 bg-sidebar-bg text-white flex-shrink-0 shadow-xl">
+    <div class="p-11 py-6 border-b border-gray-700/50">
+        <h1 class="text-xl font-semibold text-gray-100">Patagones Depo</h1>
+    </div>
 
-    </ul>
-  </nav>
+    <nav class="p-4 pt-5 space-y-1">
+        <div class="space-y-1">
+            <a href="index" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                <i class="fas fa-home w-4 h-4 mr-3"></i>
+                Inicio
+            </a>
+            <a href="rentals.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                <i class="fas fa-calendar-alt w-4 h-4 mr-3"></i>
+                Alquileres
+            </a>
+            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                <i class="fas fa-dollar-sign w-4 h-4 mr-3"></i>
+                Reporte De Ventas
+            </a>
+            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                <i class="fas fa-users w-4 h-4 mr-3"></i>
+                Usuarios
+            </a>
+        </div>
+
+        <div class="pt-5 pb-1 border-t border-gray-700/50 mt-4">
+            <button class="flex items-center nav-item px-3 w-full text-left text-gray-400 text-xs font-semibold uppercase tracking-wider">
+                GESTIÓN DE RESERVAS <i class="fas fa-chevron-down ml-auto w-3 h-3"></i>
+            </button>
+        </div>
+        <div class="space-y-1">
+            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                Calendario de Ocupación
+            </a>
+            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                Reservas Pendientes
+            </a>
+            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                Historial de Turnos
+            </a>
+        </div>
+    </nav>
 </aside>
-
-<!-- Overlay para móvil -->
-<div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40 md:hidden"></div>

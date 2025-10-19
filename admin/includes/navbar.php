@@ -1,38 +1,32 @@
-<!-- navbar.php -->
-<header class="fixed top-0 left-0 md:left-64 right-0 bg-white shadow flex justify-between items-center p-5 z-30 transition-all duration-300">
-  <!-- Botón hamburguesa en móvil -->
-  <button id="menu-toggle" class="md:hidden text-gray-700">
-    <i class="fas fa-bars text-xl"></i>
-  </button>
-
-  <div class="flex items-center space-x-4">
-    <div class="flex items-center space-x-2">
-      <span class="font-medium">Deportivo Patagones</span>
+<header class="h-18 shadow-sm flex items-center justify-between px-6 border-b border-border-light/70">
+    <!-- Lado izquierdo: Título o logo opcional -->
+    <div class="flex items-center space-x-4">
+        <h1 class="text-lg font-semibold text-patagones-text-dark">Sistema De Reservacion</h1>
     </div>
-  </div>
+
+    <!-- Lado derecho: iconos y perfil -->
+    <div class="flex items-center space-x-4">
+        <!-- Notificaciones -->
+        <button class="relative p-2 rounded-full hover:bg-gray-100 text-patagones-text-dark/70">
+            <i class="fas fa-bell"></i>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+        </button>
+
+        <!-- Mensajes -->
+        <button class="relative p-2 rounded-full hover:bg-gray-100 text-patagones-text-dark/70">
+            <i class="fas fa-envelope"></i>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-green-500 rounded-full border border-white"></span>
+        </button>
+
+        <!-- Perfil de usuario -->
+        <div class="relative">
+            <button class="flex items-center space-x-2 p-2 rounded-full hover:bg-gray-100 border border-border-light">
+                <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-patagones-text-dark/70">
+                    <i class="fas fa-user"></i>
+                </div>
+                <span class="text-sm font-medium text-patagones-text-dark">Admin</span>
+                <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+            </button>
+        </div>
+    </div>
 </header>
-
-<script>
-  const sidebar = document.getElementById('sidebar');
-  const overlay = document.getElementById('sidebar-overlay');
-  const menuToggle = document.getElementById('menu-toggle');
-  const closeSidebar = document.getElementById('close-sidebar');
-
-  // Abrir sidebar
-  menuToggle.addEventListener('click', () => {
-    sidebar.classList.remove('-translate-x-full');
-    overlay.classList.remove('hidden');
-  });
-
-  // Cerrar sidebar con botón
-  closeSidebar.addEventListener('click', () => {
-    sidebar.classList.add('-translate-x-full');
-    overlay.classList.add('hidden');
-  });
-
-  // Cerrar sidebar al hacer click fuera
-  overlay.addEventListener('click', () => {
-    sidebar.classList.add('-translate-x-full');
-    overlay.classList.add('hidden');
-  });
-</script>
