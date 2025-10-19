@@ -37,7 +37,7 @@ include 'includes/header.php';
                         <h3 class="text-lg font-semibold text-gray-800"><?php echo htmlspecialchars($cat['name']); ?></h3>
                         <div class="flex gap-2">
                             <a href="#" onclick="openEditCategory(<?php echo $cat['id']; ?>,'<?php echo htmlspecialchars($cat['name']); ?>')" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm">Editar</a>
-                            <a href="eliminar_categoria.php?id=<?php echo $cat['id']; ?>" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm">Eliminar</a>
+                            <a href="rentals_back/delete_category.php?id=<?php echo $cat['id']; ?>" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm">Eliminar</a>
                         </div>
                     </div>
 
@@ -55,7 +55,7 @@ include 'includes/header.php';
                                     <h4 class="text-md font-medium text-gray-800"><?php echo htmlspecialchars($sub['name']); ?></h4>
                                     <div class="flex gap-2">
                                         <a href="#" onclick="openEditSubcategory(<?php echo $sub['id']; ?>,'<?php echo htmlspecialchars($sub['name']); ?>',<?php echo $cat['id']; ?>)" class="px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-xs">Editar</a>
-                                        <a href="eliminar_subcategoria.php?id=<?php echo $sub['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
+                                        <a href="rentals_back/delete_subcategory.php?id=<?php echo $sub['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
                                     </div>
                                 </div>
 
@@ -89,7 +89,7 @@ include 'includes/header.php';
                                             <div class="flex gap-2">
                                                 <a href="#" onclick="openEditSpace(<?php echo $space['id']; ?>,'<?php echo htmlspecialchars($space['name']); ?>',<?php echo $cat['id']; ?>,<?php echo $sub['id']; ?>,<?php echo $space['base_price']; ?>)" class="px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-xs">Editar</a>
                                                 <a href="inhabilitar_espacio.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600 text-xs">Inhabilitar</a>
-                                                <a href="eliminar_espacio.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
+                                                <a href="rentals_back/delete_space.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
                                             </div>
                                         </div>
                                     <?php endforeach; ?>
@@ -127,7 +127,7 @@ include 'includes/header.php';
                                 <div class="flex gap-2">
                                     <a href="#" onclick="openEditSpace(<?php echo $space['id']; ?>,'<?php echo htmlspecialchars($space['name']); ?>',<?php echo $cat['id']; ?>,null,<?php echo $space['base_price']; ?>)" class="px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-xs">Editar</a>
                                     <a href="inhabilitar_espacio.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600 text-xs">Inhabilitar</a>
-                                    <a href="eliminar_espacio.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
+                                    <a href="delete_space.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -148,51 +148,17 @@ function openModal(id) { document.getElementById(id).classList.remove('hidden');
 function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
 // Abrir modales de edición
-function openEditCategory(id, name){ document.getElementById('editCategoryId').value = id; document.getElementById('editCategoryName').value = name; openModal('modalEditCategoria'); }
-function openEditSubcategory(id, name, categoryId){ document.getElementById('editSubcategoryId').value = id; document.getElementById('editSubcategoryName').value = name; document.getElementById('editSubcategoryCategory').value = categoryId; openModal('modalEditSubcategoria'); }
-function openEditSpace(id, name, categoryId, subcategoryId, price){ document.getElementById('editSpaceId').value = id; document.getElementById('editSpaceName').value = name; document.getElementById('editSpaceCategory').value = categoryId; document.getElementById('editSpaceSubcategory').value = subcategoryId || ''; document.getElementById('editSpacePrice').value = price; openModal('modalEditEspacio'); }
-
-// AJAX para creación
-document.addEventListener("DOMContentLoaded", function() {
-    document.getElementById('formCategory').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/create_category.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status === 'success') location.reload(); });
-    });
-
-    document.getElementById('formSubcategory').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/create_subcategory.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status === 'success') location.reload(); });
-    });
-
-    document.getElementById('formSpace').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/create_space.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status === 'success') location.reload(); });
-    });
-});
-</script>
-
-<script>
-// Abrir y cerrar modales
-function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-// Abrir modales de edición
 function openEditCategory(id, name){ 
     document.getElementById('editCategoryId').value = id; 
     document.getElementById('editCategoryName').value = name; 
     openModal('modalEditCategoria'); 
 }
-
 function openEditSubcategory(id, name, categoryId){ 
     document.getElementById('editSubcategoryId').value = id; 
     document.getElementById('editSubcategoryName').value = name; 
     document.getElementById('editSubcategoryCategory').value = categoryId; 
     openModal('modalEditSubcategoria'); 
 }
-
 function openEditSpace(id, name, categoryId, subcategoryId, price){ 
     document.getElementById('editSpaceId').value = id; 
     document.getElementById('editSpaceName').value = name; 
@@ -204,46 +170,28 @@ function openEditSpace(id, name, categoryId, subcategoryId, price){
 
 // AJAX para creación y edición
 document.addEventListener("DOMContentLoaded", function() {
-    // Crear categoría
-    document.getElementById('formCategory').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/create_category.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status==='success') location.reload(); });
-    });
+    const forms = [
+        {id: 'formCategory', url: 'rentals_back/create_category.php'},
+        {id: 'formEditCategory', url: 'rentals_back/edit_category.php'},
+        {id: 'formSubcategory', url: 'rentals_back/create_subcategory.php'},
+        {id: 'formEditSubcategory', url: 'rentals_back/edit_subcategory.php'},
+        {id: 'formSpace', url: 'rentals_back/create_space.php'},
+        {id: 'formEditSpace', url: 'rentals_back/edit_space.php'}
+    ];
 
-    // Editar categoría
-    document.getElementById('formEditCategory').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/edit_category.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status==='success') location.reload(); });
-    });
-
-    // Crear subcategoría
-    document.getElementById('formSubcategory').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/create_subcategory.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status==='success') location.reload(); });
-    });
-
-    // Editar subcategoría
-    document.getElementById('formEditSubcategory').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/edit_subcategory.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status==='success') location.reload(); });
-    });
-
-    // Crear espacio
-    document.getElementById('formSpace').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/create_space.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status==='success') location.reload(); });
-    });
-
-    // Editar espacio
-    document.getElementById('formEditSpace').addEventListener('submit', function(e){
-        e.preventDefault();
-        fetch('rentals_back/edit_space.php', { method:'POST', body: new FormData(this)})
-        .then(res => res.json()).then(data => { alert(data.message); if(data.status==='success') location.reload(); });
+    forms.forEach(f => {
+        const form = document.getElementById(f.id);
+        if(form){
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                fetch(f.url, { method:'POST', body: new FormData(this)})
+                    .then(res => res.json())
+                    .then(data => {
+                        alert(data.message);
+                        if(data.status === 'success') location.reload();
+                    });
+            });
+        }
     });
 });
 </script>
