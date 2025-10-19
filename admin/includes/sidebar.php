@@ -5,7 +5,7 @@
 
     <nav class="p-4 pt-5 space-y-1">
         <div class="space-y-1">
-            <a href="index" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+            <a href="index.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-home w-4 h-4 mr-3"></i>
                 Inicio
             </a>
@@ -30,10 +30,10 @@
         </div>
         <div class="space-y-1">
             <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
-                Calendario de Ocupación
+                Reservas Pendients
             </a>
             <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
-                Reservas Pendientes
+                Reservas Confirmadas
             </a>
             <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 Historial de Turnos

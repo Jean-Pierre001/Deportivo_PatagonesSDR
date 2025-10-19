@@ -127,7 +127,7 @@ include 'includes/header.php';
                                 <div class="flex gap-2">
                                     <a href="#" onclick="openEditSpace(<?php echo $space['id']; ?>,'<?php echo htmlspecialchars($space['name']); ?>',<?php echo $cat['id']; ?>,null,<?php echo $space['base_price']; ?>)" class="px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-xs">Editar</a>
                                     <a href="inhabilitar_espacio.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600 text-xs">Inhabilitar</a>
-                                    <a href="delete_space.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
+                                    <a href="rentals_back/delete_space.php?id=<?php echo $space['id']; ?>" class="px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-xs">Eliminar</a>
                                 </div>
                             </div>
                         <?php endforeach; ?>
