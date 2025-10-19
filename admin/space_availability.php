@@ -16,21 +16,31 @@ $availability = $stmt2->fetchAll();
 ?>
 
 <div class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
     <?php include 'includes/sidebar.php'; ?>
 
+    <!-- Main content -->
     <main class="flex-1 overflow-y-auto bg-gray-100">
+
+        <!-- Navbar -->
         <?php include 'includes/navbar.php'; ?>
 
-        <div class="p-6 rounded-lg shadow bg-gray-100 border border-gray-300">
-            <h2 class="text-2xl font-semibold text-patagones-text-dark mb-1">Disponibilidad de: <?php echo htmlspecialchars($space['name']); ?></h2>
+        <!-- Contenedor principal -->
+        <div class="p-6 rounded-lg shadow bg-white border border-gray-300 m-4">
+            <h2 class="text-2xl font-semibold text-patagones-text-dark mb-1">
+                Disponibilidad de: <?php echo htmlspecialchars($space['name']); ?>
+            </h2>
             <p class="text-sm text-patagones-text-light mb-6">
                 Aquí puedes agregar, editar y eliminar franjas horarias para este espacio.
             </p>
 
+            <!-- Botón Agregar -->
             <button onclick="openAddAvailabilityModal()" class="px-4 py-2 bg-green-500 text-white rounded shadow hover:bg-green-600 mb-4 transition-all">
                 + Agregar Horario
             </button>
 
+            <!-- Tabla de horarios -->
             <div class="overflow-x-auto rounded-lg shadow border border-gray-300 bg-white">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
@@ -66,8 +76,12 @@ $availability = $stmt2->fetchAll();
                 </table>
             </div>
         </div>
+
+        <!-- Modals -->
         <?php include 'includes/modals/modals_space_availability.php'; ?>
+
     </main>
 </div>
-</body>
-</html>
+
+<!-- Footer -->
+<?php include 'includes/footer.php'; ?>

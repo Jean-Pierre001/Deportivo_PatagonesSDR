@@ -74,8 +74,7 @@
                                 data-price="<?= $space['base_price'] ?>"
                                 data-category="<?= $category_class ?>"
                                 data-location="Sector Deportivo"
-                                <?= $space['is_active'] ? '' : 'disabled' ?>
-                            >
+                                <?= $space['is_active'] ? '' : 'disabled' ?> >
                                 Reservar
                             </button>
                         </div>

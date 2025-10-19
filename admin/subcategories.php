@@ -1,17 +1,22 @@
 <?php 
 $page_title = "Gestión de Subcategorías";
 include 'includes/header.php'; 
+include 'includes/conn.php';
 ?>
 
 <div class="flex h-screen overflow-hidden">
 
+    <!-- Sidebar -->
     <?php include 'includes/sidebar.php'; ?>
 
+    <!-- Main content -->
     <main class="flex-1 overflow-y-auto bg-gray-100">
 
+        <!-- Navbar -->
         <?php include 'includes/navbar.php'; ?>
 
-        <div class="p-6 rounded-lg shadow bg-gray-100 border border-gray-300">
+        <!-- Contenedor principal -->
+        <div class="p-6 rounded-lg shadow bg-white border border-gray-300 m-4">
             <h2 class="text-2xl font-semibold text-patagones-text-dark mb-1">Gestión de Subcategorías</h2>
             <p class="text-sm text-patagones-text-light mb-6">
                 Aquí puedes agregar, editar y eliminar subcategorías de los espacios.
@@ -22,7 +27,7 @@ include 'includes/header.php';
                 + Agregar Subcategoría
             </button>
 
-            <!-- Tabla de Subcategorías Mejorada -->
+            <!-- Tabla de Subcategorías -->
             <div class="overflow-x-auto rounded-lg shadow border border-gray-300 bg-white">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
@@ -37,7 +42,6 @@ include 'includes/header.php';
                     </thead>
                     <tbody class="divide-y divide-gray-200">
                         <?php
-                        include 'includes/conn.php';
                         $stmt = $conn->query("SELECT sc.*, c.name AS category_name, sp.name AS parent_name 
                                               FROM subcategories sc
                                               LEFT JOIN categories c ON sc.category_id = c.id
@@ -72,9 +76,11 @@ include 'includes/header.php';
             </div>
         </div>
 
+        <!-- Modals -->
         <?php include 'includes/modals/modals_subcategories.php'; ?>
 
     </main>
 </div>
-</body>
-</html>
+
+<!-- Footer -->
+<?php include 'includes/footer.php'; ?>
