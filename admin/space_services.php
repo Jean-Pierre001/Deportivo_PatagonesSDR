@@ -1,0 +1,70 @@
+<?php
+include 'includes/header.php';
+include 'includes/conn.php';
+
+$space_id = $_GET['space_id'] ?? null;
+
+// Obtener info del espacio
+$stmt = $conn->prepare("SELECT * FROM spaces WHERE id=?");
+$stmt->execute([$space_id]);
+$space = $stmt->fetch();
+
+// Obtener servicios extras
+$stmt2 = $conn->prepare("SELECT * FROM extra_services WHERE space_id=?");
+$stmt2->execute([$space_id]);
+$services = $stmt2->fetchAll();
+?>
+
+<div class="flex h-screen overflow-hidden">
+    <?php include 'includes/sidebar.php'; ?>
+
+    <main class="flex-1 overflow-y-auto bg-gray-100">
+        <?php include 'includes/navbar.php'; ?>
+
+        <div class="p-6 rounded-lg shadow bg-gray-100 border border-gray-300">
+            <h2 class="text-2xl font-semibold text-patagones-text-dark mb-1">
+                Servicios Extras de: <?php echo htmlspecialchars($space['name']); ?>
+            </h2>
+            <p class="text-sm text-patagones-text-light mb-6">
+                Aquí puedes agregar, editar y eliminar servicios adicionales para este espacio.
+            </p>
+
+            <!-- Botón para agregar servicio -->
+            <button onclick="openAddServiceModal()" class="px-4 py-2 bg-green-500 text-white rounded shadow hover:bg-green-600 mb-4 transition-all">
+                + Agregar Servicio
+            </button>
+
+            <div class="overflow-x-auto rounded-lg shadow border border-gray-300 bg-white">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Precio</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <?php foreach($services as $srv): ?>
+                        <tr class="hover:bg-gray-100 transition-colors">
+                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($srv['name']); ?></td>
+                            <td class="px-6 py-4 text-gray-900">$<?php echo number_format($srv['price'],2); ?></td>
+                            <td class="px-6 py-4 flex gap-2">
+                                <button onclick="openEditServiceModal(<?php echo $srv['id']; ?>,'<?php echo htmlspecialchars($srv['name']); ?>',<?php echo $srv['price']; ?>)" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
+                                    Editar
+                                </button>
+                                <a href="space_services_back/space_services_back.php?action=delete&id=<?php echo $srv['id']; ?>&space_id=<?php echo $space_id; ?>" onclick="return confirm('¿Seguro que deseas eliminar este servicio?')" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <?php include 'includes/modals/modals_space_services.php'; ?>
+    </main>
+</div>
+</body>
+</html>

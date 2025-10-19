@@ -88,6 +88,10 @@ include 'includes/header.php';
                                     class="px-3 py-1 bg-indigo-500 text-white rounded shadow hover:bg-indigo-600 text-xs transition-all">
                                     Horarios
                                 </a>
+                                <a href="space_services.php?space_id=<?php echo $space['id']; ?>" 
+                                    class="px-3 py-1 bg-green-500 text-white rounded shadow hover:bg-indigo-600 text-xs transition-all">
+                                    Servicios
+                                </a>
                             </td>
                         </tr>
                         <?php } ?>
