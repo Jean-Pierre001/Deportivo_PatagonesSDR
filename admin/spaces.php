@@ -84,6 +84,10 @@ include 'includes/header.php';
                                         Habilitar
                                     </a>
                                 <?php endif; ?>
+                                <a href="space_availability.php?space_id=<?php echo $space['id']; ?>" 
+                                    class="px-2 py-1 bg-indigo-500 text-white rounded hover:bg-indigo-600 text-xs">
+                                    Horarios
+                                </a>
                             </td>
                         </tr>
                         <?php } ?>
