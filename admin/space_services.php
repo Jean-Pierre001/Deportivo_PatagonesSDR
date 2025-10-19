@@ -1,5 +1,6 @@
 <?php
 include 'includes/header.php';
+include 'includes/session.php';
 include 'includes/conn.php';
 
 $space_id = $_GET['space_id'] ?? null;

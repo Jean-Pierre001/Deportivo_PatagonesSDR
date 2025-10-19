@@ -1,4 +1,5 @@
 <?php include 'includes/header.php'; ?>
+<?php include 'includes/session.php'; ?>
 <div class="flex h-screen overflow-hidden">
 
     <!-- Sidebar -->

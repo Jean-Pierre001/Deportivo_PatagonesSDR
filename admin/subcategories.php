@@ -1,6 +1,7 @@
 <?php 
 $page_title = "Gestión de Subcategorías";
 include 'includes/header.php'; 
+include 'includes/session.php';
 include 'includes/conn.php';
 ?>
 

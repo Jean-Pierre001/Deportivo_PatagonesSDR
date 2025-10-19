@@ -8,12 +8,11 @@
 
     <!-- Header -->
     <div class="p-9 py-6 border-gray-700/50 flex-shrink-0 flex items-center justify-center">
-        <img src="assets/img/sadasdas.png" alt="Deportivo Patagones" class="sidebar-logo sidebar-title" style="height:40px;">
-<span class="text-xl font-semibold sidebar-title-collapsed hidden">
-  <span style="color:#E1AD01">D</span>
-  <span style="color:#E1AD01">P</span>
-</span>
-
+        <img src="assets/img/logooficial.png" alt="Deportivo Patagones" class="sidebar-logo sidebar-title" style="height:40px;">
+        <span class="text-xl font-semibold sidebar-title-collapsed hidden">
+        <span style="color:#E1AD01">D</span>
+        <span style="color:#E1AD01">P</span>
+        </span>
     </div>
 
     <!-- Navegación -->
@@ -28,7 +27,7 @@
                 <i class="fas fa-dollar-sign w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Reporte De Ventas</span>
             </a>
-            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+            <a href="users.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-users w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Usuarios</span>
             </a>

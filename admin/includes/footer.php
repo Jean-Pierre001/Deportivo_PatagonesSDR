@@ -59,4 +59,22 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const profileBtn = document.getElementById('profileMenuBtn');
+    const dropdown = document.getElementById('profileDropdown');
+
+    profileBtn.addEventListener('click', () => dropdown.classList.toggle('hidden'));
+    document.addEventListener('click', (e) => {
+        if (!profileBtn.contains(e.target) && !dropdown.contains(e.target)) dropdown.classList.add('hidden');
+    });
+});
+
+function openEditProfileModal() {
+    document.getElementById('editProfileModal').classList.remove('hidden');
+    document.getElementById('profileDropdown').classList.add('hidden');
+}
+function closeEditProfileModal() {
+    document.getElementById('editProfileModal').classList.add('hidden');
+}
+
 </script>
