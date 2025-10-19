@@ -1,4 +1,4 @@
-<header class="h-18 shadow-sm flex items-center justify-between px-6 border-b border-border-light/70">
+<header class="h-20 shadow-sm flex items-center justify-between px-6 border-b border-border-light/70">
     <!-- Botón hamburguesa para móvil -->
     <button id="mobile-menu-btn" class="block lg:hidden p-2 rounded hover:bg-gray-100 text-patagones-text-dark/70">
         <i class="fas fa-bars text-lg"></i>

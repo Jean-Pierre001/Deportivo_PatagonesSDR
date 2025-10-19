@@ -75,6 +75,14 @@
       padding-top: 0.625rem;
       padding-bottom: 0.625rem;
     }
+    .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    }
+    .accordion-content.open {
+        max-height: 500px; /* valor suficiente para que el contenido se vea */
+    }
   </style>
 </head>
 <body>
