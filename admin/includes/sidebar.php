@@ -8,8 +8,12 @@
 
     <!-- Header -->
     <div class="p-9 py-6 border-gray-700/50 flex-shrink-0 flex items-center justify-center">
-        <h1 class="text-xl font-semibold text-gray-100 sidebar-title">Deportivo Patagones</h1>
-        <span class="text-xl font-semibold text-gray-100 sidebar-title-collapsed hidden">D P</span>
+        <img src="assets/img/sadasdas.png" alt="Deportivo Patagones" class="sidebar-logo sidebar-title" style="height:40px;">
+<span class="text-xl font-semibold sidebar-title-collapsed hidden">
+  <span style="color:#E1AD01">D</span>
+  <span style="color:#E1AD01">P</span>
+</span>
+
     </div>
 
     <!-- Navegación -->
