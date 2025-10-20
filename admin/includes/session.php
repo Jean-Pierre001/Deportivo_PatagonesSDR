@@ -5,14 +5,14 @@ session_start();
 // Regenerar ID cada 5 minutos
 if (!isset($_SESSION['last_regen'])) {
     $_SESSION['last_regen'] = time();
-} elseif (time() - $_SESSION['last_regen'] > 300) {
+} elseif (time() - $_SESSION['last_regen'] > 1000) {
     session_regenerate_id(true);
     $_SESSION['last_regen'] = time();
 }
 
 // Verificar sesión activa
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../../login.php");
+    header("Location: ../login.php");
     exit();
 }
 
