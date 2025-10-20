@@ -43,35 +43,50 @@ include 'includes/conn.php';
                     </thead>
                     <tbody class="divide-y divide-gray-200">
                         <?php
-                        $stmt = $conn->query("SELECT sc.*, c.name AS category_name, sp.name AS parent_name 
-                                              FROM subcategories sc
-                                              LEFT JOIN categories c ON sc.category_id = c.id
-                                              LEFT JOIN subcategories sp ON sc.parent_id = sp.id
-                                              ORDER BY sc.id DESC");
-                        while($sub = $stmt->fetch()) {
+                        try {
+                            $stmt = $conn->query("SELECT sc.*, c.name AS category_name, sp.name AS parent_name 
+                                                  FROM subcategories sc
+                                                  LEFT JOIN categories c ON sc.category_id = c.id
+                                                  LEFT JOIN subcategories sp ON sc.parent_id = sp.id
+                                                  ORDER BY sc.id DESC");
+                            while($sub = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4 text-gray-900"><?php echo $sub['id']; ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($sub['name']); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($sub['category_name']); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($sub['parent_name'] ?? '-'); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($sub['description']); ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= $sub['id']; ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['name']); ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['category_name']); ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['parent_name'] ?? '-'); ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['description']); ?></td>
                             <td class="px-6 py-4 flex gap-2">
                                 <button onclick="openEditSubcategoryModal(
-                                    <?php echo $sub['id']; ?>,
-                                    <?php echo $sub['category_id']; ?>,
-                                    <?php echo $sub['parent_id'] ?? 'null'; ?>,
-                                    '<?php echo addslashes($sub['name']); ?>',
-                                    '<?php echo addslashes($sub['description']); ?>'
+                                    <?= $sub['id']; ?>,
+                                    <?= $sub['category_id']; ?>,
+                                    <?= $sub['parent_id'] ?? 'null'; ?>,
+                                    '<?= addslashes($sub['name']); ?>',
+                                    '<?= addslashes($sub['description']); ?>'
                                 )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
                                     Editar
                                 </button>
-                                <a href="/subcategories_process.php?action=delete&id=<?php echo $sub['id']; ?>" onclick="return confirm('¿Seguro que deseas eliminar esta subcategoría?')" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+
+                                <!-- 🔥 Botón eliminar con SweetAlert -->
+                                <button onclick="confirmDelete(<?= $sub['id']; ?>)" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
                                     Eliminar
-                                </a>
+                                </button>
                             </td>
                         </tr>
-                        <?php } ?>
+                        <?php 
+                            }
+                        } catch (PDOException $e) {
+                            echo "<script>
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error al cargar subcategorías',
+                                    text: '".addslashes($e->getMessage())."',
+                                    confirmButtonColor: '#3085d6'
+                                });
+                            </script>";
+                        }
+                        ?>
                     </tbody>
                 </table>
             </div>
@@ -83,5 +98,56 @@ include 'includes/conn.php';
     </main>
 </div>
 
-<!-- Footer -->
+<!-- Confirmación eliminar -->
+<script>
+function confirmDelete(subId) {
+  Swal.fire({
+    title: '¿Eliminar subcategoría?',
+    text: "Esta acción no se puede deshacer.",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      window.location.href = `subcategories_back/subcategories_process.php?action=delete&id=${subId}`;
+    }
+  });
+}
+</script>
+
+<!-- Confirmación solo para Editar -->
+<script>
+const editForm = document.getElementById('editSubcategoryForm');
+if (editForm) {
+  editForm.addEventListener('submit', e => {
+    e.preventDefault();
+    Swal.fire({
+      title: '¿Confirmar acción?',
+      text: 'Se aplicarán los cambios a la subcategoría.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, continuar',
+      cancelButtonText: 'Cancelar'
+    }).then(result => {
+      if (result.isConfirmed) editForm.submit();
+    });
+  });
+}
+</script>
+
+<!-- Mostrar mensajes desde subcategories_process.php -->
+<?php if (isset($_GET['status']) && isset($_GET['message'])): ?>
+<script>
+Swal.fire({
+  icon: '<?= $_GET['status'] === "success" ? "success" : "error" ?>',
+  title: '<?= $_GET['status'] === "success" ? "Éxito" : "Error" ?>',
+  text: '<?= htmlspecialchars($_GET["message"]); ?>',
+  confirmButtonColor: '#3085d6'
+});
+</script>
+<?php endif; ?>
+
 <?php include 'includes/footer.php'; ?>

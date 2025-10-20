@@ -41,27 +41,43 @@ include 'includes/conn.php';
                     </thead>
                     <tbody class="divide-y divide-gray-200">
                         <?php
-                        $stmt = $conn->query("SELECT * FROM categories ORDER BY id DESC");
-                        while($cat = $stmt->fetch()) {
+                        try {
+                            $stmt = $conn->query("SELECT * FROM categories ORDER BY id DESC");
+                            while($cat = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900"><?php echo $cat['id']; ?></td>
-                            <td class="px-6 py-4 whitespace-nowrap text-gray-900"><?php echo htmlspecialchars($cat['name']); ?></td>
-                            <td class="px-6 py-4 whitespace-normal text-gray-700"><?php echo htmlspecialchars($cat['description']); ?></td>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900"><?= $cat['id']; ?></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900"><?= htmlspecialchars($cat['name']); ?></td>
+                            <td class="px-6 py-4 whitespace-normal text-gray-700"><?= htmlspecialchars($cat['description']); ?></td>
                             <td class="px-6 py-4 flex gap-2">
+                                <!-- Botón Editar -->
                                 <button onclick="openEditCategoryModal(
-                                    <?php echo $cat['id']; ?>,
-                                    '<?php echo addslashes($cat['name']); ?>',
-                                    '<?php echo addslashes($cat['description']); ?>'
+                                    <?= $cat['id']; ?>,
+                                    '<?= addslashes($cat['name']); ?>',
+                                    '<?= addslashes($cat['description']); ?>'
                                 )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
                                     Editar
                                 </button>
-                                <a href="categories_back/categories_process.php?action=delete&id=<?php echo $cat['id']; ?>" onclick="return confirm('¿Seguro que deseas eliminar esta categoría?')" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+
+                                <!-- Botón Eliminar -->
+                                <button onclick="confirmDelete(<?= $cat['id']; ?>)" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
                                     Eliminar
-                                </a>
+                                </button>
                             </td>
                         </tr>
-                        <?php } ?>
+                        <?php 
+                            }
+                        } catch (PDOException $e) {
+                            echo "<script>
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error al cargar categorías',
+                                    text: '".addslashes($e->getMessage())."',
+                                    confirmButtonColor: '#3085d6'
+                                });
+                            </script>";
+                        }
+                        ?>
                     </tbody>
                 </table>
             </div>
@@ -73,5 +89,56 @@ include 'includes/conn.php';
     </main>
 </div>
 
-<!-- Footer -->
+<!-- Confirmación eliminar -->
+<script>
+function confirmDelete(categoryId) {
+  Swal.fire({
+    title: '¿Eliminar categoría?',
+    text: "Esta acción no se puede deshacer.",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      window.location.href = `categories_back/categories_process.php?action=delete&id=${categoryId}`;
+    }
+  });
+}
+</script>
+
+<!-- Confirmación solo para Editar -->
+<script>
+const editCategoryForm = document.getElementById('editCategoryForm');
+if (editCategoryForm) {
+  editCategoryForm.addEventListener('submit', e => {
+    e.preventDefault();
+    Swal.fire({
+      title: '¿Confirmar acción?',
+      text: 'Se aplicarán los cambios a la categoría.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, continuar',
+      cancelButtonText: 'Cancelar'
+    }).then(result => {
+      if (result.isConfirmed) editCategoryForm.submit();
+    });
+  });
+}
+</script>
+
+<!-- Mostrar mensajes desde categories_process.php -->
+<?php if (isset($_GET['status']) && isset($_GET['message'])): ?>
+<script>
+Swal.fire({
+  icon: '<?= $_GET['status'] === "success" ? "success" : "error" ?>',
+  title: '<?= $_GET['status'] === "success" ? "Éxito" : "Error" ?>',
+  text: '<?= htmlspecialchars($_GET["message"]); ?>',
+  confirmButtonColor: '#3085d6'
+});
+</script>
+<?php endif; ?>
+
 <?php include 'includes/footer.php'; ?>

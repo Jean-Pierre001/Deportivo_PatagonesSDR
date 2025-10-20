@@ -44,58 +44,74 @@ include 'includes/conn.php';
                     </thead>
                     <tbody class="divide-y divide-gray-200">
                         <?php
-                        $stmt = $conn->query("SELECT s.*, c.name AS category_name, sc.name AS subcategory_name
-                                              FROM spaces s
-                                              LEFT JOIN categories c ON s.category_id = c.id
-                                              LEFT JOIN subcategories sc ON s.subcategory_id = sc.id
-                                              ORDER BY s.id DESC");
-                        while($space = $stmt->fetch()) {
-                            $status = $space['is_active'] ? 'Activo' : 'Inactivo';
+                        try {
+                            $stmt = $conn->query("SELECT s.*, c.name AS category_name, sc.name AS subcategory_name
+                                                  FROM spaces s
+                                                  LEFT JOIN categories c ON s.category_id = c.id
+                                                  LEFT JOIN subcategories sc ON s.subcategory_id = sc.id
+                                                  ORDER BY s.id DESC");
+                            while($space = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4 text-gray-900"><?php echo $space['id']; ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($space['name']); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($space['category_name']); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($space['subcategory_name'] ?? '-'); ?></td>
-                            <td class="px-6 py-4 text-gray-900">$<?php echo number_format($space['base_price'],2); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo $status; ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= $space['id']; ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['name']); ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['category_name']); ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['subcategory_name'] ?? '-'); ?></td>
+                            <td class="px-6 py-4 text-gray-900">$<?= number_format($space['base_price'],2); ?></td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 rounded text-xs font-semibold <?= $space['is_active'] ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'; ?>">
+                                    <?= $space['is_active'] ? 'Activo' : 'Inactivo'; ?>
+                                </span>
+                            </td>
                             <td class="px-6 py-4 flex gap-2">
                                 <button onclick="openEditSpaceModal(
-                                    <?php echo $space['id']; ?>,
-                                    <?php echo $space['category_id']; ?>,
-                                    <?php echo $space['subcategory_id'] ?? 'null'; ?>,
-                                    '<?php echo addslashes($space['name']); ?>',
-                                    <?php echo $space['base_price']; ?>,
-                                    '<?php echo $space['disable_start'] ?? ''; ?>',
-                                    '<?php echo $space['disable_end'] ?? ''; ?>'
+                                    <?= $space['id']; ?>,
+                                    <?= $space['category_id']; ?>,
+                                    <?= $space['subcategory_id'] ?? 'null'; ?>,
+                                    '<?= addslashes($space['name']); ?>',
+                                    <?= $space['base_price']; ?>,
+                                    '<?= $space['disable_start'] ?? ''; ?>',
+                                    '<?= $space['disable_end'] ?? ''; ?>'
                                 )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
                                     Editar
                                 </button>
-                                <a href="spaces_back/spaces_process.php?action=delete&id=<?php echo $space['id']; ?>" onclick="return confirm('¿Seguro que deseas eliminar este espacio?')" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+
+                                <button onclick="confirmDelete(<?= $space['id']; ?>)" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
                                     Eliminar
-                                </a>
+                                </button>
+
                                 <?php if ($space['is_active']): ?>
-                                    <a href="spaces_back/spaces_process.php?action=toggle&id=<?php echo $space['id']; ?>" 
-                                    class="px-3 py-1 bg-yellow-500 text-white rounded shadow hover:bg-yellow-600 text-xs transition-all">
+                                    <button onclick="confirmToggle(<?= $space['id']; ?>, 'Inhabilitar')" class="px-3 py-1 bg-yellow-500 text-white rounded shadow hover:bg-yellow-600 text-xs transition-all">
                                         Inhabilitar
-                                    </a>
+                                    </button>
                                 <?php else: ?>
-                                    <a href="spaces_back/spaces_process.php?action=toggle&id=<?php echo $space['id']; ?>" 
-                                    class="px-3 py-1 bg-green-500 text-white rounded shadow hover:bg-green-600 text-xs transition-all">
+                                    <button onclick="confirmToggle(<?= $space['id']; ?>, 'Habilitar')" class="px-3 py-1 bg-green-500 text-white rounded shadow hover:bg-green-600 text-xs transition-all">
                                         Habilitar
-                                    </a>
+                                    </button>
                                 <?php endif; ?>
-                                <a href="space_availability.php?space_id=<?php echo $space['id']; ?>" 
-                                    class="px-3 py-1 bg-indigo-500 text-white rounded shadow hover:bg-indigo-600 text-xs transition-all">
+
+                                <a href="space_availability.php?space_id=<?= $space['id']; ?>" class="px-3 py-1 bg-indigo-500 text-white rounded shadow hover:bg-indigo-600 text-xs transition-all">
                                     Horarios
                                 </a>
-                                <a href="space_services.php?space_id=<?php echo $space['id']; ?>" 
-                                    class="px-3 py-1 bg-green-500 text-white rounded shadow hover:bg-indigo-600 text-xs transition-all">
+
+                                <a href="space_services.php?space_id=<?= $space['id']; ?>" class="px-3 py-1 bg-green-500 text-white rounded shadow hover:bg-indigo-600 text-xs transition-all">
                                     Servicios
                                 </a>
                             </td>
                         </tr>
-                        <?php } ?>
+                        <?php
+                            }
+                        } catch (PDOException $e) {
+                            echo "<script>
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error al cargar espacios',
+                                    text: '".addslashes($e->getMessage())."',
+                                    confirmButtonColor: '#3085d6'
+                                });
+                            </script>";
+                        }
+                        ?>
                     </tbody>
                 </table>
             </div>
@@ -107,5 +123,72 @@ include 'includes/conn.php';
     </main>
 </div>
 
-<!-- Footer -->
+<!-- Confirmación eliminar -->
+<script>
+function confirmDelete(spaceId) {
+  Swal.fire({
+    title: '¿Eliminar espacio?',
+    text: "Esta acción no se puede deshacer.",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      window.location.href = `spaces_back/spaces_process.php?action=delete&id=${spaceId}`;
+    }
+  });
+}
+
+function confirmToggle(spaceId, actionText) {
+  Swal.fire({
+    title: `¿${actionText} espacio?`,
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#aaa',
+    confirmButtonText: `Sí, ${actionText}`,
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      window.location.href = `spaces_back/spaces_process.php?action=toggle&id=${spaceId}`;
+    }
+  });
+}
+</script>
+
+<!-- Confirmación solo para Editar -->
+<script>
+const editForm = document.getElementById('editSpaceForm');
+if (editForm) {
+  editForm.addEventListener('submit', e => {
+    e.preventDefault();
+    Swal.fire({
+      title: '¿Confirmar acción?',
+      text: 'Se aplicarán los cambios al espacio.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, continuar',
+      cancelButtonText: 'Cancelar'
+    }).then(result => {
+      if (result.isConfirmed) editForm.submit();
+    });
+  });
+}
+</script>
+
+<!-- Mostrar mensajes desde spaces_process.php -->
+<?php if (isset($_GET['status']) && isset($_GET['message'])): ?>
+<script>
+Swal.fire({
+  icon: '<?= $_GET['status'] === "success" ? "success" : "error" ?>',
+  title: '<?= $_GET['status'] === "success" ? "Éxito" : "Error" ?>',
+  text: '<?= htmlspecialchars($_GET["message"]); ?>',
+  confirmButtonColor: '#3085d6'
+});
+</script>
+<?php endif; ?>
+
 <?php include 'includes/footer.php'; ?>

@@ -40,7 +40,7 @@
 <div id="modalEditAvailability" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden transition-opacity">
     <div class="bg-white rounded-xl w-full max-w-2xl p-8 shadow-2xl transform transition-transform scale-95">
         <h3 class="text-2xl font-semibold mb-6">Editar Horario</h3>
-        <form action="space_availability_back/space_availability_back.php?action=edit" method="POST" class="space-y-4">
+        <form id="editAvailabityForm" action="space_availability_back/space_availability_back.php?action=edit" method="POST" class="space-y-4">
             <input type="hidden" name="id" id="edit_availability_id">
             <input type="hidden" name="space_id" value="<?php echo $space_id; ?>">
 

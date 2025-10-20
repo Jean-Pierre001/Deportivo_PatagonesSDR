@@ -5,9 +5,6 @@ include 'includes/session.php';
 include 'includes/conn.php';
 ?>
 
-<!-- SweetAlert2 -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 <div class="flex h-screen overflow-hidden">
 
     <!-- Sidebar -->
