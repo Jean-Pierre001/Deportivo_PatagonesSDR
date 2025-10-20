@@ -21,7 +21,7 @@
       <div>
         <label class="block text-sm font-medium text-gray-700">Rol</label>
         <select name="role" required class="w-full border rounded px-3 py-2">
-          <option value="encargado">Encargado</option>
+          <option value="usuario">Usuario</option>
           <option value="admin">Administrador</option>
         </select>
       </div>
@@ -60,7 +60,7 @@
       <div>
         <label class="block text-sm font-medium text-gray-700">Rol</label>
         <select id="edit_user_role" name="role" required class="w-full border rounded px-3 py-2">
-          <option value="encargado">Encargado</option>
+          <option value="usuario">Usuario</option>
           <option value="admin">Administrador</option>
         </select>
       </div>

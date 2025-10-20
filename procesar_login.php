@@ -28,8 +28,15 @@ try {
         $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'];
         $_SESSION['last_regen'] = time();
 
-        header("Location: admin/index.php");
+        // Redirección según el rol
+        if ($user['role'] === 'admin' || $user['role'] == 1) {
+            header("Location: admin/index.php");
+        } else {
+            header("Location: admin/includes/logout.php");
+            //header("Location: index.php");
+        }
         exit();
+
     } else {
         header("Location: login.php?error=Correo o contraseña incorrectos");
         exit();
