@@ -10,6 +10,16 @@ try {
     $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     $conn->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
 } catch (PDOException $e) {
-    die("❌ Error de conexión: " . $e->getMessage());
+    echo "<script>
+      Swal.fire({
+        icon: 'error',
+        title: 'Error de conexión',
+        text: '".addslashes($e->getMessage())."',
+        confirmButtonColor: '#3085d6'
+      }).then(() => {
+        window.location.href = '../index.php';
+      });
+    </script>";
+    exit;
 }
 ?>
