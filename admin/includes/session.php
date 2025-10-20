@@ -12,7 +12,7 @@ if (!isset($_SESSION['last_regen'])) {
 
 // Verificar sesión activa
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit();
 }
 

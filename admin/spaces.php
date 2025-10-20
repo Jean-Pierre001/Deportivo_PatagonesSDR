@@ -39,8 +39,6 @@ include 'includes/conn.php';
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Subcategoría</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Precio Base</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Estado</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Inhabilitado Desde</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Inhabilitado Hasta</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Acciones</th>
                         </tr>
                     </thead>
@@ -61,8 +59,6 @@ include 'includes/conn.php';
                             <td class="px-6 py-4 text-gray-900"><?php echo htmlspecialchars($space['subcategory_name'] ?? '-'); ?></td>
                             <td class="px-6 py-4 text-gray-900">$<?php echo number_format($space['base_price'],2); ?></td>
                             <td class="px-6 py-4 text-gray-900"><?php echo $status; ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo $space['disable_start'] ?? '-'; ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?php echo $space['disable_end'] ?? '-'; ?></td>
                             <td class="px-6 py-4 flex gap-2">
                                 <button onclick="openEditSpaceModal(
                                     <?php echo $space['id']; ?>,

@@ -1,3 +1,36 @@
+<!-- Modal Editar Perfil -->
+<div id="editProfileModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+        <h3 class="text-xl font-semibold mb-4">Editar Perfil</h3>
+        <form action="users_back/update_profile.php" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Nombre</label>
+                <input type="text" name="name" value="<?= htmlspecialchars($_SESSION['username'] ?? '') ?>" 
+                       required class="w-full border rounded px-3 py-2 focus:ring focus:ring-blue-200">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Correo</label>
+                <input type="email" name="email" value="<?= htmlspecialchars($_SESSION['email'] ?? '') ?>" 
+                       required class="w-full border rounded px-3 py-2 focus:ring focus:ring-blue-200">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Nueva Contraseña (opcional)</label>
+                <input type="password" name="password" placeholder="Dejar vacío para no cambiar" 
+                       class="w-full border rounded px-3 py-2 focus:ring focus:ring-blue-200">
+            </div>
+
+            <div class="flex justify-end gap-2 mt-4">
+                <button type="button" onclick="closeEditProfileModal()" 
+                        class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Cancelar</button>
+                <button type="submit" 
+                        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const sidebar = document.getElementById('sidebar');
@@ -49,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const accordions = document.querySelectorAll('.accordion-btn');
     accordions.forEach(btn => {
         const content = btn.parentElement.nextElementSibling;
-        content.classList.add('open'); // abierto por defecto
+        content.classList.add('close'); 
         btn.addEventListener('click', () => {
             content.classList.toggle('open');
             const icon = btn.querySelector('.accordion-icon');
