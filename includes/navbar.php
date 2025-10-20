@@ -4,7 +4,7 @@
                 <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." class="navbar-shield">
                 <span class="text-xl font-bold text-white">Deportivo Patagones</span>
             </div>
-            <div class="flex items-center space-x-6">
+            <div class="flex items-center space-x-6 text-white">
                 <button>
                     <a class="bg-green-600 hover:bg-green-500 px-4 py-1 rounded-lg font-medium transition" href="index.php">Inicio</a>
                 </button>
