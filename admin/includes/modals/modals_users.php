@@ -38,7 +38,7 @@
 <div id="editUserModal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden z-50">
   <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
     <h3 class="text-xl font-semibold mb-4">Editar Usuario</h3>
-    <form action="users_back/users_process.php?action=edit" method="POST" class="space-y-4">
+    <form id="editUserForm" action="users_back/users_process.php?action=edit" method="POST" class="space-y-4">
       <input type="hidden" name="id" id="edit_user_id">
 
       <div>

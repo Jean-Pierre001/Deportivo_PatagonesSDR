@@ -5,6 +5,9 @@ include 'includes/session.php';
 include 'includes/conn.php';
 ?>
 
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <div class="flex h-screen overflow-hidden">
 
     <!-- Sidebar -->
@@ -24,7 +27,8 @@ include 'includes/conn.php';
             </p>
 
             <!-- Botón Agregar -->
-            <button onclick="openAddUserModal()" class="px-4 py-2 bg-green-500 text-white rounded shadow hover:bg-green-600 mb-4 transition-all">
+            <button onclick="openAddUserModal()" 
+                    class="px-4 py-2 bg-green-500 text-white rounded shadow hover:bg-green-600 mb-4 transition-all">
                 + Agregar Usuario
             </button>
 
@@ -43,8 +47,9 @@ include 'includes/conn.php';
                     </thead>
                     <tbody class="divide-y divide-gray-200">
                         <?php
-                        $stmt = $conn->query("SELECT * FROM users ORDER BY id DESC");
-                        while($user = $stmt->fetch()) {
+                        try {
+                            $stmt = $conn->query("SELECT * FROM users ORDER BY id DESC");
+                            while($user = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
                             <td class="px-6 py-4 font-medium text-gray-900"><?= $user['id']; ?></td>
@@ -75,14 +80,27 @@ include 'includes/conn.php';
                                     Editar
                                 </button>
 
-                                <a href="users_back/users_process.php?action=delete&id=<?= $user['id']; ?>" 
-                                   onclick="return confirm('¿Seguro que deseas eliminar este usuario?')" 
-                                   class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+                                <!-- 🔥 Botón eliminar con SweetAlert -->
+                                <button 
+                                    onclick="confirmDelete(<?= $user['id']; ?>)" 
+                                    class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
                                     Eliminar
-                                </a>
+                                </button>
                             </td>
                         </tr>
-                        <?php } ?>
+                        <?php 
+                            }
+                        } catch (PDOException $e) {
+                            echo "<script>
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error al cargar usuarios',
+                                    text: '".addslashes($e->getMessage())."',
+                                    confirmButtonColor: '#3085d6'
+                                });
+                            </script>";
+                        }
+                        ?>
                     </tbody>
                 </table>
             </div>
@@ -93,5 +111,58 @@ include 'includes/conn.php';
 
     </main>
 </div>
+
+<!-- Confirmación eliminar -->
+<script>
+function confirmDelete(userId) {
+  Swal.fire({
+    title: '¿Eliminar usuario?',
+    text: "Esta acción no se puede deshacer.",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#d33',
+    cancelButtonColor: '#3085d6',
+    confirmButtonText: 'Sí, eliminar',
+    cancelButtonText: 'Cancelar'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      window.location.href = `users_back/users_process.php?action=delete&id=${userId}`;
+    }
+  });
+}
+</script>
+
+<!-- Confirmación solo para Editar -->
+<script>
+const editForm = document.getElementById('editUserForm');
+if (editForm) {
+  editForm.addEventListener('submit', e => {
+    e.preventDefault();
+    Swal.fire({
+      title: '¿Confirmar acción?',
+      text: 'Se aplicarán los cambios al usuario.',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, continuar',
+      cancelButtonText: 'Cancelar'
+    }).then(result => {
+      if (result.isConfirmed) editForm.submit();
+    });
+  });
+}
+</script>
+
+
+<!-- Mostrar mensajes desde users_process.php -->
+<?php if (isset($_GET['status']) && isset($_GET['message'])): ?>
+<script>
+Swal.fire({
+  icon: '<?= $_GET['status'] === "success" ? "success" : "error" ?>',
+  title: '<?= $_GET['status'] === "success" ? "Éxito" : "Error" ?>',
+  text: '<?= htmlspecialchars($_GET["message"]); ?>',
+  confirmButtonColor: '#3085d6'
+});
+</script>
+<?php endif; ?>
 
 <?php include 'includes/footer.php'; ?>
