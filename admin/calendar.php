@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
         locale: 'es',
         themeSystem: 'standard',
         headerToolbar: {
+            // Mantenemos la estructura original para simplicidad
             left: 'prev,next today',
             center: 'title',
             right: 'dayGridMonth,timeGridWeek,timeGridDay'
@@ -49,9 +50,29 @@ document.addEventListener('DOMContentLoaded', function() {
             day: 'Día',        
             prev: 'Anterior',  
             next: 'Siguiente'
-        }, // <--- COMA AÑADIDA
+        },
+        
+        // *******************************************************************
+        // Solución 1: Estilizar el Día de Hoy con Tailwind
+        // FullCalendar aplica la clase 'fc-day-today' al día actual.
+        // Aquí se inyectan clases adicionales para estilizar ese día.
+        // *******************************************************************
+        dayCellClassNames: function(arg) {
+            let classes = "hover:bg-gray-100 transition-colors cursor-pointer rounded-md";
+            
+            // Si es el día de hoy, añadimos clases de Tailwind para resaltarlo
+            if (arg.isToday) {
+                // Puedes ajustar estos colores de Tailwind a tu gusto
+                classes += " !bg-blue-100 !border-blue-300 border-2 shadow-inner"; 
+            }
+            
+            return classes;
+        },
+        // *******************************************************************
+
         navLinks: true,
         dayMaxEvents: true,
+        
         events: [
             <?php
             try {
@@ -61,17 +82,28 @@ document.addEventListener('DOMContentLoaded', function() {
                     WHERE status IN ('pendiente','confirmada')
                 ");
                 while($row = $stmt->fetch()) {
-                    $color = ($row['status'] == 'confirmada') ? '#38d14dff' : '#cf1919ff'; // rojo o amarillo
-                    echo "{ title: '".ucfirst($row['status'])."', start: '".$row['start_date']."', end: '".$row['end_date']."', color: '$color', display: 'block' },";
+                    // Los eventos de día completo no necesitan end_date si es el mismo día.
+                    // Los colores deben coincidir con la descripción de tu HTML:
+                    // Confirmada (rojo/red-500) y Pendiente (amarillo/yellow-400)
+                    $color = ($row['status'] == 'confirmada') ? '#09ac1eff' : '#facc15'; 
+                    $title = ucfirst($row['status']);
+                    $start = $row['start_date'];
+                    $end = $row['end_date'];
+                    
+                    // *******************************************************************
+                    // Solución 2: Rellenar el bloque completo (Full-Day Events)
+                    // Hacemos que el evento sea de 'todo el día' (allDay: true).
+                    // También eliminamos los campos start_time y end_time en la salida JS
+                    // para asegurarnos de que FullCalendar lo trate como un evento de día completo.
+                    // *******************************************************************
+                    echo "{ title: '$title', start: '$start', end: '$end', color: '$color', display: 'background', allDay: true },";
                 }
             } catch(PDOException $e) {
                 echo "console.error('Error al cargar eventos: ".addslashes($e->getMessage())."');";
             }
             ?>
         ],
-        dayCellClassNames: function(arg) {
-            return "hover:bg-gray-100 transition-colors cursor-pointer rounded-md";
-        }
+        
     });
 
     calendar.render();
