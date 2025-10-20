@@ -69,11 +69,11 @@
                 <i class="fas fa-clock w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Reservas Pendientes</span>
             </a>
-            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+            <a href="confirmed.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-check w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Reservas Confirmadas</span>
             </a>
-            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+            <a href="record.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-history w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Historial de Turnos</span>
             </a>
