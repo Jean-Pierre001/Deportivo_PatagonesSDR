@@ -23,10 +23,6 @@
                 <i class="fas fa-home w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Inicio</span>
             </a>
-            <a href="#" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
-                <i class="fas fa-dollar-sign w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Reporte De Ventas</span>
-            </a>
             <a href="users.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-users w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Usuarios</span>

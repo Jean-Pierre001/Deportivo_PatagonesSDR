@@ -22,7 +22,7 @@ include 'includes/conn.php';
             <p class="text-sm text-gray-600 mb-6">Los días en <span class="font-bold text-red-500">rojo</span> tienen reservas confirmadas y en <span class="font-bold text-yellow-400">amarillo</span> las pendientes.</p>
 
             <!-- Calendario -->
-            <div id="calendar" class="flex-1 rounded-lg shadow-lg bg-white p-4"></div>
+            <div id="calendar" class="flex-1 rounded-lg shadow-lg bg-white p-6 -m-2"></div>
         </div>
 
     </main>
@@ -42,6 +42,14 @@ document.addEventListener('DOMContentLoaded', function() {
             center: 'title',
             right: 'dayGridMonth,timeGridWeek,timeGridDay'
         },
+        buttonText: {
+            today: 'Hoy',
+            month: 'Mes',      
+            week: 'Semana',    
+            day: 'Día',        
+            prev: 'Anterior',  
+            next: 'Siguiente'
+        }, // <--- COMA AÑADIDA
         navLinks: true,
         dayMaxEvents: true,
         events: [
@@ -53,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     WHERE status IN ('pendiente','confirmada')
                 ");
                 while($row = $stmt->fetch()) {
-                    $color = ($row['status'] == 'confirmada') ? '#f87171' : '#facc15'; // rojo o amarillo
+                    $color = ($row['status'] == 'confirmada') ? '#38d14dff' : '#cf1919ff'; // rojo o amarillo
                     echo "{ title: '".ucfirst($row['status'])."', start: '".$row['start_date']."', end: '".$row['end_date']."', color: '$color', display: 'block' },";
                 }
             } catch(PDOException $e) {

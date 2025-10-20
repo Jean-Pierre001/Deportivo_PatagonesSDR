@@ -25,7 +25,7 @@ function confirmAction(reservationId, action) {
             // Crear formulario dinámico para enviar POST
             const form = document.createElement('form');
             form.method = 'POST';
-            form.action = 'reservas_acciones.php';
+            form.action = 'confirmed_back/confirmed_process.php';
 
             const inputId = document.createElement('input');
             inputId.type = 'hidden';
