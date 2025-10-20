@@ -2,7 +2,7 @@
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center space-x-2">
                 <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." class="navbar-shield">
-                <span class="text-xl font-bold">Deportivo Patagones</span>
+                <span class="text-xl font-bold text-white">Deportivo Patagones</span>
             </div>
             <div class="flex items-center space-x-6">
                 <button>
