@@ -32,7 +32,7 @@ try {
         if ($user['role'] === 'admin' || $user['role'] == 1) {
             header("Location: admin/index.php");
         } else {
-            header("Location: admin/includes/logout.php");
+            header("Location: index.php");
             //header("Location: index.php");
         }
         exit();

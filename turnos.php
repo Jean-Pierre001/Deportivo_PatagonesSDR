@@ -21,7 +21,7 @@ if (!$space) {
 
 <header class="hero-image-background">
     <div class="container mx-auto px-4 header-content">
-        <h1 id="facility-name-header" class="text-4xl md:text-5xl font-extrabold mb-2 text-white text-shadow-lg">
+        <h1 id="facility-name-header" class="text-4xl md:text-5xl font-extrabold mb-2 text-white text-shadow-lg py-12">
             <?= htmlspecialchars($space['name']) ?>
         </h1>
         <p class="text-gray-200 text-xl font-light">Reserva tu espacio y juega con amigos o entrena para el torneo.</p>

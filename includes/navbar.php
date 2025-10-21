@@ -13,6 +13,7 @@
                     <a href="#instalaciones" class="hover:text-green-400 transition font-medium">Instalaciones</a>
                     <a href="#contacto" class="hover:text-green-400 transition font-medium">Contacto</a>
                     <a href="perfil_pagos.html" class="block px-3 py-2 hover:text-green-400 transition font-medium">Mis reservas</a>
+                    <a href="admin/includes/logout.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Cerrar Sesion</a>
                     <button class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">
                         Mi Cuenta
                     </button>
