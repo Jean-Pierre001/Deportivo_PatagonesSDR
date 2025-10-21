@@ -6,7 +6,7 @@
 
     <!-- Título -->
     <div class="flex items-center space-x-4">
-        <h1 class="text-lg font-semibold text-patagones-text-dark">Sistema De Reservación</h1>
+        <h1 class="text-lg font-semibold text-patagones-text-dark">Sistema de Alquileres</h1>
     </div>
 
     <!-- Lado derecho: iconos y perfil -->
@@ -40,11 +40,11 @@
                  class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg hidden animate-fade-in">
                 <button onclick="openEditProfileModal()" 
                         class="w-full text-left flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">
-                    <i class="fas fa-user-edit mr-2 text-gray-500"></i> Editar Perfil
+                    <i class="fas fa-user-edit mr-2 text-gray-500"></i> Editar perfil
                 </button>
                 <a href="includes/logout.php" 
                    class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition">
-                    <i class="fas fa-sign-out-alt mr-2 text-gray-500"></i> Cerrar Sesión
+                    <i class="fas fa-sign-out-alt mr-2 text-gray-500"></i> Cerrar sesión
                 </a>
             </div>
         </div>

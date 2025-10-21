@@ -58,9 +58,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Colapsar sidebar (solo escritorio)
     collapseBtn.addEventListener('click', () => {
-        const isCollapsed = sidebar.classList.contains('w-16');
+        const isCollapsed = sidebar.classList.contains('w-18');
         if(isCollapsed){
-            sidebar.classList.remove('w-16');
+            sidebar.classList.remove('w-18');
             sidebar.classList.add('w-60');
             collapseBtn.innerHTML = '<i class="fas fa-angle-double-left"></i>';
             document.querySelectorAll('.sidebar-text').forEach(el => el.classList.remove('hidden'));
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function() {
             sidebarCollapsedTitle.classList.add('hidden');
         } else {
             sidebar.classList.remove('w-60');
-            sidebar.classList.add('w-16');
+            sidebar.classList.add('w-18');
             collapseBtn.innerHTML = '<i class="fas fa-angle-double-right"></i>';
             document.querySelectorAll('.sidebar-text').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.accordion-icon').forEach(icon => icon.classList.add('hidden'));

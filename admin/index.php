@@ -104,11 +104,11 @@ include 'includes/conn.php';
             <!-- Widgets -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div class="p-4 bg-green-100 rounded-lg shadow">
-                    <h3 class="text-lg font-semibold">Reservas Hoy</h3>
+                    <h3 class="text-lg font-semibold">Reservas hoy</h3>
                     <p class="text-2xl font-bold mt-2"><?= $reservasHoy ?></p>
                 </div>
                 <div class="p-4 bg-blue-100 rounded-lg shadow">
-                    <h3 class="text-lg font-semibold">Ingresos Este Mes</h3>
+                    <h3 class="text-lg font-semibold">Ingresos este mes</h3>
                     <p class="text-2xl font-bold mt-2">$<?= number_format($ingresosMes,2) ?></p>
                 </div>
             </div>
@@ -116,15 +116,15 @@ include 'includes/conn.php';
             <!-- Gráficas -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="p-4 bg-white rounded-lg shadow border border-gray-300">
-                    <h3 class="text-lg font-semibold mb-4">Ingresos Diarios del Mes</h3>
+                    <h3 class="text-lg font-semibold mb-4">Ingresos diarios del mes</h3>
                     <canvas id="chartIngresos"></canvas>
                 </div>
                 <div class="p-4 bg-white rounded-lg shadow border border-gray-300">
-                    <h3 class="text-lg font-semibold mb-4">Top 5 Canchas Más Alquiladas (Semana)</h3>
+                    <h3 class="text-lg font-semibold mb-4">Top 5 espacios más alquilados (semana)</h3>
                     <canvas id="chartCanchas"></canvas>
                 </div>
                 <div class="p-4 bg-white rounded-lg shadow border border-gray-300 md:col-span-2">
-                    <h3 class="text-lg font-semibold mb-4">Espacios con Mayor Rentabilidad</h3>
+                    <h3 class="text-lg font-semibold mb-4">Espacios con mayor rentabilidad</h3>
                     <canvas id="chartRentabilidad"></canvas>
                 </div>
             </div>

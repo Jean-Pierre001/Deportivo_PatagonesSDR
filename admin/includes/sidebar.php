@@ -40,15 +40,15 @@
         <div class="space-y-1 accordion-content">
             <a href="categories.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-list w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Categorias</span>
+                <span class="sidebar-text">Categorías</span>
             </a>
             <a href="subcategories.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-list-alt w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Subcategorias</span>
+                <span class="sidebar-text">Subcategorías</span>
             </a>
             <a href="spaces.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-building w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Espacios Deportivos</span>
+                <span class="sidebar-text">Espacios deportivos</span>
             </a>
         </div>
 
@@ -63,19 +63,19 @@
         <div class="space-y-1 accordion-content">
             <a href="pending.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-clock w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Reservas Pendientes</span>
+                <span class="sidebar-text">Reservas pendientes</span>
             </a>
             <a href="confirmed.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-check w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Reservas Confirmadas</span>
+                <span class="sidebar-text">Reservas confirmadas</span>
             </a>
             <a href="record.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-history w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Historial de Turnos</span>
+                <span class="sidebar-text">Historial de turnos</span>
             </a>
             <a href="calendar.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-calendar w-4 h-4 mr-3"></i>
-                <span class="sidebar-text">Calendario de Turnos</span>
+                <span class="sidebar-text">Calendario de turnos</span>
             </a>
         </div>
     </nav>
