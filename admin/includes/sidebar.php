@@ -61,7 +61,7 @@
             </button>
         </div>
         <div class="space-y-1 accordion-content">
-            <a href="earrings.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+            <a href="pending.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
                 <i class="fas fa-clock w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Reservas Pendientes</span>
             </a>

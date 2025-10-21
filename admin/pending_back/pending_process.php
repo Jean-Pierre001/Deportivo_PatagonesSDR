@@ -13,7 +13,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $conn->prepare("UPDATE reservations SET status = 'cancelada' WHERE id = ?");
         }
         $stmt->execute([$reservation_id]);
-        header("Location: ../earrings.php"); 
+        header("Location: ../pending.php"); 
         exit;
     } catch(PDOException $e) {
         echo "<script>

@@ -28,68 +28,112 @@ include 'includes/conn.php';
                 + Agregar Subcategoría
             </button>
 
-            <!-- Tabla de Subcategorías -->
-            <div class="overflow-x-auto rounded-lg shadow border border-gray-300 bg-white">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">ID</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Categoría Padre</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Subcategoría Padre</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Descripción</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200">
-                        <?php
-                        try {
-                            $stmt = $conn->query("SELECT sc.*, c.name AS category_name, sp.name AS parent_name 
-                                                  FROM subcategories sc
-                                                  LEFT JOIN categories c ON sc.category_id = c.id
-                                                  LEFT JOIN subcategories sp ON sc.parent_id = sp.id
-                                                  ORDER BY sc.id DESC");
-                            while($sub = $stmt->fetch()) {
-                        ?>
-                        <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4 text-gray-900"><?= $sub['id']; ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['name']); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['category_name']); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['parent_name'] ?? '-'); ?></td>
-                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($sub['description']); ?></td>
-                            <td class="px-6 py-4 flex gap-2">
-                                <button onclick="openEditSubcategoryModal(
-                                    <?= $sub['id']; ?>,
-                                    <?= $sub['category_id']; ?>,
-                                    <?= $sub['parent_id'] ?? 'null'; ?>,
-                                    '<?= addslashes($sub['name']); ?>',
-                                    '<?= addslashes($sub['description']); ?>'
-                                )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
-                                    Editar
-                                </button>
+            <?php
+            try {
+                $stmt = $conn->query("SELECT sc.*, c.name AS category_name 
+                                      FROM subcategories sc
+                                      LEFT JOIN categories c ON sc.category_id = c.id
+                                      ORDER BY sc.parent_id ASC, sc.id ASC");
+                $subcategories = $stmt->fetchAll();
 
-                                <!-- 🔥 Botón eliminar con SweetAlert -->
-                                <button onclick="confirmDelete(<?= $sub['id']; ?>)" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
-                                    Eliminar
-                                </button>
-                            </td>
-                        </tr>
-                        <?php 
+                if ($subcategories) {
+                    $tree = [];
+                    $sub_by_id = [];
+                    foreach ($subcategories as $sub) {
+                        $parent_id = $sub['parent_id'] ?? 0;
+                        $tree[$parent_id][] = $sub;
+                        $sub_by_id[$sub['id']] = $sub;
+                    }
+
+                    function renderChildren($parent_id, $tree, $sub_by_id, $nivel = 1) {
+                        if(isset($tree[$parent_id])) {
+                            foreach($tree[$parent_id] as $sub) {
+                                $padding = $nivel * 20;
+                                $parent_name = $sub['parent_id'] ? $sub_by_id[$sub['parent_id']]['name'] : '-';
+
+                                echo '<tr class="hover:bg-gray-50">';
+                                echo '<td class="px-6 py-3 border" style="padding-left: '.$padding.'px;">'.$sub['id'].'</td>';
+                                echo '<td class="px-6 py-3 border">'.htmlspecialchars($sub['name']).'</td>';
+                                echo '<td class="px-6 py-3 border">'.htmlspecialchars($sub['category_name']).'</td>';
+                                echo '<td class="px-6 py-3 border">'.htmlspecialchars($parent_name).'</td>';
+                                echo '<td class="px-6 py-3 border">'.htmlspecialchars($sub['description']).'</td>';
+                                echo '<td class="px-6 py-3 border flex gap-2">
+                                        <button onclick="openEditSubcategoryModal(
+                                            '.$sub['id'].',
+                                            '.$sub['category_id'].',
+                                            '.($sub['parent_id'] ?? 'null').',
+                                            \''.addslashes($sub['name']).'\',
+                                            \''.addslashes($sub['description']).'\'
+                                        )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
+                                            Editar
+                                        </button>
+                                        <button onclick="confirmDelete('.$sub['id'].')" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+                                            Eliminar
+                                        </button>
+                                      </td>';
+                                echo '</tr>';
+
+                                renderChildren($sub['id'], $tree, $sub_by_id, $nivel + 1);
                             }
-                        } catch (PDOException $e) {
-                            echo "<script>
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error al cargar subcategorías',
-                                    text: '".addslashes($e->getMessage())."',
-                                    confirmButtonColor: '#3085d6'
-                                });
-                            </script>";
                         }
-                        ?>
-                    </tbody>
-                </table>
-            </div>
+                    }
+
+                    foreach($tree[0] as $parent) {
+                        echo '<div class="mb-6 border rounded-lg shadow-lg overflow-hidden">';
+                        echo '<div class="bg-gray-50 px-4 py-2 font-bold text-lg flex justify-between items-center gap-2">
+                                <span>'.htmlspecialchars($parent['name']).'</span>
+                                <div class="flex gap-2">
+                                    <a href="javascript:void(0)" onclick="openAddSubcategoryModal('.$parent['id'].', '.$parent['category_id'].')" 
+                                       class="text-white bg-green-600 hover:bg-green-800 px-3 py-1 rounded-md text-sm flex items-center justify-center transition">
+                                       <i class="fa-solid fa-plus mr-1"></i> Agregar Hija
+                                    </a>
+                                    <a href="javascript:void(0)" onclick="openEditSubcategoryModal(
+                                        '.$parent['id'].',
+                                        '.$parent['category_id'].',
+                                        null,
+                                        \''.addslashes($parent['name']).'\',
+                                        \''.addslashes($parent['description']).'\' 
+                                    )" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md text-sm flex items-center justify-center transition">
+                                        <i class="fa-solid fa-pen mr-1"></i> Editar
+                                    </a>
+                                    <a href="javascript:void(0)" onclick="confirmDelete('.$parent['id'].')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md text-sm flex items-center justify-center transition">
+                                        <i class="fa-solid fa-trash mr-1"></i> Eliminar
+                                    </a>
+                                </div>
+                              </div>';
+                        echo '<div class="overflow-x-auto">';
+                        echo '<table class="min-w-full text-sm text-gray-700 border-collapse">';
+                        echo '<thead class="bg-gray-200 text-gray-800 uppercase text-xs font-semibold border-b border-gray-300">
+                                <tr>
+                                    <th class="px-6 py-3 border">ID</th>
+                                    <th class="px-6 py-3 border">Nombre</th>
+                                    <th class="px-6 py-3 border">Categoría Padre</th>
+                                    <th class="px-6 py-3 border">Subcategoría Padre</th>
+                                    <th class="px-6 py-3 border">Descripción</th>
+                                    <th class="px-6 py-3 border text-center">Acciones</th>
+                                </tr>
+                              </thead>';
+                        echo '<tbody>';
+
+                        renderChildren($parent['id'], $tree, $sub_by_id);
+
+                        echo '</tbody></table></div></div>';
+                    }
+
+                } else {
+                    echo "<p class='text-center text-gray-500'>No hay subcategorías registradas</p>";
+                }
+            } catch (PDOException $e) {
+                echo "<script>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error al cargar subcategorías',
+                        text: '".addslashes($e->getMessage())."',
+                        confirmButtonColor: '#3085d6'
+                    });
+                </script>";
+            }
+            ?>
         </div>
 
         <!-- Modals -->

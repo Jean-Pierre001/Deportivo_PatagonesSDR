@@ -5,7 +5,7 @@
         <form action="subcategories_back/subcategories_process.php?action=add" method="POST" class="space-y-4">
             <div>
                 <label class="block text-sm font-medium mb-1">Categoría Padre</label>
-                <select name="category_id" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-400 focus:outline-none" required>
+                <select name="category_id" id="add_category_id" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-400 focus:outline-none" required>
                     <option value="">Selecciona una categoría</option>
                     <?php
                     $cats = $conn->query("SELECT * FROM categories ORDER BY name");
@@ -18,7 +18,7 @@
 
             <div>
                 <label class="block text-sm font-medium mb-1">Subcategoría Padre (opcional)</label>
-                <select name="parent_id" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-400 focus:outline-none">
+                <select name="parent_id" id="add_parent_id" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-400 focus:outline-none">
                     <option value="">Ninguna</option>
                     <?php
                     $subs = $conn->query("SELECT * FROM subcategories ORDER BY name");
@@ -99,21 +99,27 @@
 </div>
 
 <script>
-function openAddSubcategoryModal() {
+function openAddSubcategoryModal(parent_id = null, category_id = null) {
     const modal = document.getElementById('modalAddSubcategory');
     modal.classList.remove('hidden');
     setTimeout(() => modal.querySelector('div').classList.add('scale-100'), 10);
+
+    if (category_id) modal.querySelector('#add_category_id').value = category_id;
+    if (parent_id) modal.querySelector('#add_parent_id').value = parent_id;
 }
+
 function openEditSubcategoryModal(id, category_id, parent_id, name, description) {
     const modal = document.getElementById('modalEditSubcategory');
     modal.classList.remove('hidden');
     setTimeout(() => modal.querySelector('div').classList.add('scale-100'), 10);
+
     document.getElementById('edit_subcategory_id').value = id;
     document.getElementById('edit_category_id').value = category_id;
     document.getElementById('edit_parent_id').value = parent_id ?? '';
     document.getElementById('edit_subcategory_name').value = name;
     document.getElementById('edit_subcategory_description').value = description;
 }
+
 function closeModal(modalId) {
     const modal = document.getElementById(modalId);
     const container = modal.querySelector('div');
