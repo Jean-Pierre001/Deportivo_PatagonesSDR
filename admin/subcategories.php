@@ -57,20 +57,28 @@ include 'includes/conn.php';
                                 echo '<td class="px-6 py-3 border">'.htmlspecialchars($sub['category_name']).'</td>';
                                 echo '<td class="px-6 py-3 border">'.htmlspecialchars($parent_name).'</td>';
                                 echo '<td class="px-6 py-3 border">'.htmlspecialchars($sub['description']).'</td>';
-                                echo '<td class="px-6 py-3 border flex gap-2">
-                                        <button onclick="openEditSubcategoryModal(
+                                echo '<td class="px-6 py-3 border flex gap-2">';
+
+                                // Botón para agregar hija
+                                echo '<button onclick="openAddSubSubcategoryModal('.$sub['id'].','.$sub['category_id'].',\''.addslashes($sub['name']).'\',\''.addslashes($sub['category_name']).'\')" 
+                                        class="px-3 py-1 bg-green-600 text-white rounded shadow hover:bg-green-700 text-xs transition-all">
+                                        + Hija
+                                      </button>';
+
+                                // Botones Editar y Eliminar
+                                echo '<button onclick="openEditSubcategoryModal(
                                             '.$sub['id'].',
                                             '.$sub['category_id'].',
                                             '.($sub['parent_id'] ?? 'null').',
                                             \''.addslashes($sub['name']).'\',
-                                            \''.addslashes($sub['description']).'\'
-                                        )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
+                                            \''.addslashes($sub['description']).'\' )"
+                                            class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
                                             Editar
-                                        </button>
-                                        <button onclick="confirmDelete('.$sub['id'].')" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+                                      </button>';
+                                echo '<button onclick="confirmDelete('.$sub['id'].')" class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
                                             Eliminar
-                                        </button>
-                                      </td>';
+                                      </button>';
+                                echo '</td>';
                                 echo '</tr>';
 
                                 renderChildren($sub['id'], $tree, $sub_by_id, $nivel + 1);
