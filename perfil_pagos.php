@@ -100,7 +100,7 @@
     <?php include 'includes/footer.php'; ?>
         
     <script src="assets/js/index.js"></script>
-    <script src="perfil_pagos.js"></script>
+    <script src="assets/js/perfil_pagos.js"></script>
 
 </body>
 </html>

@@ -271,7 +271,7 @@
 
     <?php include 'includes/footer.php'; ?>
     
-    <script src="turnos.js"></script>
+    <script src="assets\js\turnos.js"></script>
 
 </body>
 </html>
