@@ -28,6 +28,11 @@
                 <input type="time" name="end_time" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-400 focus:outline-none" required>
             </div>
 
+            <div class="flex items-center gap-2">
+                <input type="checkbox" name="full_day" id="add_full_day" class="h-4 w-4">
+                <label for="add_full_day" class="text-sm font-medium">Día completo</label>
+            </div>
+
             <div class="flex justify-end gap-3 mt-4">
                 <button type="button" onclick="closeModal('modalAddAvailability')" class="px-5 py-2 bg-gray-300 rounded-lg hover:bg-gray-400 transition-all">Cancelar</button>
                 <button type="submit" class="px-5 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all">Agregar</button>
@@ -67,6 +72,11 @@
                 <input type="time" name="end_time" id="edit_end_time" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none" required>
             </div>
 
+            <div class="flex items-center gap-2">
+                <input type="checkbox" name="full_day" id="edit_full_day" class="h-4 w-4">
+                <label for="edit_full_day" class="text-sm font-medium">Día completo</label>
+            </div>
+
             <div class="flex justify-end gap-3 mt-4">
                 <button type="button" onclick="closeModal('modalEditAvailability')" class="px-5 py-2 bg-gray-300 rounded-lg hover:bg-gray-400 transition-all">Cancelar</button>
                 <button type="submit" class="px-5 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all">Guardar</button>
@@ -82,7 +92,7 @@ function openAddAvailabilityModal() {
     setTimeout(() => modal.querySelector('div').classList.add('scale-100'), 10);
 }
 
-function openEditAvailabilityModal(id, day, start, end) {
+function openEditAvailabilityModal(id, day, start, end, full_day) {
     const modal = document.getElementById('modalEditAvailability');
     modal.classList.remove('hidden');
     setTimeout(() => modal.querySelector('div').classList.add('scale-100'), 10);
@@ -90,6 +100,7 @@ function openEditAvailabilityModal(id, day, start, end) {
     document.getElementById('edit_day_of_week').value = day;
     document.getElementById('edit_start_time').value = start;
     document.getElementById('edit_end_time').value = end;
+    document.getElementById('edit_full_day').checked = full_day ? true : false;
 }
 
 function closeModal(modalId) {

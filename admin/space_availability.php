@@ -50,6 +50,7 @@ $availability = $stmt2->fetchAll();
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Día</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Hora Inicio</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Hora Fin</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Día Completo</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Acciones</th>
                         </tr>
                     </thead>
@@ -59,12 +60,14 @@ $availability = $stmt2->fetchAll();
                             <td class="px-6 py-4 text-gray-900"><?= ucfirst($av['day_of_week']); ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= $av['start_time']; ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= $av['end_time']; ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= $av['full_day'] ? 'Sí' : 'No'; ?></td>
                             <td class="px-6 py-4 flex gap-2">
                                 <button onclick="openEditAvailabilityModal(
                                     <?= $av['id']; ?>,
                                     '<?= $av['day_of_week']; ?>',
                                     '<?= $av['start_time']; ?>',
-                                    '<?= $av['end_time']; ?>'
+                                    '<?= $av['end_time']; ?>',
+                                    <?= $av['full_day']; ?>
                                 )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
                                     Editar
                                 </button>
