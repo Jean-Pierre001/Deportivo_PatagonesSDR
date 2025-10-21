@@ -1,5 +1,5 @@
 <!-- Modal Agregar Horario -->
-<div id="modalAddAvailability" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden transition-opacity">
+<div id="modalAddAvailability" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden transition-opacity z-[9999]">
     <div class="bg-white rounded-xl w-full max-w-2xl p-8 shadow-2xl transform transition-transform scale-95">
         <h3 class="text-2xl font-semibold mb-6">Agregar Horario</h3>
         <form action="space_availability_back/space_availability_back.php?action=add" method="POST" class="space-y-4">

@@ -1,5 +1,5 @@
 <!-- Modal Agregar Usuario -->
-<div id="addUserModal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden z-50">
+<div id="addUserModal" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden z-[9999]">
   <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
     <h3 class="text-xl font-semibold mb-4">Agregar Usuario</h3>
     <form action="users_back/users_process.php?action=add" method="POST" class="space-y-4">
