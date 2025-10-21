@@ -1,15 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reserva de Turnos - Club Patagones</title>
-    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    
+ <?php include 'includes/header.php'; ?>
+
     <script>
         tailwind.config = {
             theme: {
@@ -49,36 +39,7 @@
             position: relative;
             z-index: 10;
         }
-        
-        /* --- ESTILOS DEL NAVBAR (ESENCIALES PARA SCROLL) --- */
-        .navbar {
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-            background-color: transparent; 
-            box-shadow: none;
-        }
-
-        .nav-hidden {
-            /* PROPIEDADES AÑADIDAS: Oculta y mueve el navbar hacia arriba */
-            transform: translateY(-100%); 
-            opacity: 0;                   
-            transition: all 0.3s ease;
-            
-            background-color: transparent;
-            box-shadow: none;
-        }
-        
-        .nav-visible {
-            /* PROPIEDADES AÑADIDAS: Hace que el navbar aparezca y sea opaco */
-            transform: translateY(0);    
-            opacity: 1;                  
-
-            /* Fondo negro sólido al hacer scroll */
-            background-color: rgba(17, 24, 39, 0.95); /* gray-900 con ligera transparencia */
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
-        }
-
+    
         /* --- Estilos de Slots y Calendario (se mantienen) --- */
         .time-slot {
             transition: all 0.2s ease;
@@ -126,69 +87,13 @@
             background-color: #10B981; /* primary - green */
         }
         
-        .mobile-menu {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
-        .mobile-menu.open {
-            max-height: 500px;
-            transition: max-height 0.5s ease-in;
-        }
-        .hamburger {
-            transition: all 0.3s ease;
-        }
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
     </style>
 </head>
 
 <body class="bg-gray-50"> 
-    <nav id="mainNav" class="fixed w-full z-50 nav-hidden navbar">
-        <div class="container mx-auto px-4 py-3">
-            <div class="flex justify-between items-center">
-                <div class="flex items-center space-x-3">
-                    <img src="http://static.photos/sport/200x200/1" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
-                    <span class="text-xl font-bold hidden md:block text-white">Patagones Sports</span>
-                </div>
-                
-                <div class="hidden md:flex items-center space-x-6">
-                    <a href="indexnuevo.html" class="hover:text-primary transition font-medium text-white">Inicio</a>
-                    <a href="indexnuevo.html#instalaciones" class="hover:text-primary transition font-medium text-white">Instalaciones</a>
-                    <a href="indexnuevo.html#contacto" class="hover:text-primary transition font-medium text-white">Contacto</a>
-                    <button class="bg-primary hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl text-white">
-                        Mi Cuenta
-                    </button>
-                </div>
-                
-                <button id="mobileMenuButton" class="md:hidden focus:outline-none">
-                    <div class="hamburger w-6 flex flex-col justify-between items-end h-5">
-                        <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
-                        <span class="block w-4/5 h-0.5 bg-white rounded transform transition duration-300"></span>
-                        <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
-                    </div>
-                </button>
-            </div>
-            
-            <div id="mobileMenu" class="mobile-menu md:hidden bg-white mt-2 rounded-lg shadow-lg text-gray-700">
-                <div class="pt-4 pb-2 space-y-3">
-                    <a href="indexnuevo.html" class="block px-3 py-2 hover:text-primary transition font-medium">Inicio</a>
-                    <a href="indexnuevo.html#instalaciones" class="block px-3 py-2 hover:text-primary transition font-medium">Instalaciones</a>
-                    <a href="indexnuevo.html#contacto" class="block px-3 py-2 hover:text-primary transition font-medium">Contacto</a>
-                    <button class="w-full bg-primary hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl mt-2 text-white">
-                        Mi Cuenta
-                    </button>
-                </div>
-            </div>
-        </div>  
-    </nav>
+    
+    <?php include 'includes/navbar.php'; ?>        
+
     <header class="hero-image-background">
         <div class="container mx-auto px-4 header-content">
             <h1 id="facility-name-header" class="text-4xl md:text-5xl font-extrabold mb-2 text-white text-shadow-lg">Canchas de Fútbol</h1>
@@ -363,12 +268,10 @@
             </div>
         </div>
     </div>
+
+    <?php include 'includes/footer.php'; ?>
     
     <script src="turnos.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            feather.replace(); // Inicializar íconos
-        });
-    </script>
+
 </body>
 </html>

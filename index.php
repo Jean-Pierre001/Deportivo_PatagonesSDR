@@ -155,6 +155,6 @@
     </section>
 
     <?php include 'includes/footer.php'; ?>
-    <script src="assets/js/index.js"></script>
+    
 </body>
 </html>

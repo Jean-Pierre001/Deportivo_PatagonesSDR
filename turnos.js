@@ -481,7 +481,6 @@ function addEventListeners() {
     });
 }
 
-
 function init() {
     // 1. Cargar datos de la instalación (incluye lectura de URL)
     loadFacilityData();
@@ -503,4 +502,8 @@ function init() {
 document.addEventListener('DOMContentLoaded', () => {
     // feather.replace(); // No necesario si ya está en turnos.html, pero no molesta
     init(); // Ejecutar la función principal de inicialización
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    feather.replace(); // Inicializar íconos
 });
