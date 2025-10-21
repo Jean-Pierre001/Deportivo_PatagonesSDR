@@ -9,6 +9,11 @@
             </div>
 
             <div>
+                <label class="block text-sm font-medium mb-1">Teléfono Encargado (opcional)</label>
+                <input type="text" name="attendant_phone" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-400 focus:outline-none" placeholder="Ej: 12345678">
+            </div>
+
+            <div>
                 <label class="block text-sm font-medium mb-1">Categoría</label>
                 <select name="category_id" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-green-400 focus:outline-none" required>
                     <option value="">Seleccione categoría</option>
@@ -65,6 +70,11 @@
             </div>
 
             <div>
+                <label class="block text-sm font-medium mb-1">Teléfono Encargado (opcional)</label>
+                <input type="text" name="attendant_phone" id="edit_space_attendant_phone" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none" placeholder="Ej: 12345678">
+            </div>
+
+            <div>
                 <label class="block text-sm font-medium mb-1">Categoría</label>
                 <select name="category_id" id="edit_space_category" class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-400 focus:outline-none" required>
                     <option value="">Seleccione categoría</option>
@@ -114,12 +124,13 @@ function openAddSpaceModal() {
     modal.classList.remove('hidden');
     setTimeout(() => modal.querySelector('div').classList.add('scale-100'), 10);
 }
-function openEditSpaceModal(id, category_id, subcategory_id, name, price, disable_start, disable_end) {
+function openEditSpaceModal(id, category_id, subcategory_id, name, price, disable_start, disable_end, attendant_phone) {
     const modal = document.getElementById('modalEditSpace');
     modal.classList.remove('hidden');
     setTimeout(() => modal.querySelector('div').classList.add('scale-100'), 10);
     document.getElementById('edit_space_id').value = id;
     document.getElementById('edit_space_name').value = name;
+    document.getElementById('edit_space_attendant_phone').value = attendant_phone ?? '';
     document.getElementById('edit_space_category').value = category_id;
     document.getElementById('edit_space_subcategory').value = subcategory_id ?? '';
     document.getElementById('edit_space_price').value = price;

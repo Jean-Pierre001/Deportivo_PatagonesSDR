@@ -9,6 +9,7 @@ try {
         $category_id = intval($_POST['category_id'] ?? 0);
         $subcategory_id = !empty($_POST['subcategory_id']) ? intval($_POST['subcategory_id']) : null;
         $base_price = floatval($_POST['base_price'] ?? 0);
+        $attendant_phone = $_POST['attendant_phone'] ?? null;
 
         // Imagen opcional
         $image_path = null;
@@ -19,8 +20,8 @@ try {
             $image_path = "uploads/spaces/$filename";
         }
 
-        $stmt = $conn->prepare("INSERT INTO spaces (category_id, subcategory_id, name, base_price, image, is_active) VALUES (?, ?, ?, ?, ?, 1)");
-        $stmt->execute([$category_id, $subcategory_id, $name, $base_price, $image_path]);
+        $stmt = $conn->prepare("INSERT INTO spaces (category_id, subcategory_id, name, base_price, image, is_active, attendant_phone) VALUES (?, ?, ?, ?, ?, 1, ?)");
+        $stmt->execute([$category_id, $subcategory_id, $name, $base_price, $image_path, $attendant_phone]);
 
         header("Location: ../spaces.php?status=success&message=Espacio agregado correctamente");
         exit;
@@ -32,6 +33,7 @@ try {
         $category_id = intval($_POST['category_id'] ?? 0);
         $subcategory_id = !empty($_POST['subcategory_id']) ? intval($_POST['subcategory_id']) : null;
         $base_price = floatval($_POST['base_price'] ?? 0);
+        $attendant_phone = $_POST['attendant_phone'] ?? null;
 
         $image_set = '';
         if (isset($_FILES['image']) && $_FILES['image']['error'] === 0) {
@@ -43,11 +45,11 @@ try {
         }
 
         if ($image_set) {
-            $stmt = $conn->prepare("UPDATE spaces SET category_id=?, subcategory_id=?, name=?, base_price=? $image_set WHERE id=?");
-            $stmt->execute([$category_id, $subcategory_id, $name, $base_price, $image_path, $id]);
+            $stmt = $conn->prepare("UPDATE spaces SET category_id=?, subcategory_id=?, name=?, base_price=? $image_set, attendant_phone=? WHERE id=?");
+            $stmt->execute([$category_id, $subcategory_id, $name, $base_price, $image_path, $attendant_phone, $id]);
         } else {
-            $stmt = $conn->prepare("UPDATE spaces SET category_id=?, subcategory_id=?, name=?, base_price=? WHERE id=?");
-            $stmt->execute([$category_id, $subcategory_id, $name, $base_price, $id]);
+            $stmt = $conn->prepare("UPDATE spaces SET category_id=?, subcategory_id=?, name=?, base_price=?, attendant_phone=? WHERE id=?");
+            $stmt->execute([$category_id, $subcategory_id, $name, $base_price, $attendant_phone, $id]);
         }
 
         header("Location: ../spaces.php?status=success&message=Espacio actualizado correctamente");

@@ -35,6 +35,7 @@ include 'includes/conn.php';
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">ID</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
+                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Teléfono Encargado</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Categoría</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Subcategoría</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Precio Base</th>
@@ -55,6 +56,7 @@ include 'includes/conn.php';
                         <tr class="hover:bg-gray-100 transition-colors">
                             <td class="px-6 py-4 text-gray-900"><?= $space['id']; ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['name']); ?></td>
+                            <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['attendant_phone'] ?? '-'); ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['category_name']); ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['subcategory_name'] ?? '-'); ?></td>
                             <td class="px-6 py-4 text-gray-900">$<?= number_format($space['base_price'],2); ?></td>
@@ -71,7 +73,8 @@ include 'includes/conn.php';
                                     '<?= addslashes($space['name']); ?>',
                                     <?= $space['base_price']; ?>,
                                     '<?= $space['disable_start'] ?? ''; ?>',
-                                    '<?= $space['disable_end'] ?? ''; ?>'
+                                    '<?= $space['disable_end'] ?? ''; ?>',
+                                    '<?= addslashes($space['attendant_phone'] ?? ''); ?>'
                                 )" class="px-3 py-1 bg-blue-600 text-white rounded shadow hover:bg-blue-700 text-xs transition-all">
                                     Editar
                                 </button>
