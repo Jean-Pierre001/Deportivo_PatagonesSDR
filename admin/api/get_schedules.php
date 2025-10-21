@@ -44,7 +44,7 @@ try {
     }
 
     $result = [];
-    $interval_minutes = 30;
+    $interval_minutes = 60;
     $interval_seconds = $interval_minutes * 60; 
 
     // 2. Preparamos la sentencia de reservas FUERA del bucle para eficiencia
