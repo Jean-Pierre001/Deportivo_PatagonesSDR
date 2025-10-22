@@ -120,7 +120,14 @@ if (!$space) {
                     <form id="reservation-form" action="reserve.php" method="POST" target="_blank">
                         <input type="hidden" name="space_id" value="<?= $space_id ?>">
                         <input type="hidden" name="slots_data" id="slots-data">
-                        <button id="go-to-checkout-btn" disabled class="w-full bg-primary hover:bg-green-700 text-white py-3 rounded-xl font-bold transition-colors shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed">
+                        
+                        <!-- Campos ocultos que completará el modal -->
+                        <input type="hidden" name="customer_name" id="customer_name">
+                        <input type="hidden" name="customer_phone" id="customer_phone">
+
+                        <button id="go-to-checkout-btn" disabled 
+                            type="button"
+                            class="w-full bg-primary hover:bg-green-700 text-white py-3 rounded-xl font-bold transition-colors shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed">
                             Continuar al Pago
                         </button>
                     </form>
@@ -132,6 +139,7 @@ if (!$space) {
 </main>
 
 <?php include 'includes/footer.php'; ?>
+<?php include 'includes/modals/modals_shifts.php'; ?>
 
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
@@ -298,7 +306,6 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     feather.replace();
 });
 </script>
-
 
 </body>
 </html>

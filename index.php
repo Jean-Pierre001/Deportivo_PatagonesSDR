@@ -144,7 +144,7 @@
                             </div>
 
                             <?php if ($isActive): ?>
-                                <a href="turnos.php?space_id=<?= $space['id'] ?>"
+                                <a href="shifts.php?space_id=<?= $space['id'] ?>"
                                    class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition flex items-center justify-center space-x-2 text-center"
                                    role="button">
                                     <i data-feather="calendar" class="w-4 h-4"></i>
