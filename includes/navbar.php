@@ -9,7 +9,7 @@
                 
                 <!-- Desktop Navigation -->
                 <div class="hidden md:flex items-center space-x-6">
-                    <a href="#" class="hover:text-green-400 transition font-medium">Inicio</a>
+                    <a href="index.php" class="hover:text-green-400 transition font-medium">Inicio</a>
                     <a href="#instalaciones" class="hover:text-green-400 transition font-medium">Instalaciones</a>
                     <a href="#contacto" class="hover:text-green-400 transition font-medium">Contacto</a>
                     <a href="perfil_pagos.html" class="block px-3 py-2 hover:text-green-400 transition font-medium">Mis reservas</a>
