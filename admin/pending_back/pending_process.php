@@ -1,6 +1,6 @@
 <?php
-include 'includes/session.php';
-include 'includes/conn.php';
+include '../includes/session.php';
+include '../includes/conn.php';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'];

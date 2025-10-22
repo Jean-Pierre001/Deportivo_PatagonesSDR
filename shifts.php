@@ -142,7 +142,14 @@ document.addEventListener('DOMContentLoaded', async function() {
             left: 'prev,next today',
             center: 'title',
             right: 'dayGridMonth,timeGridWeek,timeGridDay'
-        },
+            },
+            buttonText: {
+                today: 'Hoy',
+                month: 'Mes',
+                week: 'Semana',
+                day: 'Día'
+            },        
+
         dayCellClassNames: function(arg) {
             let classes = "hover:bg-gray-100 transition-colors cursor-pointer rounded-md";
             if (arg.isToday) classes += " !bg-blue-100 !border-blue-300 border-2 shadow-inner";
