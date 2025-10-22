@@ -1,8 +1,10 @@
 <?php
 // includes/session.php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-// Regenerar ID cada 5 minutos
+// Regenerar ID de sesión cada 5 minutos
 if (!isset($_SESSION['last_regen'])) {
     $_SESSION['last_regen'] = time();
 } elseif (time() - $_SESSION['last_regen'] > 300) {
@@ -10,33 +12,37 @@ if (!isset($_SESSION['last_regen'])) {
     $_SESSION['last_regen'] = time();
 }
 
-// Verificar sesión activa
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../../login.php");
-    exit();
+// 🔒 Verificar sesión activa (solo si la página lo requiere)
+if (!isset($_SESSION['customer_id'])) {
+    // Si la sesión no está iniciada, no redirige — solo impide acceso a contenido protegido
+    $session_active = false;
+} else {
+    $session_active = true;
+    $customer_id   = $_SESSION['customer_id'];
+    $customer_name = $_SESSION['customer_name'] ?? '';
+    $customer_tel  = $_SESSION['customer_tel'] ?? '';
+    $customer_email = $_SESSION['customer_email'] ?? '';
 }
 
-// Variables globales de sesión
-$user_id   = $_SESSION['user_id'];
-$username  = $_SESSION['username'];
-$user_role = $_SESSION['role'];
-
-// Validar IP
-if (!isset($_SESSION['ip_address'])) {
+// Validar IP (protección básica)
+if (isset($_SESSION['ip_address'])) {
+    if ($_SESSION['ip_address'] !== $_SERVER['REMOTE_ADDR']) {
+        session_unset();
+        session_destroy();
+        $session_active = false;
+    }
+} else {
     $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
-} elseif ($_SESSION['ip_address'] !== $_SERVER['REMOTE_ADDR']) {
-    session_unset();
-    session_destroy();
-    header("Location: ../../login.php");
-    exit();
 }
 
-// Validar navegador
-if (!isset($_SESSION['user_agent'])) {
+// Validar navegador (protección básica)
+if (isset($_SESSION['user_agent'])) {
+    if ($_SESSION['user_agent'] !== $_SERVER['HTTP_USER_AGENT']) {
+        session_unset();
+        session_destroy();
+        $session_active = false;
+    }
+} else {
     $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'];
-} elseif ($_SESSION['user_agent'] !== $_SERVER['HTTP_USER_AGENT']) {
-    session_unset();
-    session_destroy();
-    header("Location: ../../login.php");
-    exit();
 }
+?>

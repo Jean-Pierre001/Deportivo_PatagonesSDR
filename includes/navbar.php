@@ -1,45 +1,141 @@
-    <!-- Navbar - Initially Hidden -->
-    <nav id="mainNav" class="fixed w-full text-white z-50 nav-hidden">
-        <div class="container mx-auto px-4 py-3">
-            <div class="flex justify-between items-center">
-                <div class="flex items-center space-x-3">
-                    <img src="assets\img\escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
-                    <span class="text-xl font-bold hidden md:block">Patagones Sports</span>
-                </div>
-                
-                <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-6">
-                    <a href="index.php" class="hover:text-green-400 transition font-medium">Inicio</a>
-                    <a href="#instalaciones" class="hover:text-green-400 transition font-medium">Instalaciones</a>
-                    <a href="#contacto" class="hover:text-green-400 transition font-medium">Contacto</a>
-                    <a href="perfil_pagos.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Mis reservas</a>
-                    <a href="admin/includes/logout.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Cerrar Sesion</a>
-                    <button class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">
-                        Mi Cuenta
-                    </button>
-                </div>
-                
-                <!-- Mobile Menu Button -->
-                <button id="mobileMenuButton" class="md:hidden focus:outline-none">
-                    <div class="hamburger w-6 flex flex-col justify-between items-end h-5">
-                        <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
-                        <span class="block w-4/5 h-0.5 bg-white rounded transform transition duration-300"></span>
-                        <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
-                    </div>
-                </button>
+<?php
+// Asegurar que la sesión esté iniciada
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
+
+<!-- Navbar -->
+<nav id="mainNav" class="fixed w-full text-white z-50 nav-hidden">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3">
+            <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
+            <span class="text-xl font-bold hidden md:block">Patagones Sports</span>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center space-x-6">
+            <a href="index.php" class="hover:text-green-400 transition font-medium">Inicio</a>
+            <a href="#instalaciones" class="hover:text-green-400 transition font-medium">Instalaciones</a>
+            <a href="#contacto" class="hover:text-green-400 transition font-medium">Contacto</a>
+
+            <?php if (isset($_SESSION['customer_id'])): ?>
+                <a href="customers.php" class="hover:text-green-400 transition font-medium">Mi Cuenta</a>
+                <a href="admin/includes/logout.php" class="hover:text-red-400 transition font-medium">Cerrar Sesión</a>
+            <?php else: ?>
+                <button id="openAccountModal" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">Iniciar Sesión</button>
+            <?php endif; ?>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuButton" class="md:hidden focus:outline-none">
+            <div class="hamburger w-6 flex flex-col justify-between items-end h-5">
+                <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
+                <span class="block w-4/5 h-0.5 bg-white rounded transform transition duration-300"></span>
+                <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
             </div>
-            
-            <!-- Mobile Navigation -->
-            <div id="mobileMenu" class="mobile-menu md:hidden">
-                <div class="pt-4 pb-2 space-y-3">
-                    <a href="#" class="block px-3 py-2 hover:text-green-400 transition font-medium">Inicio</a>
-                    <a href="#instalaciones" class="block px-3 py-2 hover:text-green-400 transition font-medium">Instalaciones</a>
-                    <a href="#contacto" class="block px-3 py-2 hover:text-green-400 transition font-medium">Contacto</a>
-                    <a href="perfil_pagos.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Mis reservas</a>
-                    <button class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl mt-2">
-                        Mi Cuenta
-                    </button>
-                </div>
-            </div>
-        </div>  
-    </nav>
+        </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu" class="mobile-menu md:hidden hidden">
+        <div class="pt-4 pb-2 space-y-3">
+            <a href="index.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Inicio</a>
+            <a href="#instalaciones" class="block px-3 py-2 hover:text-green-400 transition font-medium">Instalaciones</a>
+            <a href="#contacto" class="block px-3 py-2 hover:text-green-400 transition font-medium">Contacto</a>
+
+            <?php if (isset($_SESSION['customer_id'])): ?>
+                <a href="customers.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Mi Cuenta</a>
+                <a href="admin/includes/logout.php" class="block px-3 py-2 hover:text-red-400 transition font-medium">Cerrar Sesión</a>
+            <?php else: ?>
+                <button id="openAccountModalMobile" class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl mt-2">Iniciar Sesión</button>
+            <?php endif; ?>
+        </div>
+    </div>
+</nav>
+
+<!-- Modal Login / Registro -->
+<div id="accountModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50 transition-opacity duration-300">
+    <div class="bg-white rounded-2xl shadow-2xl w-11/12 max-w-md p-6 relative transform scale-95 transition-transform duration-300">
+        <!-- Cerrar -->
+        <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-2xl font-bold">&times;</button>
+        <h2 class="text-2xl font-bold text-center mb-4 text-green-600">Bienvenido</h2>
+
+        <!-- Tabs -->
+        <div class="flex justify-around mb-6 border-b-2 border-gray-200">
+            <button id="loginTab" class="font-semibold border-b-2 border-green-600 pb-2 text-green-600 transition">Iniciar Sesión</button>
+            <button id="registerTab" class="font-semibold border-b-2 border-transparent pb-2 text-gray-500 hover:text-green-600 transition">Registrarse</button>
+        </div>
+
+        <!-- Login -->
+        <div id="loginContent">
+            <form action="customers_back/login_process.php" method="POST" class="space-y-4">
+                <input type="text" name="full_name" placeholder="Nombre completo" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <input type="password" name="password" placeholder="Contraseña" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Iniciar Sesión</button>
+            </form>
+        </div>
+
+        <!-- Registro -->
+        <div id="registerContent" class="hidden">
+            <form action="customers_back/register_process.php" method="POST" enctype="multipart/form-data" class="space-y-4">
+                <input type="text" name="full_name" placeholder="Nombre completo" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <input type="password" name="password" placeholder="Contraseña" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <input type="text" name="phone" placeholder="Teléfono" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <input type="email" name="email" placeholder="Correo (opcional)" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400">
+                <input type="file" name="profile_photo" accept="image/*" class="w-full border p-2 rounded-xl">
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Crear Cuenta</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("accountModal");
+    const openButtons = [document.getElementById("openAccountModal"), document.getElementById("openAccountModalMobile")];
+    const closeModal = document.getElementById("closeModal");
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const loginContent = document.getElementById("loginContent");
+    const registerContent = document.getElementById("registerContent");
+    const mobileMenuButton = document.getElementById("mobileMenuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    // Abrir modal
+    openButtons.forEach(btn => {
+        if(btn) btn.addEventListener("click", () => {
+            modal.classList.remove("hidden");
+            setTimeout(() => modal.classList.add("opacity-100"), 10);
+        });
+    });
+
+    // Cerrar modal
+    closeModal.addEventListener("click", () => {
+        modal.classList.remove("opacity-100");
+        setTimeout(() => modal.classList.add("hidden"), 300);
+    });
+
+    // Tabs
+    loginTab.addEventListener("click", () => {
+        loginTab.classList.add("text-green-600", "border-green-600");
+        registerTab.classList.remove("text-green-600", "border-green-600");
+        registerContent.classList.add("hidden");
+        loginContent.classList.remove("hidden");
+    });
+
+    registerTab.addEventListener("click", () => {
+        registerTab.classList.add("text-green-600", "border-green-600");
+        loginTab.classList.remove("text-green-600", "border-green-600");
+        loginContent.classList.add("hidden");
+        registerContent.classList.remove("hidden");
+    });
+
+    // Mobile menu toggle
+    mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+});
+</script>
