@@ -106,7 +106,7 @@ include 'includes/conn.php';
                                     {$reserva['end_date']} " . substr($reserva['end_time'],0,5) . "
                                 </td>
                                 <td class='px-6 py-3 flex gap-2'>
-                                    <form method='POST' action='pending_back/confirmed_process.php'>
+                                    <form method='POST' action='confirmed_back/confirmed_process.php'>
                                         <input type='hidden' name='reservation_id' value='".$reserva['id']."'>
                                         <input type='hidden' name='action' value='cancelar'>
                                         <input type='hidden' name='redirect' value='pending.php'>

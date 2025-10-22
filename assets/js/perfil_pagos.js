@@ -1,4 +1,4 @@
-// [INICIO DEL CÓDIGO SCRIPT PARA perfil_pagos.html]
+// [INICIO DEL CÓDIGO SCRIPT PARA perfil_pagos.php]
 
 // --- DATOS DE SIMULACIÓN DE PAGOS ---
 const USER_PAYMENTS = [

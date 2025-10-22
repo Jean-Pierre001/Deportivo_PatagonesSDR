@@ -18,7 +18,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$reservation_id]);
 
         // Redirigir a la página de origen
-        header("Location: " . $redirect);
+        header("Location: ../" . $redirect);
         exit;
     } catch(PDOException $e) {
         echo "<script>
