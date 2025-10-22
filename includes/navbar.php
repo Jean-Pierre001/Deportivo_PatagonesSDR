@@ -3,7 +3,7 @@
         <div class="container mx-auto px-4 py-3">
             <div class="flex justify-between items-center">
                 <div class="flex items-center space-x-3">
-                    <img src="http://static.photos/sport/200x200/1" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
+                    <img src="assets\img\escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
                     <span class="text-xl font-bold hidden md:block">Patagones Sports</span>
                 </div>
                 

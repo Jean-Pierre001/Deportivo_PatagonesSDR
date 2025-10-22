@@ -171,7 +171,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div>
                     <div class="flex items-center space-x-3 mb-4">
-                        <img src="http://static.photos/sport/200x200/1" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
+                        <img src="assets\img\escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
                         <span class="text-xl font-bold">Patagones Sports</span>
                     </div>
                     <p class="text-gray-400 mb-4">Más que un club, una comunidad apasionada por el deporte y la vida social.</p>

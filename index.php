@@ -6,9 +6,9 @@
     <?php include 'includes/navbar.php'; ?>
 
     <!-- Hero Section -->
-    <header class="hero-image-background py-20 h-screen flex items-center justify-center relative overflow-hidden" id="vanta-bg">
+    <header class="hero-image-background py-20 h-screen flex items-center justify-center relative overflow-hidden">
         <div class="container mx-auto px-4 text-center relative z-10">
-            <img src="http://static.photos/sport/200x200/1" alt="Escudo C. S. y D. P." 
+            <img src="assets\img\escudo.png" alt="Escudo C. S. y D. P." 
                  class="mx-auto mb-6 w-28 h-28 object-contain rounded-full bg-white p-2 shadow-lg floating">
             <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white text-shadow-lg">
                 Club Social y Deportivo Patagones
@@ -45,30 +45,6 @@
         JOIN categories c ON s.category_id = c.id
     ");
     $spaces = $spaces_stmt->fetchAll(PDO::FETCH_ASSOC);
-    
-    // Socios activos
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM users WHERE status = 1");
-    $members = $stmt->fetch()['total'] ?? 0;
-
-    // Canchas disponibles
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM spaces WHERE is_active = 1");
-    $fields = $stmt->fetch()['total'] ?? 0;
-
-    // Eventos mensuales (reservas confirmadas del mes actual)
-    $currentMonth = date('Y-m');
-    $stmt = $conn->prepare("
-        SELECT COUNT(*) as total 
-        FROM reservations 
-        WHERE status='confirmada' 
-        AND DATE_FORMAT(start_date, '%Y-%m') = ?
-    ");
-    $stmt->execute([$currentMonth]);
-    $events = $stmt->fetch()['total'] ?? 0;
-
-    // Años de historia (desde la primera reserva)
-    $stmt = $conn->query("SELECT MIN(YEAR(created_at)) as first_year FROM reservations");
-    $firstYear = $stmt->fetch()['first_year'] ?? date('Y');
-    $years = date('Y') - $firstYear + 1;
     ?>
 
     <!-- Instalaciones -->
@@ -160,30 +136,6 @@
                         </div>
                     </div>
                 <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats Section -->
-    <section class="py-16 bg-green-700 text-white">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div class="p-6">
-                    <div class="text-5xl font-bold mb-2"><?= $members; ?></div>
-                    <div class="text-xl">Socios activos</div>
-                </div>
-                <div class="p-6">
-                    <div class="text-5xl font-bold mb-2"><?= $fields; ?></div>
-                    <div class="text-xl">Canchas disponibles</div>
-                </div>
-                <div class="p-6">
-                    <div class="text-5xl font-bold mb-2"><?= $events; ?></div>
-                    <div class="text-xl">Eventos mensuales</div>
-                </div>
-                <div class="p-6">
-                    <div class="text-5xl font-bold mb-2"><?= $years; ?></div>
-                    <div class="text-xl">Años de historia</div>
-                </div>
             </div>
         </div>
     </section>

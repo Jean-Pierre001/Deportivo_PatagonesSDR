@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json');
-include 'conn.php';
+include '../includes/conn.php';
 
 $space_id = isset($_GET['space_id']) ? (int)$_GET['space_id'] : 0;
 $reservations = [];
