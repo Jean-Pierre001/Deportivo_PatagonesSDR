@@ -22,7 +22,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
             <?php if (isset($_SESSION['customer_id'])): ?>
                 <a href="customers.php" class="hover:text-green-400 transition font-medium">Mi Cuenta</a>
-                <a href="admin/includes/logout.php" class="hover:text-red-400 transition font-medium">Cerrar Sesión</a>
+                <a href="includes/logout.php" class="hover:text-red-400 transition font-medium">Cerrar Sesión</a>
             <?php else: ?>
                 <button id="openAccountModal" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">Iniciar Sesión</button>
             <?php endif; ?>

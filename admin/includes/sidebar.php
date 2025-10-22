@@ -24,8 +24,12 @@
                 <span class="sidebar-text">Inicio</span>
             </a>
             <a href="users.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
-                <i class="fas fa-users w-4 h-4 mr-3"></i>
+                <i class="fas fa-user w-4 h-4 mr-3"></i>
                 <span class="sidebar-text">Usuarios</span>
+            </a>
+            <a href="customers_admin.php" class="flex items-center nav-item px-3 rounded-lg text-gray-300 hover:bg-nav-item-hover/70 text-sm">
+                <i class="fas fa-users w-4 h-4 mr-3"></i>
+                <span class="sidebar-text">Clientes</span>
             </a>
         </div>
 
