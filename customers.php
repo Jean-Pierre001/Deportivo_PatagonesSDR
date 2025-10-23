@@ -71,11 +71,11 @@ tailwind.config = {
                 <form id="profileForm" onsubmit="saveProfile(event)">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="md:col-span-1 flex flex-col items-center justify-center border-r border-gray-200 md:pr-6">
-                            <img id="profileImagePreview" src="<?= $customer['profile_photo'] ?: 'assets/img/default-profile.png' ?>" 
+                            <img id="profileImagePreview" src="<?= $customer['profile_photo'] ?: 'assets/img/profile.jpg' ?>" 
                                 alt="Foto de Perfil" 
                                 class="w-32 h-32 rounded-full object-cover mb-4 border-4 border-primary shadow-lg">
-                            <label class="cursor-pointer bg-secondary hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
-                                <i data-feather="camera" class="w-4 h-4 inline-block mr-1"></i>
+                            <label class="cursor-pointer bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
+                                <i class="fas fa-camera fill-white w-4 h-4 inline-block mr-1"></i>
                                 Cambiar Foto
                                 <input type="file" id="profilePicture" class="hidden" accept="image/*" onchange="previewImage(event)">
                             </label>
@@ -101,7 +101,7 @@ tailwind.config = {
                     </div>
                     
                     <div class="mt-6 flex justify-end">
-                        <button type="submit" class="bg-primary hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition shadow-md">
+                        <button type="submit" class="bg-green-600 hover:bg-green-500 text-white font-semibold py-2 px-6 rounded-lg transition shadow-md">
                             Guardar Cambios
                         </button>
                     </div>
