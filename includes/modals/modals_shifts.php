@@ -1,4 +1,3 @@
-<!-- Modal de Datos del Cliente -->
 <div id="customerModal" class="fixed inset-0 hidden bg-black bg-opacity-50 items-center justify-center z-50">
     <div class="bg-white rounded-2xl shadow-2xl w-96 p-6 relative">
         <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">Datos del Cliente</h2>
@@ -20,11 +19,7 @@
             </div>
         </div>
 
-        <div class="flex justify-between mt-6">
-            <button id="closeModal" 
-                class="bg-gray-300 hover:bg-gray-400 text-gray-700 font-semibold py-2 px-4 rounded-lg transition">
-                Cancelar
-            </button>
+        <div class="flex justify-center mt-6">
             <button id="confirmData" 
                 class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition">
                 Continuar
@@ -37,7 +32,6 @@
 // Elementos del modal
 const modal = document.getElementById('customerModal');
 const openBtn = document.getElementById('go-to-checkout-btn');
-const closeBtn = document.getElementById('closeModal');
 const confirmBtn = document.getElementById('confirmData');
 
 // Campos del modal
@@ -53,12 +47,6 @@ const form = document.getElementById('reservation-form');
 openBtn.addEventListener('click', () => {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
-});
-
-// Cerrar modal al hacer clic en "Cancelar"
-closeBtn.addEventListener('click', () => {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex'); // 👈 Esto faltaba
 });
 
 // Cerrar modal haciendo clic fuera del contenido
@@ -91,3 +79,4 @@ confirmBtn.addEventListener('click', () => {
     modal.classList.remove('flex');
 });
 </script>
+
