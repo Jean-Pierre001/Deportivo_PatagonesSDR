@@ -19,10 +19,14 @@
             </div>
         </div>
 
-        <div class="flex justify-center mt-6">
+        <div class="flex justify-center mt-6 space-x-4">
             <button id="confirmData" 
                 class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition">
                 Continuar
+            </button>
+            <button id="cancelModal" 
+                class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                Cancelar
             </button>
         </div>
     </div>
@@ -33,6 +37,7 @@
 const modal = document.getElementById('customerModal');
 const openBtn = document.getElementById('go-to-checkout-btn');
 const confirmBtn = document.getElementById('confirmData');
+const cancelBtn = document.getElementById('cancelModal');
 
 // Campos del modal
 const modalName = document.getElementById('modal_name');
@@ -78,5 +83,10 @@ confirmBtn.addEventListener('click', () => {
     modal.classList.add('hidden');
     modal.classList.remove('flex');
 });
-</script>
 
+// Cancelar modal sin enviar datos
+cancelBtn.addEventListener('click', () => {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+});
+</script>

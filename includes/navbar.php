@@ -6,15 +6,16 @@ if (session_status() === PHP_SESSION_NONE) {
 ?>
 
 <!-- Navbar -->
-<nav id="mainNav" class="fixed w-full text-white z-50 nav-hidden">
+<nav class="fixed w-full z-50 text-white bg-black shadow-md">
     <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
         <!-- Logo -->
         <div class="flex items-center space-x-3">
             <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
             <span class="text-xl font-bold hidden md:block">Patagones Sports</span>
         </div>
 
-        <!-- Desktop Nav -->
+        <!-- Desktop Navigation -->
         <div class="hidden md:flex items-center space-x-6">
             <a href="index.php" class="hover:text-green-400 transition font-medium">Inicio</a>
             <a href="#instalaciones" class="hover:text-green-400 transition font-medium">Instalaciones</a>
@@ -28,30 +29,32 @@ if (session_status() === PHP_SESSION_NONE) {
             <?php endif; ?>
         </div>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobileMenuButton" class="md:hidden focus:outline-none">
-            <div class="hamburger w-6 flex flex-col justify-between items-end h-5">
-                <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
-                <span class="block w-4/5 h-0.5 bg-white rounded transform transition duration-300"></span>
-                <span class="block w-full h-0.5 bg-white rounded transform transition duration-300"></span>
+        <!-- Mobile Menu Checkbox -->
+        <div class="md:hidden relative">
+            <input type="checkbox" id="mobileToggle" class="peer absolute top-0 right-0 w-6 h-6 opacity-0 z-20 cursor-pointer">
+            
+            <!-- Hamburger Icon -->
+            <div class="flex flex-col justify-between h-5 w-6 z-10 pointer-events-none">
+                <span class="block w-full h-0.5 bg-white rounded transition-transform duration-300 peer-checked:rotate-45 peer-checked:translate-y-2"></span>
+                <span class="block w-full h-0.5 bg-white rounded transition-opacity duration-300 peer-checked:opacity-0"></span>
+                <span class="block w-full h-0.5 bg-white rounded transition-transform duration-300 peer-checked:-rotate-45 peer-checked:-translate-y-2"></span>
             </div>
-        </button>
-    </div>
 
-    <!-- Mobile Navigation -->
-    <div id="mobileMenu" class="mobile-menu md:hidden hidden">
-        <div class="pt-4 pb-2 space-y-3">
-            <a href="index.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Inicio</a>
-            <a href="#instalaciones" class="block px-3 py-2 hover:text-green-400 transition font-medium">Instalaciones</a>
-            <a href="#contacto" class="block px-3 py-2 hover:text-green-400 transition font-medium">Contacto</a>
+            <!-- Mobile Menu -->
+            <div class="absolute right-0 mt-2 w-48 bg-black flex flex-col space-y-3 p-3 rounded-lg opacity-0 scale-95 transform transition-all duration-300 peer-checked:opacity-100 peer-checked:scale-100 peer-checked:translate-y-0">
+                <a href="index.php" class="px-3 py-2 hover:text-green-400 transition font-medium">Inicio</a>
+                <a href="#instalaciones" class="px-3 py-2 hover:text-green-400 transition font-medium">Instalaciones</a>
+                <a href="#contacto" class="px-3 py-2 hover:text-green-400 transition font-medium">Contacto</a>
 
-            <?php if (isset($_SESSION['customer_id'])): ?>
-                <a href="customers.php" class="block px-3 py-2 hover:text-green-400 transition font-medium">Mi Cuenta</a>
-                <a href="admin/includes/logout.php" class="block px-3 py-2 hover:text-red-400 transition font-medium">Cerrar Sesión</a>
-            <?php else: ?>
-                <button id="openAccountModalMobile" class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl mt-2">Iniciar Sesión</button>
-            <?php endif; ?>
+                <?php if (isset($_SESSION['customer_id'])): ?>
+                    <a href="customers.php" class="px-3 py-2 hover:text-green-400 transition font-medium">Mi Cuenta</a>
+                    <a href="admin/includes/logout.php" class="px-3 py-2 hover:text-red-400 transition font-medium">Cerrar Sesión</a>
+                <?php else: ?>
+                    <button id="openAccountModalMobile" class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg mt-2">Iniciar Sesión</button>
+                <?php endif; ?>
+            </div>
         </div>
+
     </div>
 </nav>
 
@@ -91,51 +94,55 @@ if (session_status() === PHP_SESSION_NONE) {
     </div>
 </div>
 
-<!-- JS -->
+<!-- JS seguro -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const modal = document.getElementById("accountModal");
-    const openButtons = [document.getElementById("openAccountModal"), document.getElementById("openAccountModalMobile")];
+    const openButtons = [
+        document.getElementById("openAccountModal"),
+        document.getElementById("openAccountModalMobile")
+    ];
     const closeModal = document.getElementById("closeModal");
     const loginTab = document.getElementById("loginTab");
     const registerTab = document.getElementById("registerTab");
     const loginContent = document.getElementById("loginContent");
     const registerContent = document.getElementById("registerContent");
-    const mobileMenuButton = document.getElementById("mobileMenuButton");
-    const mobileMenu = document.getElementById("mobileMenu");
 
     // Abrir modal
     openButtons.forEach(btn => {
-        if(btn) btn.addEventListener("click", () => {
-            modal.classList.remove("hidden");
-            setTimeout(() => modal.classList.add("opacity-100"), 10);
-        });
+        if(btn) {
+            btn.addEventListener("click", () => {
+                if(modal) {
+                    modal.classList.remove("hidden");
+                    setTimeout(() => modal.classList.add("opacity-100"), 10);
+                }
+            });
+        }
     });
 
     // Cerrar modal
-    closeModal.addEventListener("click", () => {
-        modal.classList.remove("opacity-100");
-        setTimeout(() => modal.classList.add("hidden"), 300);
-    });
+    if(closeModal && modal){
+        closeModal.addEventListener("click", () => {
+            modal.classList.remove("opacity-100");
+            setTimeout(() => modal.classList.add("hidden"), 300);
+        });
+    }
 
     // Tabs
-    loginTab.addEventListener("click", () => {
-        loginTab.classList.add("text-green-600", "border-green-600");
-        registerTab.classList.remove("text-green-600", "border-green-600");
-        registerContent.classList.add("hidden");
-        loginContent.classList.remove("hidden");
-    });
+    if(loginTab && registerTab && loginContent && registerContent){
+        loginTab.addEventListener("click", () => {
+            loginTab.classList.add("text-green-600", "border-green-600");
+            registerTab.classList.remove("text-green-600", "border-green-600");
+            registerContent.classList.add("hidden");
+            loginContent.classList.remove("hidden");
+        });
 
-    registerTab.addEventListener("click", () => {
-        registerTab.classList.add("text-green-600", "border-green-600");
-        loginTab.classList.remove("text-green-600", "border-green-600");
-        loginContent.classList.add("hidden");
-        registerContent.classList.remove("hidden");
-    });
-
-    // Mobile menu toggle
-    mobileMenuButton.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-    });
+        registerTab.addEventListener("click", () => {
+            registerTab.classList.add("text-green-600", "border-green-600");
+            loginTab.classList.remove("text-green-600", "border-green-600");
+            loginContent.classList.add("hidden");
+            registerContent.classList.remove("hidden");
+        });
+    }
 });
 </script>
