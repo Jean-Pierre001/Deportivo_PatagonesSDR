@@ -133,7 +133,7 @@
                             
                             <button 
                                 type="submit" 
-                                class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors w-full shadow-md hover:shadow-lg">
+                                class="bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-lg font-medium transition-colors w-full shadow-md hover:shadow-lg">
                                 Enviar mensaje
                             </button>
                         </form>
@@ -157,7 +157,7 @@
                         class="flex-grow px-4 py-3 rounded-lg focus:outline-none text-gray-800">
                     <button 
                         type="submit" 
-                        class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-medium transition-colors shadow-md hover:shadow-lg">
+                        class="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-medium transition-colors shadow-md hover:shadow-lg">
                         Suscribirse
                     </button>
                 </form>

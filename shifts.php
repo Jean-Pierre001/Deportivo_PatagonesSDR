@@ -16,6 +16,7 @@ if (!$space) {
 ?>
 
 </head>
+<?php include 'assets/css/calendar.php'; ?>   
 <body class="bg-gray-50"> 
     
 <?php include 'includes/navbar.php'; ?>        
@@ -23,7 +24,8 @@ if (!$space) {
 <header class="relative w-full min-h-[50vh] bg-cover bg-center bg-fixed"
         style="background-image: url('<?= 'admin/' . htmlspecialchars($space['image'] ?? 'default-court.jpg') ?>');">
     <div class="absolute inset-0 bg-black/40"></div>
-    <div class="relative z-10 container mx-auto px-4 text-center flex flex-col justify-center items-center h-full">
+    <div class="relative z-10 container mx-auto px-4 text-center flex flex-col justify-center items-center h-full translate-y-full">
+
         <h1 class="text-4xl md:text-5xl font-extrabold mb-2 text-white drop-shadow-lg">
             <?= htmlspecialchars($space['name']) ?>
         </h1>
@@ -95,7 +97,7 @@ if (!$space) {
 
                         <button id="go-to-checkout-btn" disabled 
                             type="button"
-                            class="w-full bg-primary hover:bg-green-700 text-white py-3 rounded-xl font-bold transition-colors shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed">
+                            class="w-full bg-green-600 hover:bg-green-500 text-white py-3 rounded-xl font-bold transition-colors shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed">
                             Continuar al Pago
                         </button>
 

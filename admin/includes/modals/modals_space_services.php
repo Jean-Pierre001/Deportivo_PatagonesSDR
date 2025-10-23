@@ -24,7 +24,7 @@
 </div>
 
 <!-- Modal Editar Servicio -->
-<div id="modalEditService" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden transition-opacity">
+<div id="modalEditService" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden transition-opacity z-[9999]">
     <div class="bg-white rounded-xl w-full max-w-md p-8 shadow-2xl transform transition-transform scale-95">
         <h3 class="text-2xl font-semibold mb-6">Editar Servicio</h3>
         <form id="editServicesForm" action="space_services_back/space_services_back.php?action=edit" method="POST" class="space-y-4">

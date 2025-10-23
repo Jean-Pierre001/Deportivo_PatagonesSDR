@@ -58,7 +58,7 @@
 </div>
 
 <!-- Modal Editar Espacio -->
-<div id="modalEditSpace" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden transition-opacity">
+<div id="modalEditSpace" class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 hidden transition-opacity z-[9999]">
     <div class="bg-white rounded-xl w-full max-w-2xl p-8 shadow-2xl transform transition-transform scale-95">
         <h3 class="text-2xl font-semibold mb-6">Editar Espacio</h3>
         <form id="editSpaceForm" action="spaces_back/spaces_process.php?action=edit" method="POST" enctype="multipart/form-data" class="space-y-4">

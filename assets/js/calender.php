@@ -116,13 +116,56 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
     }
 
-    clearSelectionBtn.textContent = "Eliminar días y horas seleccionados";
-    clearSelectionBtn.addEventListener('click', () => {
-        selectedSlots = {}; // limpia todo
-        timeSlotsEl.innerHTML = '';
-        timeSelectionArea.classList.add('hidden');
-        updateSummary();
+// Bloque: botón "Eliminar días y horas seleccionados" — versión final con scroll al calendario
+clearSelectionBtn.textContent = "Eliminar días y horas seleccionados";
+clearSelectionBtn.disabled = true; // inicio deshabilitado
+
+// Función para habilitar/deshabilitar el botón según si hay selecciones
+const updateClearBtnState = () => {
+    const hasSelection = Object.keys(selectedSlots).length > 0;
+    clearSelectionBtn.disabled = !hasSelection;
+};
+
+// Chequeo continuo del estado del botón (sin tocar el resto del flujo)
+const selectionCheckerInterval = setInterval(updateClearBtnState, 200);
+
+// Click: limpiar selección y volver al calendario
+clearSelectionBtn.addEventListener('click', () => {
+    // 🔹 Vaciar la estructura de datos
+    selectedSlots = {};
+    activeDate = null;
+
+    // 🔹 Limpiar la interfaz de horarios
+    timeSlotsEl.innerHTML = '';
+    timeSelectionArea.classList.add('hidden');
+
+    // 🔹 Quitar los estilos visuales de selección de horarios
+    document.querySelectorAll('.time-slot.bg-green-500').forEach(slot => {
+        slot.classList.remove('bg-green-500', 'text-white');
     });
+
+    // 🔹 Quitar selección visual en el calendario
+    document.querySelectorAll('.fc-daygrid-day.selected, .fc-daygrid-day.fc-day-selected').forEach(dayEl => {
+        dayEl.classList.remove('selected', 'fc-day-selected');
+        dayEl.style.backgroundColor = '';
+    });
+
+    // 🔹 Quitar selección interna del FullCalendar
+    if (calendar) {
+        calendar.unselect();
+    }
+
+    // 🔹 Actualizar resumen y estado del botón
+    updateSummary();
+    updateClearBtnState();
+
+    // 🔹 Scroll suave hacia el calendario
+    calendarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// Limpieza del intervalo al salir de la página
+window.addEventListener('beforeunload', () => clearInterval(selectionCheckerInterval));
+
 
     function updateSummary() {
         let totalHours = 0;

@@ -17,7 +17,7 @@
                 Pasión por el deporte y la comunidad
             </p>
             <a href="#instalaciones" 
-               class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-bold text-lg transition inline-block shadow-xl hover:shadow-2xl">
+               class="bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-lg font-bold text-lg transition inline-block shadow-xl hover:shadow-2xl">
                 Descubre nuestras instalaciones
             </a>
         </div>
@@ -57,7 +57,7 @@
 
             <!-- Filtros -->
             <div class="flex justify-center space-x-4 mb-12 overflow-x-auto pb-2">
-                <button class="filter-btn bg-green-600 text-white px-5 py-2 rounded-full font-semibold transition shadow-md hover:bg-green-700 whitespace-nowrap" data-filter="all">
+                <button class="filter-btn bg-green-600 text-white px-5 py-2 rounded-full font-semibold transition shadow-md hover:bg-green-500 whitespace-nowrap" data-filter="all">
                     Todos
                 </button>
                 <?php foreach ($categories as $cat): ?>
@@ -121,7 +121,7 @@
 
                             <?php if ($isActive): ?>
                                 <a href="shifts.php?space_id=<?= $space['id'] ?>"
-                                   class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold transition flex items-center justify-center space-x-2 text-center"
+                                   class="w-full bg-green-600 hover:bg-green-500 text-white py-3 rounded-lg font-bold transition flex items-center justify-center space-x-2 text-center"
                                    role="button">
                                     <i data-feather="calendar" class="w-4 h-4"></i>
                                     <span>Reservar ahora</span>

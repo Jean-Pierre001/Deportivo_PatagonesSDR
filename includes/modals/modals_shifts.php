@@ -21,11 +21,11 @@
 
         <div class="flex justify-center mt-6 space-x-4">
             <button id="confirmData" 
-                class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                class="bg-green-600 hover:bg-green-500 text-white font-semibold py-2 px-4 rounded-lg transition">
                 Continuar
             </button>
             <button id="cancelModal" 
-                class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                class="bg-red-600 hover:bg-red-500 text-white font-semibold py-2 px-4 rounded-lg transition">
                 Cancelar
             </button>
         </div>
