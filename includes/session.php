@@ -22,6 +22,7 @@ if (!isset($_SESSION['customer_id'])) {
     $customer_name = $_SESSION['customer_name'] ?? '';
     $customer_phone  = $_SESSION['customer_phone'] ?? '';
     $customer_email = $_SESSION['customer_email'] ?? '';
+    $is_member = $_SESSION['is_member'] ?? 0;
 }
 
 // Validar IP (protección básica)

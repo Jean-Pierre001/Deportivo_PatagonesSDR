@@ -158,5 +158,5 @@ function confirmGroup(groupId, action) {
 }
 </script>
 
-<?php include 'assets/sweetalert2emergentes/alerts_earring.php'; ?>
+<?php include 'assets/sweetalert2emergentes/alerts_pending.php'; ?>
 <?php include 'includes/footer.php'; ?>

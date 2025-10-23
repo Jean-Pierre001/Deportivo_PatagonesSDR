@@ -15,7 +15,6 @@ if (!$space) {
 }
 ?>
 
-
 </head>
 <body class="bg-gray-50"> 
     
@@ -23,7 +22,7 @@ if (!$space) {
 
 <header class="relative w-full min-h-[50vh] bg-cover bg-center bg-fixed"
         style="background-image: url('<?= 'admin/' . htmlspecialchars($space['image'] ?? 'default-court.jpg') ?>');">
-    <div class="absolute inset-0 bg-black/40"></div> <!-- capa oscura -->
+    <div class="absolute inset-0 bg-black/40"></div>
     <div class="relative z-10 container mx-auto px-4 text-center flex flex-col justify-center items-center h-full">
         <h1 class="text-4xl md:text-5xl font-extrabold mb-2 text-white drop-shadow-lg">
             <?= htmlspecialchars($space['name']) ?>
@@ -89,10 +88,10 @@ if (!$space) {
                     </div>
                     
                     <form id="reservation-form" action="reserve.php" method="POST" target="_blank">
-                        <input type="hidden" name="space_id" value="<?= $space_id ?>">
-                        <input type="hidden" name="slots_data" id="slots-data">
-                        <input type="hidden" name="customer_name" id="customer_name">
-                        <input type="hidden" name="customer_phone" id="customer_phone">
+                        <input type="hidden" name="space_id" value="<?= htmlspecialchars($space_id) ?>">
+                        <input type="hidden" id="slots-data" name="slots_data">
+                        <input type="hidden" id="customer_name" name="customer_name">
+                        <input type="hidden" id="customer_phone" name="customer_phone">
 
                         <button id="go-to-checkout-btn" disabled 
                             type="button"
@@ -118,74 +117,61 @@ if (!$space) {
 
 <?php include 'assets/js/calender.php'; ?>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const goToCheckoutBtn = document.getElementById('go-to-checkout-btn');
-    
+    const reservationForm = document.getElementById('reservation-form');
+
     // Datos del usuario desde PHP
     const sessionActive = <?= json_encode($session_active) ?>;
     const customerName = <?= json_encode($customer_name) ?>;
     const customerPhone = <?= json_encode($customer_phone) ?>;
+    const isMember = <?= json_encode($is_member) ?>;
+
+    // Tomar slots directamente desde calendar.js
+    const slotsInput = document.getElementById('slots-data');
 
     goToCheckoutBtn.addEventListener('click', function() {
+        // 🔹 Tomar los turnos seleccionados del updateSummary()
+        const selectedSlots = JSON.parse(slotsInput.value || '{}');
+
+        if (!Object.keys(selectedSlots).length) {
+            Swal.fire({
+                icon: "warning",
+                title: "No hay turnos seleccionados",
+                text: "Por favor selecciona al menos un turno antes de continuar.",
+            });
+            return;
+        }
+
         if (sessionActive) {
-            // Usuario tiene cuenta activa
             Swal.fire({
                 title: "Cuenta activa detectada",
-                text: "Ya tienes una cuenta iniciada. Si continúas, se enviará un mensaje por WhatsApp al encargado.",
-                icon: "warning",
+                html: `
+                    <p>Ya tienes una cuenta iniciada en el sistema.</p>
+                    <p class="mt-2"><strong>Nombre:</strong> ${customerName}</p>
+                    <p><strong>Teléfono:</strong> ${customerPhone}</p>
+                    <p><strong>Socio:</strong> ${isMember ? "Sí" : "No"}</p>
+                    <br>
+                    <p>Si continúas, se generará tu reserva y se enviará automáticamente al encargado por WhatsApp.</p>
+                `,
+                icon: "info",
                 showCancelButton: true,
-                confirmButtonText: "Continuar y enviar",
+                confirmButtonText: "Continuar con mi cuenta",
                 cancelButtonText: "Cancelar",
                 confirmButtonColor: "#16a34a",
                 cancelButtonColor: "#d33"
             }).then((result) => {
-            if (result.isConfirmed) {
-                // Simular datos del formulario
-                const spaceName = <?= json_encode($space['name']) ?>;
-                const basePrice = <?= json_encode($space['base_price']) ?>;
-                const attendantPhone = <?= json_encode(preg_replace('/\D/', '', $space['attendant_phone'] ?? '5492920541084')) ?>;
-
-                // Obtener los turnos seleccionados desde localStorage o desde un input oculto (según cómo lo guardes)
-                const slotsData = JSON.parse(localStorage.getItem('slotsData')) || {};
-
-                let totalTurns = 0;
-                let totalPrice = 0;
-                let message = "📝 *Solicitud de Reserva*\n\n";
-                message += `👤 *Nombre y apellido:* ${customerName}\n`;
-                message += `🎫 *El cliente es socio activo del club.*\n\n`;
-                message += `📞 *Teléfono:* ${customerPhone}\n`;
-                message += `🏟️ *Espacio:* ${spaceName}\n`;
-                message += `🎫 *El cliente es socio activo del club.*\n\n`; // 👈 línea extra
-
-                message += "📅 *Fechas y horarios seleccionados:*\n";
-                for (const [date, slots] of Object.entries(slotsData)) {
-                    message += `  • ${date}: ${slots.join(', ')}\n`;
-                    totalTurns += slots.length;
-                    totalPrice += basePrice * slots.length;
+                if (result.isConfirmed) {
+                    document.getElementById('customer_name').value = customerName;
+                    document.getElementById('customer_phone').value = customerPhone;
+                    reservationForm.submit();
                 }
-
-                const deposit = totalPrice * 0.30;
-                const remaining = totalPrice - deposit;
-
-                message += `\n💰 *Total:* $${totalPrice.toFixed(2)}\n`;
-                message += `💵 *Seña (30%):* $${deposit.toFixed(2)}\n`;
-                message += `💳 *Restante:* $${remaining.toFixed(2)}\n`;
-                message += "⏳ *Estado:* Pendiente de confirmación\n\n";
-                message += "⚠️ Por favor confirme disponibilidad antes de realizar el pago.\n";
-                message += "Gracias por elegirnos! 🙌";
-
-                const whatsappURL = `https://api.whatsapp.com/send?phone=${attendantPhone}&text=${encodeURIComponent(message)}`;
-                window.open(whatsappURL, '_blank');
-            }
             });
         } else {
-            // Usuario sin cuenta activa → abrir modal normal
             const modal = document.getElementById('reservationModal');
             if (modal) modal.classList.remove('hidden');
         }
     });
 });
 </script>
-
