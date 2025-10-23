@@ -6,9 +6,14 @@
     <?php include 'includes/navbar.php'; ?>
 
     <!-- Hero Section -->
-    <header class="hero-image-background py-20 h-screen flex items-center justify-center relative overflow-hidden">
+    <header class="py-20 h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="assets/img/bannerweb.png" alt="Banner del club"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div> <!-- Oscurece un poco el fondo -->
+        </div>
         <div class="container mx-auto px-4 text-center relative z-10">
-            <img src="assets\img\escudo.png" alt="Escudo C. S. y D. P." 
+            <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." 
                  class="mx-auto mb-6 w-28 h-28 object-contain rounded-full bg-white p-2 shadow-lg floating">
             <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white text-shadow-lg">
                 Club Social y Deportivo Patagones

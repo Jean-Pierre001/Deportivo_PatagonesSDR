@@ -12,7 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
         <!-- Logo -->
         <div class="flex items-center space-x-3">
             <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
-            <span class="text-xl font-bold hidden md:block">Patagones Sports</span>
+            <span class="text-xl font-bold hidden md:block">Club Social y Deportivo Patagones</span>
         </div>
 
         <!-- Desktop Navigation -->
