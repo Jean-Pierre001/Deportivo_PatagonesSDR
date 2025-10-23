@@ -43,7 +43,7 @@ try {
 
         $_SESSION['customer_id'] = $conn->lastInsertId();
         $_SESSION['customer_name'] = $full_name;
-        $_SESSION['customer_tel'] = $phone;
+        $_SESSION['customer_phone'] = $phone;
         $_SESSION['customer_email'] = $email;
         $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
         $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'];

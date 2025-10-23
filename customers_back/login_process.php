@@ -18,7 +18,7 @@ try {
 
         $_SESSION['customer_id'] = $user['id'];
         $_SESSION['customer_name'] = $user['full_name'];
-        $_SESSION['customer_tel'] = $user['phone'];
+        $_SESSION['customer_phone'] = $user['phone'];
         $_SESSION['customer_email'] = $user['email'];
         $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
         $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'];

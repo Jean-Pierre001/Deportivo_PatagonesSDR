@@ -55,9 +55,18 @@ openBtn.addEventListener('click', () => {
     modal.classList.add('flex');
 });
 
-// Cerrar modal
+// Cerrar modal al hacer clic en "Cancelar"
 closeBtn.addEventListener('click', () => {
     modal.classList.add('hidden');
+    modal.classList.remove('flex'); // 👈 Esto faltaba
+});
+
+// Cerrar modal haciendo clic fuera del contenido
+modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
 });
 
 // Confirmar datos y enviar formulario
@@ -79,5 +88,6 @@ confirmBtn.addEventListener('click', () => {
 
     // Cerrar modal
     modal.classList.add('hidden');
+    modal.classList.remove('flex');
 });
 </script>

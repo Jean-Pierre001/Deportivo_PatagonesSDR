@@ -20,7 +20,7 @@ if (!isset($_SESSION['customer_id'])) {
     $session_active = true;
     $customer_id   = $_SESSION['customer_id'];
     $customer_name = $_SESSION['customer_name'] ?? '';
-    $customer_tel  = $_SESSION['customer_tel'] ?? '';
+    $customer_phone  = $_SESSION['customer_phone'] ?? '';
     $customer_email = $_SESSION['customer_email'] ?? '';
 }
 
