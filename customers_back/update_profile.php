@@ -26,12 +26,22 @@ try {
     // Subida de imagen
     // ----------------------
     if (!empty($_FILES['profilePicture']['name'])) {
-        $uploadDir = 'uploads/customers/';
+        // Ruta absoluta para guardar el archivo
+        $uploadDir = __DIR__ . '/../admin/uploads/customers/';
+
+        // Crear carpeta si no existe
         if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+
+        // Nombre único del archivo
         $filename = uniqid('') . '.' . pathinfo($_FILES['profilePicture']['name'], PATHINFO_EXTENSION);
+
+        // Ruta completa en el servidor
         $target = $uploadDir . $filename;
+
+        // Mover archivo
         if (move_uploaded_file($_FILES['profilePicture']['tmp_name'], $target)) {
-            $profile_photo = $target;
+            // Guardar ruta relativa para HTML
+            $profile_photo = 'uploads/customers/' . $filename;
         }
     }
 
@@ -68,12 +78,12 @@ try {
     }
 
     // Construir SQL final
-    $sql = "UPDATE customers SET full_name = ?, phone = ?" 
+    $sql = "UPDATE customers SET full_name = ?, phone = ?"
          . (!empty($sqlParts) ? ", " . implode(", ", $sqlParts) : "")
          . " WHERE id = ?";
     $params[] = $customer_id;
 
-    // Ejecutar
+    // Ejecutar actualización
     $stmt = $conn->prepare($sql);
     $stmt->execute($params);
 

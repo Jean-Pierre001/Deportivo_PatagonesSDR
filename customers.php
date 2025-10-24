@@ -73,7 +73,7 @@ tailwind.config = {
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="md:col-span-1 flex flex-col items-center justify-center border-r border-gray-200 md:pr-6">
                             <img id="profileImagePreview" 
-                                src="<?= $customer['profile_photo'] ? 'customers_back/' . $customer['profile_photo'] : 'assets/img/profile.jpg' ?>"
+                                src="<?= $customer['profile_photo'] ? 'admin/' . $customer['profile_photo'] : 'assets/img/profile.jpg' ?>"
                                 alt="Foto de Perfil" 
                                 class="w-32 h-32 rounded-full object-cover mb-4 border-4 border-primary shadow-lg">
                             <label class="cursor-pointer bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
