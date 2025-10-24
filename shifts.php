@@ -24,8 +24,7 @@ if (!$space) {
 <header class="relative w-full min-h-[50vh] bg-cover bg-center bg-fixed"
         style="background-image: url('<?= 'admin/' . htmlspecialchars($space['image'] ?? 'default-court.jpg') ?>');">
     <div class="absolute inset-0 bg-black/40"></div>
-    <div class="relative z-10 container mx-auto px-4 text-center flex flex-col justify-center items-center h-full translate-y-full">
-
+    <div class="relative z-10 container mx-auto px-4 text-center flex flex-col items-center justify-start h-full pt-32 md:pt-48">
         <h1 class="text-4xl md:text-5xl font-extrabold mb-2 text-white drop-shadow-lg">
             <?= htmlspecialchars($space['name']) ?>
         </h1>

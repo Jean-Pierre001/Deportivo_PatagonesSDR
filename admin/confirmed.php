@@ -51,8 +51,6 @@ try {
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Espacio</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Inicio Fecha / Hora</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Fin Fecha / Hora</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Cliente / Teléfono</th>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Totales</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Acciones</th>
                         </tr>
                     </thead>
@@ -115,10 +113,6 @@ try {
                                 <td class='px-6 py-3 text-gray-700'>".htmlspecialchars($reserva['cancha'])."</td>
                                 <td class='px-6 py-3 text-gray-700'>{$reserva['start_date']} ".substr($reserva['start_time'],0,5)."</td>
                                 <td class='px-6 py-3 text-gray-700'>{$reserva['end_date']} ".substr($reserva['end_time'],0,5)."</td>
-                                <td class='px-6 py-3 text-gray-700'>Cliente: $cliente <br>Tel: $telefono</td>
-                                <td class='px-6 py-3 text-gray-900'>
-                                    Total: $" . number_format($reserva['total_price'],2) . "
-                                </td>
                                 <td class='px-6 py-3 flex gap-2'>
                                     <form method='POST' action='pending_back/confirmed_process.php'>
                                         <input type='hidden' name='reservation_id' value='".$reserva['id']."'>

@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 ?>
 
 <!-- Navbar -->
-<nav class="fixed w-full z-50 text-white bg-black shadow-md">
+<nav class="fixed w-full z-50 text-white bg-gray-900 shadow-md">
     <div class="container mx-auto px-4 py-3 flex justify-between items-center">
 
         <!-- Logo -->
@@ -18,7 +18,6 @@ if (session_status() === PHP_SESSION_NONE) {
         <!-- Desktop Navigation -->
         <div class="hidden md:flex items-center space-x-6">
             <a href="index.php" class="hover:text-green-400 transition font-medium">Inicio</a>
-            <a href="#instalaciones" class="hover:text-green-400 transition font-medium">Instalaciones</a>
             <a href="#contacto" class="hover:text-green-400 transition font-medium">Contacto</a>
 
             <?php if (isset($_SESSION['customer_id'])): ?>

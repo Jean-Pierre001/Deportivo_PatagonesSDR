@@ -61,17 +61,11 @@
                             <div class="mt-6">
                                 <h4 class="font-medium text-gray-800 text-lg mb-4">Redes sociales</h4>
                                 <div class="flex space-x-4">
-                                    <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-green-100 hover:text-green-600 transition">
+                                    <a href="https://www.facebook.com/deportivopatagonesok/?locale=es_LA" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-green-100 hover:text-green-600 transition">
                                         <i data-feather="facebook"></i>
                                     </a>
-                                    <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-pink-100 hover:text-pink-600 transition">
+                                    <a href="https://www.instagram.com/deportivopatagonesok/?hl=es" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-pink-100 hover:text-pink-600 transition">
                                         <i data-feather="instagram"></i>
-                                    </a>
-                                    <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-blue-100 hover:text-blue-600 transition">
-                                        <i data-feather="twitter"></i>
-                                    </a>
-                                    <a href="#" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-red-100 hover:text-red-600 transition">
-                                        <i data-feather="youtube"></i>
                                     </a>
                                 </div>
                             </div>
@@ -143,28 +137,6 @@
         </div>
     </section>
 
-    <!-- Newsletter Section -->
-    <section class="py-16 bg-gray-800 text-white">
-        <div class="container mx-auto px-4">
-            <div class="max-w-3xl mx-auto text-center">
-                <h3 class="text-2xl font-bold mb-4">Suscríbete a nuestro boletín</h3>
-                <p class="text-gray-300 mb-6">Recibe las últimas noticias, promociones e información sobre eventos directamente en tu correo.</p>
-                <form class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
-                    <input 
-                        type="email" 
-                        placeholder="Tu correo electrónico" 
-                        required
-                        class="flex-grow px-4 py-3 rounded-lg focus:outline-none text-gray-800">
-                    <button 
-                        type="submit" 
-                        class="bg-green-600 hover:bg-green-500 px-6 py-3 rounded-lg font-medium transition-colors shadow-md hover:shadow-lg">
-                        Suscribirse
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
     <!-- Footer -->
     <footer class="bg-gray-900 text-white py-12">
         <div class="container mx-auto px-4">
@@ -172,23 +144,9 @@
                 <div>
                     <div class="flex items-center space-x-3 mb-4">
                         <img src="assets\img\escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
-                        <span class="text-xl font-bold">Patagones Sports</span>
+                        <span class="text-xl font-bold">Club Social y Deportivo Patagones</span>
                     </div>
                     <p class="text-gray-400 mb-4">Más que un club, una comunidad apasionada por el deporte y la vida social.</p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-gray-400 hover:text-white">
-                            <i data-feather="facebook"></i>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-white">
-                            <i data-feather="instagram"></i>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-white">
-                            <i data-feather="twitter"></i>
-                        </a>
-                        <a href="#" class="text-gray-400 hover:text-white">
-                            <i data-feather="youtube"></i>
-                        </a>
-                    </div>
                 </div>
                 
                 <div>
@@ -226,7 +184,11 @@
             </div>
             
             <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
-                <p>© 2024 Club Social y Deportivo Patagones. Todos los derechos reservados.</p>
+                <p>© 2024 Club Social y Club Social y Deportivo Patagones. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
+
+    <script>
+        feather.replace();
+    </script>

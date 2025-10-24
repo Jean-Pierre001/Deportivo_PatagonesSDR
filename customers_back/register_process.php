@@ -20,12 +20,12 @@ try {
         // Foto
         $profile_photo = null;
         if (!empty($_FILES['profile_photo']['name'])) {
-            $targetDir = "../uploads/customers/";
+            $targetDir = "../admin/uploads/customers/";
             if (!is_dir($targetDir)) mkdir($targetDir, 0777, true);
             $fileName = uniqid() . "_" . basename($_FILES["profile_photo"]["name"]);
             $targetFile = $targetDir . $fileName;
             move_uploaded_file($_FILES["profile_photo"]["tmp_name"], $targetFile);
-            $profile_photo = "uploads/customers/" . $fileName;
+            $profile_photo = "../admin/uploads/customsssers/" . $fileName;
         }
 
         // Insertar cliente

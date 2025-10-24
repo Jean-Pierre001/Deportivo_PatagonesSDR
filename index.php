@@ -149,3 +149,32 @@
 
 </body>
 </html>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+
+            // Resaltar botón activo
+            filterButtons.forEach(b => b.classList.remove('bg-green-600', 'text-white'));
+            filterButtons.forEach(b => b.classList.add('bg-gray-200', 'text-gray-800'));
+            btn.classList.add('bg-green-600', 'text-white');
+
+            // Filtrar tarjetas
+            cards.forEach(card => {
+                const category = card.dataset.category;
+                if (filter === 'all' || category === filter) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    });
+});
+</script>
+
