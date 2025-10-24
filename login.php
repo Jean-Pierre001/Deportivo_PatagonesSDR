@@ -19,7 +19,7 @@ if (isset($_SESSION['user_id'])) {
 
     <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md">
         <div class="text-center mb-6">
-            <h1 class="text-3xl font-bold text-gray-800 mb-1">Sistema Deportivo Patagones</h1>
+            <h1 class="text-3xl font-bold text-gray-800 mb-1">Deportivo Patagones</h1>
             <p class="text-gray-500 text-sm">Iniciá sesión para continuar</p>
         </div>
 
@@ -49,7 +49,7 @@ if (isset($_SESSION['user_id'])) {
         </form>
 
         <footer class="mt-6 text-center text-sm text-gray-500">
-            © <?= date('Y') ?> Sistema Deportivo Patagones
+            © <?= date('Y') ?> Club Social y Deportivo Patagones
         </footer>
     </div>
 
