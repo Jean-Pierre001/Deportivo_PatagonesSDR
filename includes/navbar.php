@@ -73,7 +73,7 @@ if (session_status() === PHP_SESSION_NONE) {
         <!-- Login -->
         <div id="loginContent">
             <form action="customers_back/login_process.php" method="POST" class="space-y-4">
-                <input type="text" name="full_name" placeholder="Nombre completo" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <input type="email" name="email" placeholder="Correo electrónico" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
                 <input type="password" name="password" placeholder="Contraseña" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
                 <button type="submit" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Iniciar Sesión</button>
             </form>
@@ -82,10 +82,10 @@ if (session_status() === PHP_SESSION_NONE) {
         <!-- Registro -->
         <div id="registerContent" class="hidden">
             <form action="customers_back/register_process.php" method="POST" enctype="multipart/form-data" class="space-y-4">
-                <input type="text" name="full_name" placeholder="Nombre completo" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <input type="email" name="email" placeholder="Correo Electronico" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
                 <input type="password" name="password" placeholder="Contraseña" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
+                <input type="text" name="full_name" placeholder="Nombre completo" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
                 <input type="text" name="phone" placeholder="Teléfono" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
-                <input type="email" name="email" placeholder="Correo (opcional)" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400">
                 <input type="file" name="profile_photo" accept="image/*" class="w-full border p-2 rounded-xl">
                 <button type="submit" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Crear Cuenta</button>
             </form>

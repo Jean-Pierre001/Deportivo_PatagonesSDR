@@ -154,5 +154,27 @@
     </footer>
 
     <script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Función para obtener parámetros GET
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    const status = getQueryParam("status");
+    const message = getQueryParam("message");
+
+    if (status && message) {
+        Swal.fire({
+            icon: status === "success" ? "success" : "error",
+            title: status === "success" ? "Éxito" : "Error",
+            text: decodeURIComponent(message),
+            confirmButtonColor: '#3085d6'
+        });
+    }
+});
+</script>
+
+    <script>
         feather.replace();
     </script>

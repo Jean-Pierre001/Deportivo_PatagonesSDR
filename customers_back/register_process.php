@@ -14,10 +14,19 @@ try {
             throw new Exception("Por favor, complete todos los campos obligatorios.");
         }
 
+        // Validar email único si fue proporcionado
+        if ($email) {
+            $stmt = $conn->prepare("SELECT id FROM customers WHERE email = :email LIMIT 1");
+            $stmt->execute([':email' => $email]);
+            if ($stmt->fetch()) {
+                throw new Exception("El correo electrónico ya está registrado. Intente con otro.");
+            }
+        }
+
         // Hash de contraseña
         $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
-        // Foto
+        // Foto de perfil
         $profile_photo = null;
         if (!empty($_FILES['profile_photo']['name'])) {
             $targetDir = "../admin/uploads/customers/";
@@ -25,7 +34,7 @@ try {
             $fileName = uniqid() . "_" . basename($_FILES["profile_photo"]["name"]);
             $targetFile = $targetDir . $fileName;
             move_uploaded_file($_FILES["profile_photo"]["tmp_name"], $targetFile);
-            $profile_photo = "../admin/uploads/customsssers/" . $fileName;
+            $profile_photo = $targetDir . $fileName;
         }
 
         // Insertar cliente
@@ -41,6 +50,7 @@ try {
             ':profile_photo' => $profile_photo
         ]);
 
+        // Crear sesión
         $_SESSION['customer_id'] = $conn->lastInsertId();
         $_SESSION['customer_name'] = $full_name;
         $_SESSION['customer_phone'] = $phone;
@@ -52,5 +62,7 @@ try {
         exit;
     }
 } catch (Exception $e) {
-    echo "❌ Error: " . $e->getMessage();
+    // Redirigir con mensaje de error
+    header("Location: ../index.php?status=error&message=" . urlencode($e->getMessage()));
+    exit;
 }

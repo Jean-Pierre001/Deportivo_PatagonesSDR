@@ -23,24 +23,26 @@ try {
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     // ----------------------
+    // Validar email único si se quiere cambiar
+    // ----------------------
+    if (!empty($email) && $email !== $user['email']) {
+        $stmt = $conn->prepare("SELECT id FROM customers WHERE email = ? AND id != ? LIMIT 1");
+        $stmt->execute([$email, $customer_id]);
+        if ($stmt->fetch()) {
+            echo json_encode(['success' => false, 'message' => 'El correo electrónico ya está en uso por otra cuenta.']);
+            exit();
+        }
+    }
+
+    // ----------------------
     // Subida de imagen
     // ----------------------
     if (!empty($_FILES['profilePicture']['name'])) {
-        // Ruta absoluta para guardar el archivo
         $uploadDir = __DIR__ . '/../admin/uploads/customers/';
-
-        // Crear carpeta si no existe
         if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
-
-        // Nombre único del archivo
         $filename = uniqid('') . '.' . pathinfo($_FILES['profilePicture']['name'], PATHINFO_EXTENSION);
-
-        // Ruta completa en el servidor
         $target = $uploadDir . $filename;
-
-        // Mover archivo
         if (move_uploaded_file($_FILES['profilePicture']['tmp_name'], $target)) {
-            // Guardar ruta relativa para HTML
             $profile_photo = 'uploads/customers/' . $filename;
         }
     }
@@ -51,13 +53,13 @@ try {
     $params = [$full_name, $phone];
     $sqlParts = [];
 
-    // Cambiar email (opcional)
+    // Cambiar email
     if (!empty($email) && $email !== $user['email']) {
         $sqlParts[] = "email = ?";
         $params[] = $email;
     }
 
-    // Cambiar contraseña (opcional)
+    // Cambiar contraseña
     if (!empty($newPass)) {
         if (empty($currentPass)) {
             echo json_encode(['success' => false, 'message' => 'Debes ingresar tu contraseña actual.']);
@@ -71,7 +73,7 @@ try {
         $params[] = password_hash($newPass, PASSWORD_DEFAULT);
     }
 
-    // Cambiar foto de perfil (opcional)
+    // Cambiar foto de perfil
     if ($profile_photo) {
         $sqlParts[] = "profile_photo = ?";
         $params[] = $profile_photo;
@@ -83,13 +85,10 @@ try {
          . " WHERE id = ?";
     $params[] = $customer_id;
 
-    // Ejecutar actualización
     $stmt = $conn->prepare($sql);
     $stmt->execute($params);
 
-    // ----------------------
-    // ⚡ Actualizar sesión en vivo
-    // ----------------------
+    // Actualizar sesión
     updateCustomerSession($customer_id, $conn);
 
     echo json_encode(['success' => true, 'message' => 'Perfil actualizado correctamente.']);

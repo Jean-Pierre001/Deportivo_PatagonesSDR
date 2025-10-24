@@ -18,7 +18,7 @@
 }
 </script>
 
-<!-- Mostrar mensajes desde space_availability_back.php -->
+<!-- Mostrar mensajes desde space_availability.php -->
 <?php if(isset($_GET['status']) && isset($_GET['message'])): ?>
 <script>
 Swal.fire({

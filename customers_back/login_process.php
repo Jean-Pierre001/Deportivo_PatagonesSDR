@@ -4,18 +4,25 @@ session_start();
 
 try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $full_name = trim($_POST['full_name']);
+        $email = trim($_POST['email']);
         $password = trim($_POST['password']);
 
-        $sql = "SELECT * FROM customers WHERE full_name = :full_name LIMIT 1";
+        // Buscar usuario por email
+        $sql = "SELECT * FROM customers WHERE email = :email LIMIT 1";
         $stmt = $conn->prepare($sql);
-        $stmt->execute([':full_name' => $full_name]);
+        $stmt->execute([':email' => $email]);
         $user = $stmt->fetch();
 
-        if (!$user || !password_verify($password, $user['password'])) {
-            throw new Exception("Nombre o contraseña incorrectos.");
+        if (!$user) {
+            throw new Exception("Correo o contraseña incorrectos.");
         }
 
+        // Verificar contraseña
+        if (!password_verify($password, $user['password'])) {
+            throw new Exception("Correo o contraseña incorrectos.");
+        }
+
+        // Crear sesión
         $_SESSION['customer_id'] = $user['id'];
         $_SESSION['customer_name'] = $user['full_name'];
         $_SESSION['customer_phone'] = $user['phone'];
@@ -27,5 +34,7 @@ try {
         exit;
     }
 } catch (Exception $e) {
-    echo "❌ Error: " . $e->getMessage();
+    // Redirigir con mensaje de error
+    header("Location: ../index.php?status=error&message=" . urlencode($e->getMessage()));
+    exit;
 }
