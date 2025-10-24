@@ -96,6 +96,15 @@
     .animate-fade-in {
         animation: fadeIn 0.15s ease-out;
     }
+    /* Forzar que las alertas de SweetAlert estén siempre por encima de todo */
+    .swal2-container {
+      z-index: 99999 !important;
+    }
+
+    .swal2-popup {
+      z-index: 100000 !important;
+    }
+
   </style>
 </head>
 <body>
