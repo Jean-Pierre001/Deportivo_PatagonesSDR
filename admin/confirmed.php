@@ -71,7 +71,6 @@ try {
 
                     $reservas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    // Agrupar por reservation_group_id
                     $grupos = [];
                     foreach ($reservas as $r) {
                         $grupo = $r['reservation_group_id'] ?: 'individual_' . $r['id'];
@@ -83,9 +82,8 @@ try {
                         $senia = $total * 0.30;
                         $restante = $total - $senia;
                         $cliente = htmlspecialchars($items[0]['customer_name']);
-                        $telefono = preg_replace('/\D/', '', $items[0]['customer_phone']); // Limpia el número
+                        $telefono = preg_replace('/\D/', '', $items[0]['customer_phone']);
 
-                        // Fila principal del grupo
                         echo "
                         <tr class='bg-gray-100 border-t-4 border-blue-500'>
                             <td colspan='6' class='px-6 py-3'>
@@ -100,39 +98,48 @@ try {
                                         <p class='font-semibold text-gray-800'>Total: $" . number_format($total,2) . "</p>
                                         <p class='text-sm text-green-700'>Seña (30%): $" . number_format($senia,2) . "</p>
                                         <p class='text-sm text-red-600'>Restante: $" . number_format($restante,2) . "</p>
+                                        <div class='mt-2 flex gap-2 justify-end'>
+                                            <button onclick=\"confirmGroupAction('{$group_id}', 'pendiente')\" class='px-3 py-1 bg-yellow-500 text-white rounded shadow hover:bg-yellow-600 text-xs transition-all'>
+                                                Volver a Pendiente
+                                            </button>
+                                            <button onclick=\"confirmGroupAction('{$group_id}', 'cancelar')\" class='px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all'>
+                                                Cancelar Reserva
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </td>
                         </tr>
                         ";
 
-                        // Filas de cada reserva dentro del grupo
                         foreach ($items as $reserva) {
                             echo "
-                            <tr class='hover:bg-gray-50 transition-colors'>
-                                <td class='px-6 py-3 text-gray-700'>".htmlspecialchars($reserva['cancha'])."</td>
-                                <td class='px-6 py-3 text-gray-700'>{$reserva['start_date']} ".substr($reserva['start_time'],0,5)."</td>
-                                <td class='px-6 py-3 text-gray-700'>{$reserva['end_date']} ".substr($reserva['end_time'],0,5)."</td>
-                                <td class='px-6 py-3 flex gap-2'>
-                                    <form method='POST' action='pending_back/confirmed_process.php'>
-                                        <input type='hidden' name='reservation_id' value='".$reserva['id']."'>
-                                        <input type='hidden' name='action' value='pendiente'>
-                                        <input type='hidden' name='redirect' value='confirmed.php'>
-                                        <button type='submit' class='px-3 py-1 bg-yellow-500 text-white rounded shadow hover:bg-yellow-600 text-xs transition-all'>
-                                            Pendiente
-                                        </button>
-                                    </form>
+                                <tr class='hover:bg-gray-50 transition-colors'>
+                                    <td class='px-6 py-3 text-gray-700'>".htmlspecialchars($reserva['cancha'])."</td>
+                                    <td class='px-6 py-3 text-gray-700'>{$reserva['start_date']} ".substr($reserva['start_time'],0,5)."</td>
+                                    <td class='px-6 py-3 text-gray-700'>{$reserva['end_date']} ".substr($reserva['end_time'],0,5)."</td>
+                                    <td class='px-6 py-3 flex gap-2'>
+                                        <!-- Marcar como Pendiente -->
+                                        <form method='POST' action='pending_back/update_reservation_group.php' onsubmit=\"return confirmSingleAction(event, 'pendiente')\">
+                                            <input type='hidden' name='group_id' value='".($reserva['reservation_group_id'] ?: 'individual_'.$reserva['id'])."'>
+                                            <input type='hidden' name='action' value='pendiente'>
+                                            <input type='hidden' name='redirect' value='../confirmed.php'>
+                                            <button type='submit' class='px-3 py-1 bg-yellow-500 text-white rounded shadow hover:bg-yellow-600 text-xs transition-all'>
+                                                Pendiente
+                                            </button>
+                                        </form>
 
-                                    <form method='POST' action='pending_back/confirmed_process.php'>
-                                        <input type='hidden' name='reservation_id' value='".$reserva['id']."'>
-                                        <input type='hidden' name='action' value='cancelar'>
-                                        <input type='hidden' name='redirect' value='confirmed.php'>
-                                        <button type='submit' class='px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all'>
-                                            Cancelar
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
+                                        <!-- Cancelar turno individual -->
+                                        <form method='POST' action='confirmed_back/confirmed_process.php' onsubmit=\"return confirmSingleAction(event, 'cancelar')\">
+                                            <input type='hidden' name='reservation_id' value='".$reserva['id']."'>
+                                            <input type='hidden' name='action' value='cancelar'>
+                                            <input type='hidden' name='redirect' value='../confirmed.php'>
+                                            <button type='submit' class='px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all'>
+                                                Cancelar Turno
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
                             ";
                         }
                     }
@@ -155,6 +162,56 @@ try {
 
     </main>
 </div>
+
+<!-- SweetAlert scripts -->
+<script>
+// Acciones grupales (para todo el grupo)
+function confirmGroupAction(groupId, action) {
+    const actionText = action === 'pendiente' 
+        ? 'volver a estado pendiente todas las reservas de este grupo' 
+        : 'cancelar todas las reservas de este grupo';
+
+    Swal.fire({
+        title: '¿Estás seguro?',
+        text: `Se ${action === 'pendiente' ? 'volverán' : 'cancelarán'} todas las reservas de este grupo.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, confirmar',
+        cancelButtonText: 'No, cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = `pending_back/update_reservation_group.php?group_id=${groupId}&action=${action}`;
+        }
+    });
+}
+
+// Acciones individuales (un solo turno)
+function confirmSingleAction(event, action) {
+    event.preventDefault();
+    const texto = action === 'pendiente' 
+        ? '¿Volver este turno a pendiente?' 
+        : '¿Cancelar este turno?';
+    const confirmText = action === 'pendiente' ? 'Sí, volver' : 'Sí, cancelar';
+
+    Swal.fire({
+        title: texto,
+        text: 'Esta acción no se puede deshacer.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: confirmText,
+        cancelButtonText: 'No'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            event.target.submit();
+        }
+    });
+    return false;
+}
+</script>
 
 <?php include 'assets/sweetalert2emergentes/alerts_confirmed.php'; ?>
 <?php include 'includes/footer.php'; ?>

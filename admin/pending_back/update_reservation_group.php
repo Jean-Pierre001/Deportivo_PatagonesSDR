@@ -2,41 +2,74 @@
 include '../includes/conn.php';
 include '../includes/session.php';
 
-$group_id = $_GET['group_id'] ?? '';
-$action = $_GET['action'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'GET') {
 
-if (!$group_id || !in_array($action, ['confirmar', 'cancelar'])) {
-    die("Parámetros inválidos.");
-}
+    $group_id = $_REQUEST['group_id'] ?? '';
+    $action = $_REQUEST['action'] ?? '';
+    $redirect = $_REQUEST['redirect'] ?? '../pending.php'; // Redirección por defecto
 
-// Determinar el nuevo estado
-$new_status = $action === 'confirmar' ? 'confirmada' : 'cancelada';
-
-try {
-    $conn->beginTransaction();
-
-    if (strpos($group_id, 'individual_') === 0) {
-        // Reserva individual
-        $id = (int) str_replace('individual_', '', $group_id);
-        $stmt = $conn->prepare("UPDATE reservations SET status = ? WHERE id = ?");
-        $stmt->execute([$new_status, $id]);
-    } else {
-        // Grupo de reservas
-        $stmt = $conn->prepare("UPDATE reservations SET status = ? WHERE reservation_group_id = ?");
-        $stmt->execute([$new_status, $group_id]);
+    if (!$group_id || !in_array($action, ['confirmar', 'cancelar', 'pendiente'])) {
+        die("Parámetros inválidos.");
     }
 
-    $conn->commit();
+    // Determinar el nuevo estado
+    switch ($action) {
+        case 'confirmar':
+            $new_status = 'confirmada';
+            break;
+        case 'cancelar':
+            $new_status = 'cancelada';
+            break;
+        case 'pendiente':
+            $new_status = 'pendiente';
+            break;
+        default:
+            die("Acción no válida.");
+    }
 
-    // Redirigir a pending.php con mensaje
-    $msg = $action === 'confirmar' ? 'confirmadas' : 'canceladas';
-    header("Location: ../pending.php?msg=success&text=Reservas $msg correctamente");
-    exit;
+    try {
+        $conn->beginTransaction();
 
-} catch (PDOException $e) {
-    $conn->rollBack();
-    $msg = addslashes($e->getMessage());
-    header("Location: ../pending.php?msg=error&text=Error al actualizar reservas: $msg");
-    exit;
+        if (strpos($group_id, 'individual_') === 0) {
+            // Reserva individual
+            $id = (int) str_replace('individual_', '', $group_id);
+            $stmt = $conn->prepare("UPDATE reservations SET status = ? WHERE id = ?");
+            $stmt->execute([$new_status, $id]);
+        } else {
+            // Grupo de reservas
+            $stmt = $conn->prepare("UPDATE reservations SET status = ? WHERE reservation_group_id = ?");
+            $stmt->execute([$new_status, $group_id]);
+        }
+
+        $conn->commit();
+
+        // Mensaje dinámico
+        $msg = match ($action) {
+            'confirmar' => 'confirmadas',
+            'cancelar' => 'canceladas',
+            'pendiente' => 'marcadas como pendientes',
+            default => ''
+        };
+
+        // Redirigir a la página de origen con mensaje
+        header("Location: $redirect?msg=success&text=Reservas $msg correctamente");
+        exit;
+
+    } catch (PDOException $e) {
+        $conn->rollBack();
+        $error = addslashes($e->getMessage());
+        echo "
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error al actualizar',
+                text: '$error',
+                confirmButtonColor: '#3085d6'
+            }).then(() => {
+                window.location.href = '$redirect';
+            });
+        </script>";
+        exit;
+    }
 }
 ?>

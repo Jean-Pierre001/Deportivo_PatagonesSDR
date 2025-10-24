@@ -51,7 +51,6 @@ include 'includes/conn.php';
 
                     $reservas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                    // Agrupar por reservation_group_id
                     $grupos = [];
                     foreach ($reservas as $r) {
                         $grupo = $r['reservation_group_id'] ?: 'individual_' . $r['id'];
@@ -63,9 +62,8 @@ include 'includes/conn.php';
                         $senia = $total * 0.30;
                         $restante = $total - $senia;
                         $cliente = htmlspecialchars($items[0]['customer_name']);
-                        $telefono = preg_replace('/\D/', '', $items[0]['customer_phone']); // Limpia el número
+                        $telefono = preg_replace('/\D/', '', $items[0]['customer_phone']);
 
-                        // Fila principal del grupo
                         echo "
                         <tr class='bg-gray-100 border-t-4 border-green-500'>
                             <td colspan='7' class='px-6 py-3'>
@@ -94,7 +92,6 @@ include 'includes/conn.php';
                         </tr>
                         ";
 
-                        // Filas de cada reserva dentro del grupo
                         foreach ($items as $reserva) {
                             echo "
                             <tr class='hover:bg-gray-50 transition-colors'>
@@ -106,7 +103,7 @@ include 'includes/conn.php';
                                     {$reserva['end_date']} " . substr($reserva['end_time'],0,5) . "
                                 </td>
                                 <td class='px-6 py-3 flex gap-2'>
-                                    <form method='POST' action='confirmed_back/confirmed_process.php'>
+                                    <form method='POST' action='confirmed_back/confirmed_process.php' onsubmit=\"return confirmDelete(event)\">
                                         <input type='hidden' name='reservation_id' value='".$reserva['id']."'>
                                         <input type='hidden' name='action' value='cancelar'>
                                         <input type='hidden' name='redirect' value='pending.php'>
@@ -155,6 +152,28 @@ function confirmGroup(groupId, action) {
             window.location.href = `pending_back/update_reservation_group.php?group_id=${groupId}&action=${action}`;
         }
     });
+}
+
+// 🔔 Confirmación para cancelar un turno individual
+function confirmDelete(event) {
+    event.preventDefault(); // Evita el envío inmediato del formulario
+
+    Swal.fire({
+        title: '¿Cancelar turno?',
+        text: 'Esta acción no se puede deshacer.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, cancelar',
+        cancelButtonText: 'No, mantener'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            event.target.submit(); // Enviar el formulario si confirma
+        }
+    });
+
+    return false;
 }
 </script>
 
