@@ -5,11 +5,30 @@ $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_STRING);
 
 try {
     if ($action === 'add') {
-        $name = $_POST['name'] ?? '';
+        $name = trim($_POST['name'] ?? '');
         $category_id = intval($_POST['category_id'] ?? 0);
         $subcategory_id = !empty($_POST['subcategory_id']) ? intval($_POST['subcategory_id']) : null;
         $base_price = floatval($_POST['base_price'] ?? 0);
         $attendant_phone = $_POST['attendant_phone'] ?? null;
+
+        // Validación: nombre obligatorio
+        if (empty($name)) {
+            throw new Exception('El nombre del espacio es obligatorio.');
+        }
+
+        // Validación: categoría existente
+        $checkCat = $conn->prepare("SELECT id FROM categories WHERE id=?");
+        $checkCat->execute([$category_id]);
+        if ($checkCat->rowCount() === 0) {
+            throw new Exception('La categoría seleccionada no existe.');
+        }
+
+        // Validación: nombre único
+        $checkDup = $conn->prepare("SELECT id FROM spaces WHERE name = ?");
+        $checkDup->execute([$name]);
+        if ($checkDup->rowCount() > 0) {
+            throw new Exception('Ya existe un espacio con ese nombre.');
+        }
 
         // Imagen opcional
         $image_path = null;
@@ -29,11 +48,29 @@ try {
 
     if ($action === 'edit') {
         $id = intval($_POST['id'] ?? 0);
-        $name = $_POST['name'] ?? '';
+        $name = trim($_POST['name'] ?? '');
         $category_id = intval($_POST['category_id'] ?? 0);
         $subcategory_id = !empty($_POST['subcategory_id']) ? intval($_POST['subcategory_id']) : null;
         $base_price = floatval($_POST['base_price'] ?? 0);
         $attendant_phone = $_POST['attendant_phone'] ?? null;
+
+        if (empty($id) || empty($name)) {
+            throw new Exception('Faltan datos obligatorios.');
+        }
+
+        // Validar existencia del espacio
+        $checkExist = $conn->prepare("SELECT id FROM spaces WHERE id=?");
+        $checkExist->execute([$id]);
+        if ($checkExist->rowCount() === 0) {
+            throw new Exception('El espacio no existe.');
+        }
+
+        // Validación: nombre único (excepto el espacio actual)
+        $checkDup = $conn->prepare("SELECT id FROM spaces WHERE name = ? AND id != ?");
+        $checkDup->execute([$name, $id]);
+        if ($checkDup->rowCount() > 0) {
+            throw new Exception('Ya existe otro espacio con ese nombre.');
+        }
 
         $image_set = '';
         if (isset($_FILES['image']) && $_FILES['image']['error'] === 0) {
@@ -59,7 +96,6 @@ try {
     if ($action === 'delete') {
         $id = intval($_GET['id'] ?? 0);
 
-        // Eliminar imagen si existe
         $stmt = $conn->prepare("SELECT image FROM spaces WHERE id=?");
         $stmt->execute([$id]);
         $space = $stmt->fetch();
@@ -83,7 +119,8 @@ try {
         exit;
     }
 
-} catch (PDOException $e) {
+} catch (Exception $e) {
     header("Location: ../spaces.php?status=error&message=" . urlencode($e->getMessage()));
     exit;
 }
+?>

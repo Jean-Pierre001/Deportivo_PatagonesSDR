@@ -106,7 +106,7 @@ include 'includes/conn.php';
                                     <form method='POST' action='confirmed_back/confirmed_process.php' onsubmit=\"return confirmDelete(event)\">
                                         <input type='hidden' name='reservation_id' value='".$reserva['id']."'>
                                         <input type='hidden' name='action' value='cancelar'>
-                                        <input type='hidden' name='redirect' value='pending.php'>
+                                        <input type='hidden' name='redirect' value='../pending.php'>
                                         <button type='submit' class='px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all'>
                                             Cancelar Turno
                                         </button>

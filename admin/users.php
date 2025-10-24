@@ -24,10 +24,12 @@ include 'includes/conn.php';
             </p>
 
             <!-- Botón Agregar -->
+            <?php if ($_SESSION['role'] === 'admin'): ?>
             <button onclick="openAddUserModal()" 
                     class="px-4 py-2 bg-green-500 text-white rounded shadow hover:bg-green-600 mb-4 transition-all">
                 + Agregar Usuario
             </button>
+            <?php endif; ?>
 
             <!-- Tabla de Usuarios -->
             <div class="overflow-x-auto rounded-lg shadow border border-gray-300 bg-white">
@@ -77,12 +79,27 @@ include 'includes/conn.php';
                                     Editar
                                 </button>
 
-                                <!-- 🔥 Botón eliminar con SweetAlert -->
-                                <button 
-                                    onclick="confirmDelete(<?= $user['id']; ?>)" 
-                                    class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
-                                    Eliminar
-                                </button>
+                                <!-- 🔥 Botón eliminar con validación visual -->
+                                <?php if ($_SESSION['role'] === 'admin'): ?>
+                                    <?php if ($user['id'] == $_SESSION['user_id']): ?>
+                                        <button 
+                                            onclick="Swal.fire({
+                                                icon: 'warning',
+                                                title: 'Acción no permitida',
+                                                text: 'No puedes eliminar tu propia cuenta activa.',
+                                                confirmButtonColor: '#3085d6'
+                                            });"
+                                            class="px-3 py-1 bg-gray-400 text-white rounded shadow cursor-not-allowed text-xs transition-all">
+                                            Eliminar
+                                        </button>
+                                    <?php else: ?>
+                                        <button 
+                                            onclick="confirmDelete(<?= $user['id']; ?>)" 
+                                            class="px-3 py-1 bg-red-600 text-white rounded shadow hover:bg-red-700 text-xs transition-all">
+                                            Eliminar
+                                        </button>
+                                    <?php endif; ?>
+                                <?php endif; ?>
                             </td>
                         </tr>
                         <?php 
