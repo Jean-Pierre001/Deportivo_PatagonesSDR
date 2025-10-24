@@ -53,9 +53,20 @@ try {
 
             // Cambiar foto si se pasó
             if (!empty($_FILES['profile_photo']['name'])) {
+                // Obtener la ruta de la foto actual para eliminarla
+                $stmtOld = $conn->prepare("SELECT profile_photo FROM customers WHERE id = ?");
+                $stmtOld->execute([$id]);
+                $old = $stmtOld->fetch(PDO::FETCH_ASSOC);
+
+                if (!empty($old['profile_photo']) && file_exists('../' . $old['profile_photo'])) {
+                    unlink('../' . $old['profile_photo']); // Eliminar archivo antiguo
+                }
+
+                // Subir la nueva foto
                 $ext = pathinfo($_FILES['profile_photo']['name'], PATHINFO_EXTENSION);
                 $profile_photo = 'uploads/customers/' . uniqid() . '.' . $ext;
                 move_uploaded_file($_FILES['profile_photo']['tmp_name'], '../' . $profile_photo);
+
                 $sql .= ", profile_photo = ?";
                 $params[] = $profile_photo;
             }
