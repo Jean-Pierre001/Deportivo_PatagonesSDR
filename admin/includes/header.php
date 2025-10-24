@@ -100,11 +100,9 @@
     .swal2-container {
       z-index: 99999 !important;
     }
-
     .swal2-popup {
       z-index: 100000 !important;
     }
-
   </style>
 </head>
 <body>
