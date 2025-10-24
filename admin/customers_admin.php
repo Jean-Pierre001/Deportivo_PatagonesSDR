@@ -103,4 +103,4 @@ include 'includes/conn.php';
 </div>
 
 <?php include 'includes/footer.php'; ?>
-<script src="assets/sweetalert2emergentes/alerts_customers.php"></script>
+<?php include 'assets/sweetalert2emergentes/alerts_customers.php'; ?>

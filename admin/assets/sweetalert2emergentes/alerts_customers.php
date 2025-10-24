@@ -1,7 +1,7 @@
 <!-- SweetAlert2 para clientes -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-function confirmDeleteCustomer(id) {
+function confirmDelete(id) {
     Swal.fire({
         title: '¿Estás seguro?',
         text: "¡No podrás revertir esto!",
