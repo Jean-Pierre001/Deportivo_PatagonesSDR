@@ -19,7 +19,7 @@
               </div>
               <div>
                 <h4 class="font-medium text-gray-800 text-lg">Correo electrónico</h4>
-                <p class="text-gray-600">contacto@patagonessports.com</p>
+                <p class="text-gray-600">contacto@deportivopatagones.com</p>
               </div>
             </div>
 
@@ -141,7 +141,7 @@
                         <li class="text-gray-400">Av. Patagones 123</li>
                         <li class="text-gray-400">Carmen de Patagones</li>
                         <li class="text-gray-400">Buenos Aires, Argentina</li>
-                        <li class="text-gray-400">contacto@patagonessports.com</li>
+                        <li class="text-gray-400">contacto@deportivopatagones.com</li>
                         <li class="text-gray-400">+54 2920 123456</li>
                     </ul>
                 </div>
