@@ -40,39 +40,54 @@ document.addEventListener('DOMContentLoaded', async function() {
             return classes;
         },
         events: await fetchEvents(),
-dateClick: function(info) {
-    activeDate = info.dateStr;
-    selectedDateDisplay.textContent = info.dateStr;
-    renderTimeSlots(activeDate);
-
-    // 🔹 Scroll más suave (animación personalizada)
-    setTimeout(() => {
-        const target = document.getElementById('time-selection-area');
-        if (!target) return;
-
-        const start = window.scrollY;
-        const end = target.getBoundingClientRect().top + window.scrollY - 80; // deja espacio arriba
-        const duration = 1000; // duración en ms (1 seg)
-        const startTime = performance.now();
-
-        function smoothStep(x) {
-            // función de easing (suave al inicio y final)
-            return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
-        }
-
-        function animateScroll(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const ease = smoothStep(progress);
-            window.scrollTo(0, start + (end - start) * ease);
-
-            if (progress < 1) {
-                requestAnimationFrame(animateScroll);
+        dateClick: function(info) {
+            // 🔹 Comprobar si el día tiene evento de día completo (full_day)
+            const events = calendar.getEvents();
+            const fullDayBlocked = events.some(ev =>
+                ev.startStr === info.dateStr && ev.title === 'Ocupado todo el día'
+            );
+            if (fullDayBlocked) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Día ocupado',
+                    text: 'Este espacio está reservado por todo el día.',
+                    confirmButtonColor: '#d33'
+                });
+                return;
             }
-        }
 
-        requestAnimationFrame(animateScroll);
-    }, 300);
+            activeDate = info.dateStr;
+            selectedDateDisplay.textContent = info.dateStr;
+            renderTimeSlots(activeDate);
+
+            // 🔹 Scroll más suave (animación personalizada)
+            setTimeout(() => {
+                const target = document.getElementById('time-selection-area');
+                if (!target) return;
+
+                const start = window.scrollY;
+                const end = target.getBoundingClientRect().top + window.scrollY - 80; // deja espacio arriba
+                const duration = 1000; // duración en ms (1 seg)
+                const startTime = performance.now();
+
+                function smoothStep(x) {
+                    // función de easing (suave al inicio y final)
+                    return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+                }
+
+                function animateScroll(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const ease = smoothStep(progress);
+                    window.scrollTo(0, start + (end - start) * ease);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animateScroll);
+                    }
+                }
+
+                requestAnimationFrame(animateScroll);
+            }, 300);
 }
 
 

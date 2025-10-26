@@ -9,7 +9,7 @@ if (!$cancha_id) {
 
 try {
     $stmt = $conn->prepare("
-        SELECT start_date, status 
+        SELECT start_date, status, full_day 
         FROM reservations 
         WHERE space_id = :id
         AND status IN ('pendiente','confirmada')
@@ -21,6 +21,13 @@ try {
     while ($r = $stmt->fetch()) {
         $dia = $r['start_date'];
         $estado = $r['status'];
+        $full_day = (int)$r['full_day'];
+
+        // 🔹 Si es full_day, marcamos el día como reservado completamente
+        if ($full_day === 1) {
+            $dias[$dia] = ['full_day' => true, 'color' => '#ef4444']; // rojo
+            continue;
+        }
 
         if (!isset($dias[$dia])) {
             $dias[$dia] = ['pendiente' => 0, 'confirmada' => 0];
@@ -32,10 +39,23 @@ try {
     $eventos = [];
 
     foreach ($dias as $fecha => $estados) {
+        if (isset($estados['full_day']) && $estados['full_day'] === true) {
+            // 🔴 Día completo bloqueado
+            $eventos[] = [
+                'title' => 'Ocupado todo el día',
+                'start' => $fecha,
+                'end' => $fecha,
+                'color' => $estados['color'],
+                'display' => 'background',
+                'allDay' => true
+            ];
+            continue;
+        }
+
         $color = '#facc15'; // amarillo (pendiente)
-        if ($estados['confirmada'] > 0 && $estados['pendiente'] > 0) {
+        if (!empty($estados['confirmada']) && !empty($estados['pendiente'])) {
             $color = '#f97316'; // naranja (mixto)
-        } elseif ($estados['confirmada'] > 0) {
+        } elseif (!empty($estados['confirmada'])) {
             $color = '#ef4444'; // rojo (confirmada)
         }
 
