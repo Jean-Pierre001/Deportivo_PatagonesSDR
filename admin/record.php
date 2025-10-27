@@ -28,7 +28,6 @@ include 'includes/conn.php';
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">ID</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Cancha</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Cliente</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Teléfono</th>
@@ -50,7 +49,6 @@ include 'includes/conn.php';
                         while($reserva = $stmt->fetch()) {
                     ?>
                     <tr class="hover:bg-gray-100 transition-colors">
-                        <td class="px-6 py-4 font-medium text-gray-900"><?= $reserva['id']; ?></td>
                         <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($reserva['cancha']); ?></td>
                         <td class="px-6 py-4 text-gray-700"><?= htmlspecialchars($reserva['customer_name']); ?></td>
                         <td class="px-6 py-4 text-gray-700"><?= htmlspecialchars($reserva['customer_phone']); ?></td>

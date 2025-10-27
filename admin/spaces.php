@@ -33,7 +33,6 @@ include 'includes/conn.php';
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">ID</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Teléfono Encargado</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Categoría</th>
@@ -54,7 +53,6 @@ include 'includes/conn.php';
                             while($space = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4 text-gray-900"><?= $space['id']; ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['name']); ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['attendant_phone'] ?? '-'); ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($space['category_name']); ?></td>

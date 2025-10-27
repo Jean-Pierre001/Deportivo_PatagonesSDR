@@ -33,7 +33,6 @@ include 'includes/conn.php';
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">ID</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Descripción</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Acciones</th>
@@ -46,7 +45,6 @@ include 'includes/conn.php';
                             while($cat = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900"><?= $cat['id']; ?></td>
                             <td class="px-6 py-4 whitespace-nowrap text-gray-900"><?= htmlspecialchars($cat['name']); ?></td>
                             <td class="px-6 py-4 whitespace-normal text-gray-700"><?= htmlspecialchars($cat['description']); ?></td>
                             <td class="px-6 py-4 flex gap-2">

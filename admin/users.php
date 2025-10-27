@@ -36,7 +36,6 @@ include 'includes/conn.php';
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">ID</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Correo</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Rol</th>
@@ -51,7 +50,6 @@ include 'includes/conn.php';
                             while($user = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4 font-medium text-gray-900"><?= $user['id']; ?></td>
                             <td class="px-6 py-4 text-gray-900"><?= htmlspecialchars($user['name']); ?></td>
                             <td class="px-6 py-4 text-gray-700"><?= htmlspecialchars($user['email']); ?></td>
                             <td class="px-6 py-4">

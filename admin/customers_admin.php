@@ -33,7 +33,6 @@ include 'includes/conn.php';
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">ID</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Nombre</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Email</th>
                             <th class="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Teléfono</th>
@@ -48,7 +47,6 @@ include 'includes/conn.php';
                             while($customer = $stmt->fetch()) {
                         ?>
                         <tr class="hover:bg-gray-100 transition-colors">
-                            <td class="px-6 py-4"><?= $customer['id']; ?></td>
                             <td class="px-6 py-4"><?= htmlspecialchars($customer['full_name']); ?></td>
                             <td class="px-6 py-4"><?= htmlspecialchars($customer['email']); ?></td>
                             <td class="px-6 py-4"><?= htmlspecialchars($customer['phone']); ?></td>

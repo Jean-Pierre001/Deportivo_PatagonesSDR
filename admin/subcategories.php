@@ -52,7 +52,6 @@ include 'includes/conn.php';
                                 $parent_name = $sub['parent_id'] ? $sub_by_id[$sub['parent_id']]['name'] : '-';
 
                                 echo '<tr class="hover:bg-gray-50">';
-                                echo '<td class="px-6 py-3 border" style="padding-left: '.$padding.'px;">'.$sub['id'].'</td>';
                                 echo '<td class="px-6 py-3 border">'.htmlspecialchars($sub['name']).'</td>';
                                 echo '<td class="px-6 py-3 border">'.htmlspecialchars($sub['category_name']).'</td>';
                                 echo '<td class="px-6 py-3 border">'.htmlspecialchars($parent_name).'</td>';
@@ -113,7 +112,6 @@ include 'includes/conn.php';
                         echo '<table class="min-w-full text-sm text-gray-700 border-collapse">';
                         echo '<thead class="bg-gray-200 text-gray-800 uppercase text-xs font-semibold border-b border-gray-300">
                                 <tr>
-                                    <th class="px-6 py-3 border">ID</th>
                                     <th class="px-6 py-3 border">Nombre</th>
                                     <th class="px-6 py-3 border">Categoría Padre</th>
                                     <th class="px-6 py-3 border">Subcategoría Padre</th>
