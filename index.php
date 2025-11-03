@@ -62,7 +62,7 @@
 
             <!-- Filtros -->
             <div class="flex justify-center space-x-4 mb-12 overflow-x-auto pb-2">
-                <button class="filter-btn bg-green-600 text-white px-5 py-2 rounded-full font-semibold transition shadow-md hover:bg-green-500 whitespace-nowrap" data-filter="all">
+                <button class="filter-btn bg-green-600 text-white px-5 py-2 rounded-full font-semibold transition shadow-md whitespace-nowrap" data-filter="all">
                     Todos
                 </button>
                 <?php foreach ($categories as $cat): ?>
@@ -159,11 +159,6 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const filter = btn.dataset.filter;
 
-            // Resaltar botón activo
-            filterButtons.forEach(b => b.classList.remove('bg-green-600', 'text-white'));
-            filterButtons.forEach(b => b.classList.add('bg-gray-200', 'text-gray-800'));
-            btn.classList.add('bg-green-600', 'text-white');
-
             // Filtrar tarjetas
             cards.forEach(card => {
                 const category = card.dataset.category;
@@ -173,6 +168,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     card.classList.add('hidden');
                 }
             });
+        });
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Quitar el color verde de todos
+            filterButtons.forEach(btn => {
+                btn.classList.remove('bg-green-600', 'hover:bg-green-500', 'text-white');
+                btn.classList.add('bg-gray-200', 'hover:bg-gray-300', 'text-gray-800');
+            });
+
+            // Agregar el color verde al seleccionado
+            button.classList.remove('bg-gray-200', 'hover:bg-gray-300', 'text-gray-800');
+            button.classList.add('bg-green-600', 'hover:bg-green-500', 'text-white');
         });
     });
 });
