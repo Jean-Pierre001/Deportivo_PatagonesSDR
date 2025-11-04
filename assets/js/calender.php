@@ -66,12 +66,11 @@ document.addEventListener('DOMContentLoaded', async function() {
                 if (!target) return;
 
                 const start = window.scrollY;
-                const end = target.getBoundingClientRect().top + window.scrollY - 80; // deja espacio arriba
-                const duration = 1000; // duración en ms (1 seg)
+                const end = target.getBoundingClientRect().top + window.scrollY - 80;
+                const duration = 1000;
                 const startTime = performance.now();
 
                 function smoothStep(x) {
-                    // función de easing (suave al inicio y final)
                     return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
                 }
 
@@ -88,9 +87,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
                 requestAnimationFrame(animateScroll);
             }, 300);
-}
-
-
+        }
     });
 
     calendar.render();
@@ -116,7 +113,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
             horarios.forEach(h => {
                 const div = document.createElement('div');
-                div.className = 'time-slot p-3 text-center rounded font-semibold cursor-pointer';
+                div.className = 'time-slot p-3 text-center rounded font-semibold cursor-pointer transition-colors duration-200';
 
                 // Forzar bloque de 1 hora exacta
                 const [hour, minute] = h.hora_inicio.split(':');
@@ -124,13 +121,19 @@ document.addEventListener('DOMContentLoaded', async function() {
                 const endHour = `${String(parseInt(hour,10)+1).padStart(2,'0')}:00`;
                 div.textContent = `${startHour} - ${endHour}`;
 
-                let color = 'bg-green-100 text-green-700 hover:bg-green-200';
-                if (h.status === 'pendiente') color = 'bg-yellow-200 text-yellow-800';
-                else if (h.status === 'confirmada') color = 'bg-red-200 text-red-800';
-                else if (h.status === 'mixto') color = 'bg-orange-200 text-orange-800';
+                // Colores base según estado
+                if (h.status === 'pendiente') {
+                    div.classList.add('bg-yellow-200','text-yellow-800');
+                } else if (h.status === 'confirmada') {
+                    div.classList.add('bg-red-200','text-red-800');
+                } else if (h.status === 'mixto') {
+                    div.classList.add('bg-orange-200','text-orange-800');
+                } else {
+                    // Libre (verde claro)
+                    div.classList.add('bg-green-100','text-green-700','hover:bg-green-200');
+                }
 
-                div.className += ' ' + color;
-
+                // Click en horario
                 div.addEventListener('click', () => {
                     if (h.status !== 'libre') return;
 
@@ -138,19 +141,25 @@ document.addEventListener('DOMContentLoaded', async function() {
                     const idx = selectedSlots[date].indexOf(startHour);
 
                     if (idx >= 0) {
+                        // 🔹 Deseleccionado
                         selectedSlots[date].splice(idx, 1);
-                        div.classList.remove('bg-green-500','text-white');
+                        div.classList.remove('bg-green-500','text-white','hover:bg-green-400');
+                        div.classList.add('bg-green-100','text-green-700','hover:bg-green-200');
                     } else {
+                        // 🔹 Seleccionado
                         selectedSlots[date].push(startHour);
-                        div.classList.add('bg-green-500','text-white');
+                        div.classList.remove('bg-green-100','text-green-700','hover:bg-green-200');
+                        div.classList.add('bg-green-500','text-white','hover:bg-green-400');
                     }
 
                     if (!selectedSlots[date].length) delete selectedSlots[date];
                     updateSummary();
                 });
 
+                // Mantener estilo si ya estaba seleccionado
                 if (selectedSlots[date] && selectedSlots[date].includes(startHour)) {
-                    div.classList.add('bg-green-500','text-white');
+                    div.classList.add('bg-green-500','text-white','hover:bg-green-400');
+                    div.classList.remove('bg-green-100','text-green-700','hover:bg-green-200');
                 }
 
                 timeSlotsEl.appendChild(div);
@@ -162,63 +171,43 @@ document.addEventListener('DOMContentLoaded', async function() {
         }
     }
 
-// Bloque: botón "Eliminar días y horas seleccionados" — versión final con scroll al calendario
-clearSelectionBtn.textContent = "Eliminar días y horas seleccionados";
-clearSelectionBtn.disabled = true; // inicio deshabilitado
+    // Bloque: botón "Eliminar días y horas seleccionados"
+    clearSelectionBtn.textContent = "Eliminar días y horas seleccionados";
+    clearSelectionBtn.disabled = true;
 
-// Función para habilitar/deshabilitar el botón según si hay selecciones
-const updateClearBtnState = () => {
-    const hasSelection = Object.keys(selectedSlots).length > 0;
-    clearSelectionBtn.disabled = !hasSelection;
-};
+    const updateClearBtnState = () => {
+        const hasSelection = Object.keys(selectedSlots).length > 0;
+        clearSelectionBtn.disabled = !hasSelection;
+    };
 
-// Chequeo continuo del estado del botón (sin tocar el resto del flujo)
-const selectionCheckerInterval = setInterval(updateClearBtnState, 200);
+    const selectionCheckerInterval = setInterval(updateClearBtnState, 200);
 
-// Click: limpiar selección y volver al calendario
-clearSelectionBtn.addEventListener('click', () => {
-    // 🔹 Vaciar la estructura de datos
-    selectedSlots = {};
-    activeDate = null;
-
-    // 🔹 Limpiar la interfaz de horarios
-    timeSlotsEl.innerHTML = '';
-    timeSelectionArea.classList.add('hidden');
-
-    // 🔹 Quitar los estilos visuales de selección de horarios
-    document.querySelectorAll('.time-slot.bg-green-500').forEach(slot => {
-        slot.classList.remove('bg-green-500', 'text-white');
+    clearSelectionBtn.addEventListener('click', () => {
+        selectedSlots = {};
+        activeDate = null;
+        timeSlotsEl.innerHTML = '';
+        timeSelectionArea.classList.add('hidden');
+        document.querySelectorAll('.time-slot.bg-green-500').forEach(slot => {
+            slot.classList.remove('bg-green-500', 'text-white');
+        });
+        document.querySelectorAll('.fc-daygrid-day.selected, .fc-daygrid-day.fc-day-selected').forEach(dayEl => {
+            dayEl.classList.remove('selected', 'fc-day-selected');
+            dayEl.style.backgroundColor = '';
+        });
+        if (calendar) calendar.unselect();
+        updateSummary();
+        updateClearBtnState();
+        calendarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    // 🔹 Quitar selección visual en el calendario
-    document.querySelectorAll('.fc-daygrid-day.selected, .fc-daygrid-day.fc-day-selected').forEach(dayEl => {
-        dayEl.classList.remove('selected', 'fc-day-selected');
-        dayEl.style.backgroundColor = '';
-    });
-
-    // 🔹 Quitar selección interna del FullCalendar
-    if (calendar) {
-        calendar.unselect();
-    }
-
-    // 🔹 Actualizar resumen y estado del botón
-    updateSummary();
-    updateClearBtnState();
-
-    // 🔹 Scroll suave hacia el calendario
-    calendarEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-
-// Limpieza del intervalo al salir de la página
-window.addEventListener('beforeunload', () => clearInterval(selectionCheckerInterval));
-
+    window.addEventListener('beforeunload', () => clearInterval(selectionCheckerInterval));
 
     function updateSummary() {
         let totalHours = 0;
         let summaryHTML = '';
 
         for (const date in selectedSlots) {
-            const slots = selectedSlots[date].map(s => s); // slots = ["09:00", "10:00", "15:00", ...]
+            const slots = selectedSlots[date].map(s => s);
             slots.sort((a,b) => {
                 const [hA, mA] = a.split(':').map(Number);
                 const [hB, mB] = b.split(':').map(Number);
@@ -227,7 +216,6 @@ window.addEventListener('beforeunload', () => clearInterval(selectionCheckerInte
 
             totalHours += slots.length;
 
-            // Construir rangos reales
             let ranges = [];
             let tempRange = [slots[0]];
 
@@ -243,7 +231,6 @@ window.addEventListener('beforeunload', () => clearInterval(selectionCheckerInte
             }
             ranges.push([...tempRange]);
 
-            // Generar texto de resumen
             let line = '';
             ranges.forEach(r => {
                 if (r.length === 1) {
@@ -271,7 +258,6 @@ window.addEventListener('beforeunload', () => clearInterval(selectionCheckerInte
         slotsInput.value = JSON.stringify(selectedSlots);
         goToCheckoutBtn.disabled = totalHours===0;
     }
-
 
 });
 </script>

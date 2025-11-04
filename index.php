@@ -61,17 +61,25 @@
             </p>
 
             <!-- Filtros -->
-            <div class="flex justify-center space-x-4 mb-12 overflow-x-auto pb-2">
-                <button class="filter-btn bg-green-600 text-white px-5 py-2 rounded-full font-semibold transition shadow-md whitespace-nowrap" data-filter="all">
+            <div class="flex justify-center md:justify-center space-x-2 sm:space-x-3 md:space-x-4 mb-8 overflow-x-auto pb-2 px-2 sm:px-4 scrollbar-hide">
+                <button class="filter-btn bg-green-600 text-white 
+                    px-3 py-1.5 text-sm   <!-- tamaño móvil -->
+                    md:px-5 md:py-2 md:text-base  <!-- tamaño escritorio -->
+                    rounded-full font-semibold transition shadow-md whitespace-nowrap flex-shrink-0" 
+                    data-filter="all">
                     Todos
                 </button>
                 <?php foreach ($categories as $cat): ?>
-                    <button class="filter-btn bg-gray-200 hover:bg-gray-300 px-5 py-2 rounded-full font-semibold transition shadow-md whitespace-nowrap"
-                            data-filter="<?= strtolower($cat['name']) ?>">
+                    <button class="filter-btn bg-gray-200 hover:bg-gray-300 
+                        px-3 py-1.5 text-sm   <!-- tamaño móvil -->
+                        md:px-5 md:py-2 md:text-base  <!-- tamaño escritorio -->
+                        rounded-full font-semibold transition shadow-md whitespace-nowrap flex-shrink-0"
+                        data-filter="<?= strtolower($cat['name']) ?>">
                         <?= htmlspecialchars($cat['name']) ?>
                     </button>
                 <?php endforeach; ?>
             </div>
+
 
             <!-- Tarjetas -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

@@ -22,9 +22,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
             <?php if (isset($_SESSION['customer_id'])): ?>
                 <a href="customers.php" class="hover:text-green-400 transition font-medium">Mi Cuenta</a>
-                <a href="includes/logout.php" class="hover:text-red-400 transition font-medium">Cerrar Sesión</a>
+                <a href="includes/logout.php" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">Cerrar Sesión</a>
             <?php else: ?>
-                <button id="openAccountModal" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">Iniciar Sesión</button>
+                <button id="openAccountModal" class="bg-green-600 hover:bg-green-500 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">Iniciar Sesión</button>
             <?php endif; ?>
         </div>
 
@@ -49,7 +49,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     <a href="customers.php" class="px-3 py-2 hover:text-green-400 transition font-medium">Mi Cuenta</a>
                     <a href="admin/includes/logout.php" class="px-3 py-2 hover:text-red-400 transition font-medium">Cerrar Sesión</a>
                 <?php else: ?>
-                    <button id="openAccountModalMobile" class="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition shadow-lg mt-2">Iniciar Sesión</button>
+                    <button id="openAccountModalMobile" class="w-full bg-green-600 hover:bg-green-500 px-4 py-2 rounded-lg font-medium transition shadow-lg mt-2">Iniciar Sesión</button>
                 <?php endif; ?>
             </div>
         </div>
@@ -66,7 +66,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <!-- Tabs -->
         <div class="flex justify-around mb-6 border-b-2 border-gray-200">
-            <button id="loginTab" class="font-semibold border-b-2 border-green-600 pb-2 text-green-600 transition">Iniciar Sesión</button>
+            <button id="loginTab" class="font-semibold border-b-2 border-green-600 pb-2 text-gray-500 hover:text-green-600 transition">Iniciar Sesión</button>
             <button id="registerTab" class="font-semibold border-b-2 border-transparent pb-2 text-gray-500 hover:text-green-600 transition">Registrarse</button>
         </div>
 
@@ -75,7 +75,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <form action="customers_back/login_process.php" method="POST" class="space-y-4">
                 <input type="email" name="email" placeholder="Correo electrónico" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
                 <input type="password" name="password" placeholder="Contraseña" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
-                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Iniciar Sesión</button>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-500 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Iniciar Sesión</button>
             </form>
         </div>
 
@@ -87,7 +87,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <input type="text" name="full_name" placeholder="Nombre completo" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
                 <input type="text" name="phone" placeholder="Teléfono" class="w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400" required>
                 <input type="file" name="profile_photo" accept="image/*" class="w-full border p-2 rounded-xl">
-                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Crear Cuenta</button>
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-500 py-3 rounded-xl text-white font-semibold transition shadow-md hover:shadow-lg">Crear Cuenta</button>
             </form>
         </div>
     </div>
