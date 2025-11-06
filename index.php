@@ -197,5 +197,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const scrollDown = document.querySelector(".scroll-down");
+  const target = document.querySelector("#instalaciones");
+
+  if (scrollDown && target) {
+    scrollDown.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const targetPosition = target.getBoundingClientRect().top + window.scrollY;
+      const startPosition = window.scrollY;
+      const distance = targetPosition - startPosition;
+      const scrollDuration = 1000; // 🔹 duración en milisegundos (más alto = más lento)
+      let start = null;
+
+      // Curva easeInOutQuad — acelera y desacelera suavemente
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      function smoothScroll(timestamp) {
+        if (!start) start = timestamp;
+        const progress = (timestamp - start) / scrollDuration;
+        const eased = easeInOutQuad(Math.min(progress, 1));
+
+        window.scrollTo(0, startPosition + distance * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(smoothScroll);
+        }
+      }
+
+      requestAnimationFrame(smoothScroll);
+    });
+  }
+});
+
 </script>
 
