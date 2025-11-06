@@ -17,14 +17,34 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <!-- Desktop Navigation -->
         <div class="hidden md:flex items-center space-x-6">
-            <a href="index.php" class="hover:text-green-400 transition font-medium">Inicio</a>
-            <a href="#contacto" class="hover:text-green-400 transition font-medium">Contacto</a>
+            <!-- From Uiverse.io by TISEPSE -->
+            <a href="index.php" class="spn2"> 
+                <button class="btn2">
+                    <span class="spn2">Inicio</span>
+                </button>
+            </a>
+            <a href="#contacto">
+                <button class="btn2">
+                    <span class="spn2">Contacto</span>
+                </button>
+            </a>
 
             <?php if (isset($_SESSION['customer_id'])): ?>
-                <a href="customers.php" class="hover:text-green-400 transition font-medium">Mi Cuenta</a>
-                <a href="includes/logout.php" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">Cerrar Sesión</a>
-            <?php else: ?>
-                <button id="openAccountModal" class="bg-green-600 hover:bg-green-500 px-4 py-2 rounded-lg font-medium transition shadow-lg hover:shadow-xl">Iniciar Sesión</button>
+                <a href="customers.php">
+                <button class="btn2">
+                <span class="spn2">Mi cuenta</span>
+                </button>
+                </a>
+                <button class="Btn-logout">
+                    <div class="sign"><i class="fa fa-sign-in" aria-hidden="true"></i></div>
+                    <a href="includes/logout.php" class="text">Cerrar sesión</a>
+                </button>
+                <?php else: ?>
+                    <!-- From Uiverse.io by vinodjangid07 --> 
+                    <button id="openAccountModal" class="Btn-login">
+                        <div class="sign"><i class="fa fa-sign-in" aria-hidden="true"></i></div>
+                        <a class="text">Iniciar sesión</a>
+                    </button>
             <?php endif; ?>
         </div>
 

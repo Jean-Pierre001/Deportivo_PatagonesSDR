@@ -66,16 +66,16 @@
             <div class="mt-6">
               <h4 class="font-medium text-gray-800 text-lg mb-4">Redes sociales</h4>
               <div class="flex space-x-4">
-                <a href="https://www.facebook.com/deportivopatagonesok/?locale=es_LA" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-green-100 hover:text-green-600 transition">
+                <a href="https://www.facebook.com/deportivopatagonesok/?locale=es_LA" target="_blank" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-green-100 hover:text-green-600 transition">
                   <i data-feather="facebook"></i>
                 </a>
-                <a href="https://www.instagram.com/deportivopatagonesok/?hl=es" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-pink-100 hover:text-pink-600 transition">
+                <a href="https://www.instagram.com/deportivopatagonesok/?hl=es" target="_blank" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-pink-100 hover:text-pink-600 transition">
                   <i data-feather="instagram"></i>
                 </a>
-                <a href="https://x.com/csdepopatagones" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-blue-100 hover:text-blue-600 transition">
+                <a href="https://x.com/csdepopatagones" target="_blank" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-blue-100 hover:text-blue-600 transition">
                   <i data-feather="twitter"></i>
                 </a>
-                <a href="https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Patagones" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-amber-100 hover:text-amber-600 transition">
+                <a href="https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Patagones" target="_blank" class="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-amber-100 hover:text-amber-600 transition">
                   <i data-feather="book-open"></i>
                 </a>
               </div>
