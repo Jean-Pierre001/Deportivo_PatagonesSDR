@@ -21,10 +21,6 @@
             <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto font-semibold text-white text-shadow-lg">
                 Pasión por el deporte y la comunidad
             </p>
-            <a href="#instalaciones" 
-               class="bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-lg font-bold text-lg transition inline-block shadow-xl hover:shadow-2xl">
-                Descubre nuestras instalaciones
-            </a>
         </div>
         <div class="scroll-down">
             <i data-feather="chevron-down" class="text-white w-10 h-10 animate-bounce"></i>
