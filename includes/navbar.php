@@ -86,9 +86,17 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <!-- Tabs -->
         <div class="flex justify-around mb-6 border-b-2 border-gray-200">
-            <button id="loginTab" class="font-semibold border-b-2 border-green-600 pb-2 text-gray-500 hover:text-green-600 transition">Iniciar Sesión</button>
-            <button id="registerTab" class="font-semibold border-b-2 border-transparent pb-2 text-gray-500 hover:text-green-600 transition">Registrarse</button>
+        <button id="loginTab"
+            class="font-semibold border-b-2 pb-2 text-green-600 border-green-600 transition">
+            Iniciar Sesión
+        </button>
+        <button id="registerTab"
+            class="font-semibold border-b-2 pb-2 text-gray-600 border-gray-300 transition">
+            Registrarse
+        </button>
         </div>
+
+
 
         <!-- Login -->
         <div id="loginContent">
@@ -148,20 +156,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Tabs
-    if(loginTab && registerTab && loginContent && registerContent){
-        loginTab.addEventListener("click", () => {
-            loginTab.classList.add("text-green-600", "border-green-600");
-            registerTab.classList.remove("text-green-600", "border-green-600");
-            registerContent.classList.add("hidden");
-            loginContent.classList.remove("hidden");
-        });
+    if (loginTab && registerTab && loginContent && registerContent) {
+    const setActive = (active, inactive, show, hide) => {
+        active.classList.add("text-green-600", "border-green-600");
+        active.classList.remove("text-gray-600");
+        inactive.classList.remove("text-green-600", "border-green-600");
+        inactive.classList.add("text-gray-600");
+        show.classList.remove("hidden");
+        hide.classList.add("hidden");
+    };
 
-        registerTab.addEventListener("click", () => {
-            registerTab.classList.add("text-green-600", "border-green-600");
-            loginTab.classList.remove("text-green-600", "border-green-600");
-            loginContent.classList.add("hidden");
-            registerContent.classList.remove("hidden");
-        });
+    // Estado inicial
+    setActive(loginTab, registerTab, loginContent, registerContent);
+
+    loginTab.onclick = () =>
+        setActive(loginTab, registerTab, loginContent, registerContent);
+    registerTab.onclick = () =>
+        setActive(registerTab, loginTab, registerContent, loginContent);
     }
 });
 </script>

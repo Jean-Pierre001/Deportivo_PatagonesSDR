@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         headerToolbar: {
             left: 'prev,next today',
             center: 'title',
-            right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            right: ''
             },
             buttonText: {
                 today: 'Hoy',

@@ -51,7 +51,6 @@ if (!$space) {
                 <div id="time-slots" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
                 <button id="clear-selection-btn" disabled class="mt-4 text-sm text-red-500 hover:text-red-700 disabled:opacity-50 transition">Limpiar selección del día</button>
             </div>
-
         </div>
 
         <!-- Resumen -->
