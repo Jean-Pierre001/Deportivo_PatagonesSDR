@@ -18,85 +18,123 @@ document.addEventListener('DOMContentLoaded', async function() {
     let activeDate = null;
 
     // Inicializar calendario
-    let calendar = new FullCalendar.Calendar(calendarEl, {
-        initialView: 'dayGridMonth',
-        locale: 'es',
-        height: 'auto',
-        headerToolbar: {
-            left: 'prev,next today',
-            center: 'title',
-            right: ''
-            },
-            buttonText: {
-                today: 'Hoy',
-                month: 'Mes',
-                week: 'Semana',
-                day: 'Día'
-            },        
+let calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    locale: 'es',
+    height: 'auto',
+    headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: ''
+    },
+    buttonText: {
+        today: 'Hoy',
+        month: 'Mes',
+        week: 'Semana',
+        day: 'Día'
+    },
 
-        dayCellClassNames: function(arg) {
-            let classes = "hover:bg-gray-100 transition-colors cursor-pointer rounded-md";
-            if (arg.isToday) classes += " !bg-blue-100 !border-blue-300 border-2 shadow-inner";
-            return classes;
-        },
-        events: await fetchEvents(),
-        dateClick: function(info) {
-            // 🔹 Comprobar si el día tiene evento de día completo (full_day)
-            const events = calendar.getEvents();
-            const fullDayBlocked = events.some(ev =>
-                ev.startStr === info.dateStr && ev.title === 'Ocupado todo el día'
-            );
-            if (fullDayBlocked) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Día ocupado',
-                    text: 'Este espacio está reservado por todo el día.',
-                    confirmButtonColor: '#d33'
-                });
-                return;
+    // 🔹 Clases personalizadas para días
+    dayCellClassNames: function(arg) {
+        let classes = "transition-colors cursor-pointer rounded-md";
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const cellDate = arg.date;
+        cellDate.setHours(0, 0, 0, 0);
+
+        if (cellDate < today) {
+            classes += " bg-gray-100 text-gray-400 cursor-not-allowed"; // días pasados en gris
+        } else if (arg.isToday) {
+            classes += " !bg-blue-100 !border-blue-300 border-2 shadow-inner";
+        } else {
+            classes += " hover:bg-gray-100";
+        }
+
+        return classes;
+    },
+
+    events: await fetchEvents(),
+
+    dateClick: function(info) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const clickedDate = new Date(info.dateStr);
+
+        // 🔹 Bloquear días anteriores a hoy
+        if (clickedDate < today) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Fecha no válida',
+                text: 'No podés reservar en un día anterior al de hoy.',
+                confirmButtonColor: '#d33'
+            });
+            return;
+        }
+
+        // 🔹 Comprobar si el día tiene evento de día completo
+        const events = calendar.getEvents();
+        const fullDayBlocked = events.some(ev =>
+            ev.startStr === info.dateStr && ev.title === 'Ocupado todo el día'
+        );
+        if (fullDayBlocked) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Día ocupado',
+                text: 'Este espacio está reservado por todo el día.',
+                confirmButtonColor: '#d33'
+            });
+            return;
+        }
+
+        activeDate = info.dateStr;
+        selectedDateDisplay.textContent = info.dateStr;
+        renderTimeSlots(activeDate);
+
+        // 🔹 Scroll suave al selector de horas
+        setTimeout(() => {
+            const target = document.getElementById('time-selection-area');
+            if (!target) return;
+
+            const start = window.scrollY;
+            const end = target.getBoundingClientRect().top + window.scrollY - 80;
+            const duration = 1000;
+            const startTime = performance.now();
+
+            function smoothStep(x) {
+                return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
             }
 
-            activeDate = info.dateStr;
-            selectedDateDisplay.textContent = info.dateStr;
-            renderTimeSlots(activeDate);
+            function animateScroll(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = smoothStep(progress);
+                window.scrollTo(0, start + (end - start) * ease);
+                if (progress < 1) requestAnimationFrame(animateScroll);
+            }
 
-            // 🔹 Scroll más suave (animación personalizada)
-            setTimeout(() => {
-                const target = document.getElementById('time-selection-area');
-                if (!target) return;
+            requestAnimationFrame(animateScroll);
+        }, 300);
+    }
+});
 
-                const start = window.scrollY;
-                const end = target.getBoundingClientRect().top + window.scrollY - 80;
-                const duration = 1000;
-                const startTime = performance.now();
-
-                function smoothStep(x) {
-                    return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
-                }
-
-                function animateScroll(currentTime) {
-                    const elapsed = currentTime - startTime;
-                    const progress = Math.min(elapsed / duration, 1);
-                    const ease = smoothStep(progress);
-                    window.scrollTo(0, start + (end - start) * ease);
-
-                    if (progress < 1) {
-                        requestAnimationFrame(animateScroll);
-                    }
-                }
-
-                requestAnimationFrame(animateScroll);
-            }, 300);
-        }
-    });
 
     calendar.render();
 
     async function fetchEvents() {
-        const res = await fetch(`admin/api/get_space.php?cancha_id=<?= $space_id ?>`);
-        const data = await res.json();
-        return data;
-    }
+    const res = await fetch(`admin/api/get_space.php?cancha_id=<?= $space_id ?>`);
+    const data = await res.json();
+
+    // 🔹 Filtrar para que no se muestren eventos de días pasados
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return data.filter(ev => {
+        const eventDate = new Date(ev.start);
+        eventDate.setHours(0, 0, 0, 0);
+        return eventDate >= today;
+    });
+}
+
 
     async function renderTimeSlots(date) {
         timeSlotsEl.innerHTML = '';
