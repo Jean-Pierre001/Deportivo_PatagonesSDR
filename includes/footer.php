@@ -24,8 +24,8 @@
             </div>
 
             <div class="flex items-start">
-              <div class="bg-green-100 p-3 rounded-lg mr-4">
-                <i data-feather="phone" class="w-6 h-6 text-green-600"></i>
+              <div class="bg-gray-100 p-3 rounded-lg mr-4">
+                <i data-feather="phone" class="w-6 h-6 text-gray-400"></i>
               </div>
               <div>
                 <h4 class="font-medium text-gray-800 text-lg">Teléfono</h4>
@@ -34,13 +34,13 @@
             </div>
 
             <div class="flex items-start">
-              <div class="bg-green-100 p-3 rounded-lg mr-4">
-                <i data-feather="map-pin" class="w-6 h-6 text-green-600"></i>
+              <div class="bg-red-200 p-3 rounded-lg mr-4">
+                <i data-feather="map-pin" class="w-6 h-6 text-red-600"></i>
               </div>
               <div>
                 <h4 class="font-medium text-gray-800 text-lg">Ubicación</h4>
                 <p class="text-gray-600">
-                  Av. Patagones 123, Carmen de Patagones, Buenos Aires, Argentina
+                  Nicolás Avellaneda 21, Carmen de Patagones, Provincia de Buenos Aires
                 </p>
               </div>
             </div>
@@ -173,8 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
-</script>
 
-    <script>
-        feather.replace();
-    </script>
+feather.replace();
+</script>

@@ -21,7 +21,7 @@
   left: -1.4px;
   width: calc(100% + 4.2px);
   height: calc(100% + 1.4px);
-  background-color: #111827;
+  background-color: #271111;
   transition: 0.3s ease-out;
   transform: scaleY(1);
 }

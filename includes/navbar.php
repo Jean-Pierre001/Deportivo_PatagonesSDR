@@ -10,7 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <div class="container mx-auto px-4 py-3 flex justify-between items-center">
 
         <!-- Logo -->
-        <div class="flex items-center space-x-3">
+        <div id="club-logo" class="flex items-center space-x-3 opacity-0 translate-y-4 transition-all duration-75 ease-linear">
             <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." class="w-10 h-10 object-contain rounded-full bg-white p-1">
             <span class="text-xl font-bold hidden md:block">Club Social y Deportivo Patagones</span>
         </div>
@@ -174,5 +174,42 @@ document.addEventListener("DOMContentLoaded", () => {
     registerTab.onclick = () =>
         setActive(registerTab, loginTab, registerContent, loginContent);
     }
+});
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const logo = document.getElementById('club-logo');
+    const target = document.getElementById('instalaciones');
+
+    // Si el logo no existe, no hacemos nada
+    if (!logo) return;
+
+    // Si la sección #instalaciones no está presente, mostramos el logo siempre
+    if (!target) {
+        logo.style.opacity = 1;
+        logo.style.transform = 'translateY(0)';
+        return;
+    }
+
+    function checkScroll() {
+        const rect = target.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        // Definimos un rango en el que el logo pasa de invisible a visible
+        const fadeStart = windowHeight * 0.2;  // cuando la sección empieza a acercarse
+        const fadeEnd = windowHeight * 0.8;    // cuando ya está visible
+
+        // Calcula el progreso entre 0 y 1
+        const distance = rect.top;
+        let progress = 1 - (distance - fadeStart) / (fadeEnd - fadeStart);
+        progress = Math.min(Math.max(progress, 0), 1); // limitar entre 0 y 1
+
+        // Aplica opacidad y desplazamiento gradual
+        logo.style.opacity = progress;
+        logo.style.transform = `translateY(${(1 - progress) * 16}px)`; // 16px ≈ translate-y-4
+    }
+
+    window.addEventListener('scroll', checkScroll);
+    checkScroll(); // ejecutar una vez al cargar
 });
 </script>
