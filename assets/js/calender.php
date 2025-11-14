@@ -45,7 +45,7 @@ let calendar = new FullCalendar.Calendar(calendarEl, {
         if (cellDate < today) {
             classes += " bg-gray-100 text-gray-400 cursor-not-allowed"; // días pasados en gris
         } else if (arg.isToday) {
-            classes += " !bg-blue-100 !border-blue-300 border-2 shadow-inner";
+            classes += " !bg-blue-100 !border-blue-300 border-2 shadow-inner cursor-not-allowed";
         } else {
             classes += " hover:bg-gray-100";
         }
@@ -53,68 +53,87 @@ let calendar = new FullCalendar.Calendar(calendarEl, {
         return classes;
     },
 
-    events: await fetchEvents(),
+events: await fetchEvents(),
 
-    dateClick: function(info) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const clickedDate = new Date(info.dateStr);
+dateClick: function(info) {
 
-        // 🔹 Bloquear días anteriores a hoy
-        if (clickedDate < today) {
-            Swal.fire({
-                icon: 'warning',
-                title: 'Fecha no válida',
-                text: 'No podés reservar en un día anterior al de hoy.',
-                confirmButtonColor: '#d33'
-            });
-            return;
-        }
+    // 🔹 Obtener la fecha de hoy en formato YYYY-MM-DD
+    const todayStr = new Date().toISOString().split('T')[0];
+    const clickedStr = info.dateStr;
 
-        // 🔹 Comprobar si el día tiene evento de día completo
-        const events = calendar.getEvents();
-        const fullDayBlocked = events.some(ev =>
-            ev.startStr === info.dateStr && ev.title === 'Ocupado todo el día'
-        );
-        if (fullDayBlocked) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Día ocupado',
-                text: 'Este espacio está reservado por todo el día.',
-                confirmButtonColor: '#d33'
-            });
-            return;
-        }
-
-        activeDate = info.dateStr;
-        selectedDateDisplay.textContent = info.dateStr;
-        renderTimeSlots(activeDate);
-
-        // 🔹 Scroll suave al selector de horas
-        setTimeout(() => {
-            const target = document.getElementById('time-selection-area');
-            if (!target) return;
-
-            const start = window.scrollY;
-            const end = target.getBoundingClientRect().top + window.scrollY - 80;
-            const duration = 1000;
-            const startTime = performance.now();
-
-            function smoothStep(x) {
-                return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
-            }
-
-            function animateScroll(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const ease = smoothStep(progress);
-                window.scrollTo(0, start + (end - start) * ease);
-                if (progress < 1) requestAnimationFrame(animateScroll);
-            }
-
-            requestAnimationFrame(animateScroll);
-        }, 300);
+    // 🔹 Bloquear días anteriores a hoy
+    if (clickedStr < todayStr) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Fecha no válida',
+            text: 'No podés reservar en un día anterior al de hoy.',
+            confirmButtonColor: '#d33'
+        });
+        return;
     }
+
+    // 🔹 Bloquear reservas para el mismo día
+    if (clickedStr === todayStr) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Reserva no permitida',
+            text: 'No se puede reservar en la fecha de hoy. Elegí una fecha posterior.',
+            confirmButtonColor: '#d33'
+        });
+        return;
+    }
+
+    // 🔹 Comprobar si el día tiene evento de día completo (full_day)
+    const events = calendar.getEvents();
+    const fullDayBlocked = events.some(ev =>
+        ev.startStr === clickedStr && ev.title === 'Ocupado todo el día'
+    );
+
+    if (fullDayBlocked) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Día ocupado',
+            text: 'Este espacio está reservado por todo el día.',
+            confirmButtonColor: '#d33'
+        });
+        return;
+    }
+
+    // 🔹 Continuar con el proceso normal
+    activeDate = clickedStr;
+    selectedDateDisplay.textContent = clickedStr;
+    renderTimeSlots(activeDate);
+
+    // 🔹 Scroll suave
+    setTimeout(() => {
+        const target = document.getElementById('time-selection-area');
+        if (!target) return;
+
+        const start = window.scrollY;
+        const end = target.getBoundingClientRect().top + window.scrollY - 80;
+        const duration = 1000;
+        const startTime = performance.now();
+
+        function smoothStep(x) {
+            return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+        }
+
+        function animateScroll(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = smoothStep(progress);
+            window.scrollTo(0, start + (end - start) * ease);
+
+            if (progress < 1) {
+                requestAnimationFrame(animateScroll);
+            }
+        }
+
+        requestAnimationFrame(animateScroll);
+    }, 300);
+},
+
+
 });
 
 
