@@ -103,7 +103,7 @@ function confirmDelete(id) {
         cancelButtonText: 'Cancelar'
     }).then((result) => {
         if(result.isConfirmed){
-            window.location.href = `space_availability/space_availability.php?action=delete&id=${id}&space_id=<?= $space_id; ?>`;
+            window.location.href = `space_availability_back/space_availability.php?action=delete&id=${id}&space_id=<?= $space_id; ?>`;
         }
     });
 }
