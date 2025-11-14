@@ -6,26 +6,27 @@
     <?php include 'includes/navbar.php'; ?>
 
     <!-- Hero Section -->
-    <header class="py-20 h-screen flex items-center justify-center relative overflow-hidden">
-        <div class="absolute inset-0">
-            <img src="assets/img/bannerweb.png" alt="Banner del club"
-                class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-black/40"></div> <!-- Oscurece un poco el fondo -->
-        </div>
-        <div class="container mx-auto px-4 text-center relative z-10">
+    <header class="relative h-screen flex flex-col items-center justify-center overflow-hidden bg-cover"
+            style="background-image: url('assets/img/bannerweb.png');">
+        
+        <div class="absolute inset-0 bg-black/40"></div>
+        
+        <div class="relative z-10 text-center text-white px-4">
             <img src="assets/img/escudo.png" alt="Escudo C. S. y D. P." 
-                 class="mx-auto mb-6 w-28 h-28 object-contain rounded-full bg-white p-2 shadow-lg floating">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-white text-shadow-lg">
+                class="mx-auto mb-6 w-28 h-28 object-contain rounded-full bg-white p-2 shadow-lg floating">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-shadow-lg">
                 Club Social y Deportivo Patagones
             </h1>
-            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto font-semibold text-white text-shadow-lg">
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto font-semibold text-shadow-lg">
                 Pasión por el deporte y la comunidad
             </p>
         </div>
+
         <div class="scroll-down">
             <i data-feather="chevron-down" class="text-white w-10 h-10 animate-bounce"></i>
         </div>
     </header>
+
 
     <?php
     // Obtener categorías
@@ -51,7 +52,7 @@
     <!-- Instalaciones -->
     <section id="instalaciones" class="py-20 bg-gray-100">
         <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-6 text-gray-800">Nuestras Instalaciones</h2>
+            <h2 class="text-4xl font-bold text-center mb-6 text-gray-800">Nuestras instalaciones</h2>
             <p class="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">
                 Espacios diseñados para la práctica deportiva, eventos sociales y alojamiento de delegaciones
             </p>
@@ -86,7 +87,7 @@
                             : "assets/img/no-image.jpg";
                         $isActive = (bool)$space['is_active'];
                     ?>
-                    <div class="card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover"
+                    <div class="card card-visible card-hidden bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 card-hover"
                          data-category="<?= strtolower($space['category_name']) ?>">
                         
                         <div class="relative overflow-hidden h-64">
@@ -151,6 +152,37 @@
 </html>
 
 <script>
+
+document.addEventListener("DOMContentLoaded", () => {
+    const cards = document.querySelectorAll(".card");
+
+    function checkCards() {
+        const windowHeight = window.innerHeight;
+
+        cards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+
+            // Mismo sistema que el logo
+            const fadeStart = windowHeight * 0.9;  // empieza a aparecer cuando se acerca
+            const fadeEnd = windowHeight * 0.5;    // termina de aparecer cuando está bien en pantalla
+
+            // progreso entre 0 y 1
+            let progress = 1 - (rect.top - fadeEnd) / (fadeStart - fadeEnd);
+            progress = Math.min(Math.max(progress, 0), 1);
+
+            // aplicar transformaciones
+            card.style.opacity = progress;
+            card.style.transform = `translateY(${(1 - progress) * 16}px)`;
+        });
+    }
+
+    window.addEventListener("scroll", checkCards);
+    checkCards(); // para actualizar al cargar
+});
+
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.card');
