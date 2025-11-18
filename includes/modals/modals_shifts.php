@@ -35,7 +35,6 @@
 <script>
 // Elementos del modal
 const modal = document.getElementById('customerModal');
-const openBtn = document.getElementById('go-to-checkout-btn');
 const confirmBtn = document.getElementById('confirmData');
 const cancelBtn = document.getElementById('cancelModal');
 
@@ -48,13 +47,7 @@ const formName = document.getElementById('customer_name');
 const formPhone = document.getElementById('customer_phone');
 const form = document.getElementById('reservation-form');
 
-// Mostrar modal al hacer clic en "Continuar al Pago"
-openBtn.addEventListener('click', () => {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-});
-
-// Cerrar modal haciendo clic fuera del contenido
+// Cerrar modal clickeando afuera
 modal.addEventListener('click', (e) => {
     if (e.target === modal) {
         modal.classList.add('hidden');
@@ -67,24 +60,22 @@ confirmBtn.addEventListener('click', () => {
     const name = modalName.value.trim();
     const phone = modalPhone.value.trim();
 
-    if (name === '' || phone === '') {
+    if (!modalName.disabled && (name === '' || phone === '')) {
         alert('Por favor completá ambos campos antes de continuar.');
         return;
     }
 
-    // Pasar datos al formulario
-    formName.value = name;
-    formPhone.value = phone;
+    // Cargar al formulario
+    formName.value = modalName.value;
+    formPhone.value = modalPhone.value;
 
-    // Enviar el formulario
     form.submit();
 
-    // Cerrar modal
     modal.classList.add('hidden');
     modal.classList.remove('flex');
 });
 
-// Cancelar modal sin enviar datos
+// Cancelar modal
 cancelBtn.addEventListener('click', () => {
     modal.classList.add('hidden');
     modal.classList.remove('flex');

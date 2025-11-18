@@ -32,6 +32,7 @@ if (!$space) {
             Reserva tu espacio y juega con amigos o entrena para el torneo.
         </p>
     </div>
+    <link rel="stylesheet" href="assets/css/shifts.css">
 </header>
 
 <main class="container mx-auto px-4 py-8">
@@ -126,13 +127,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const sessionActive = <?= json_encode($session_active) ?>;
     const customerName = <?= json_encode($customer_name) ?>;
     const customerPhone = <?= json_encode($customer_phone) ?>;
-    const isMember = <?= json_encode($is_member) ?>;
 
-    // Tomar slots directamente desde calendar.js
     const slotsInput = document.getElementById('slots-data');
+    const modal = document.getElementById('customerModal');
 
     goToCheckoutBtn.addEventListener('click', function() {
-        // 🔹 Tomar los turnos seleccionados del updateSummary()
+
         const selectedSlots = JSON.parse(slotsInput.value || '{}');
 
         if (!Object.keys(selectedSlots).length) {
@@ -144,33 +144,17 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
+        // Siempre abrir el mismo modal
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        // Si tiene sesión activa, rellenar y bloquear
         if (sessionActive) {
-            Swal.fire({
-                title: "Cuenta activa detectada",
-                html: `
-                    <p>Ya tienes una cuenta iniciada en el sistema.</p>
-                    <p class="mt-2"><strong>Nombre:</strong> ${customerName}</p>
-                    <p><strong>Teléfono:</strong> ${customerPhone}</p>
-                    <p><strong>Socio:</strong> ${isMember ? "Sí" : "No"}</p>
-                    <br>
-                    <p>Si continúas, se generará tu reserva y se enviará automáticamente al encargado por WhatsApp.</p>
-                `,
-                icon: "info",
-                showCancelButton: true,
-                confirmButtonText: "Continuar con mi cuenta",
-                cancelButtonText: "Cancelar",
-                confirmButtonColor: "#16a34a",
-                cancelButtonColor: "#d33"
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    document.getElementById('customer_name').value = customerName;
-                    document.getElementById('customer_phone').value = customerPhone;
-                    reservationForm.submit();
-                }
-            });
-        } else {
-            const modal = document.getElementById('reservationModal');
-            if (modal) modal.classList.remove('hidden');
+            document.getElementById('modal_name').value = customerName;
+            document.getElementById('modal_phone').value = customerPhone;
+
+            document.getElementById('modal_name').setAttribute('disabled', true);
+            document.getElementById('modal_phone').setAttribute('disabled', true);
         }
     });
 });
