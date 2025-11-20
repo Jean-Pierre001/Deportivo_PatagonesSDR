@@ -124,9 +124,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const reservationForm = document.getElementById('reservation-form');
 
     // Datos del usuario desde PHP
-    const sessionActive = <?= json_encode($session_active) ?>;
-    const customerName = <?= json_encode($customer_name) ?>;
-    const customerPhone = <?= json_encode($customer_phone) ?>;
+    const sessionActive = <?php echo isset($_SESSION['customer_id']) ? 'true' : 'false'; ?>;
+    const customerName = <?php echo isset($customer_name) ? json_encode($customer_name) : 'null'; ?>;
+    const customerPhone = <?php echo isset($customer_phone) ? json_encode($customer_phone) : 'null'; ?>;
 
     const slotsInput = document.getElementById('slots-data');
     const modal = document.getElementById('customerModal');
